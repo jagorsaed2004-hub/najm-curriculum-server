@@ -1,4 +1,4 @@
-# Najm Content Constitution — v1.1
+# Najm Content Constitution — v1.2
 
 > The fixed rulebook for turning **any curriculum** into a Najm content package.
 > Give this file + a curriculum to an AI. It produces the package. A second AI reviews it.
@@ -323,6 +323,31 @@ Code format: `<DOMAIN>.<AREA>.<TARGET>.<FACET>` uppercase. Code prefix ↔ `doma
 Each planet needs **total light ≥ 100**. Prereqs must be on the same or an earlier planet.
 If no planet IDs are given, use `planet_01` … `planet_06`.
 
+## A.11 Game mix per planet (v1.2)
+
+Every planet must feel like a **mix of mini-games from its very first level**, never one game repeated.
+
+**Playable schemas** = schemas the current game build has a mechanic for. The server keeps the mechanic list in config
+(`validator.reference_mechanics`). Today the playable schemas are: `select`, `pair`, `quantity`.
+Other schemas (`trace`, `complete`, `order`, `classify`, `create`) are still welcome — they become playable when the game
+adds their mechanics — but they don't count toward the mix.
+
+Rules (validator):
+1. A planet's **entry skills** (no prereqs, or prereqs only on earlier planets) must together use **≥2 playable schemas**.
+   Error `E_PLANET_ENTRY_VARIETY` if not.
+2. With the reference mechanics, a planet as a whole should reach **≥3 distinct mechanics**. Warning `W_PLANET_MIX` if not.
+3. Every skill should have ≥1 exercise in a playable schema other than `select` when its subject allows.
+   Warning `W_SKILL_ONE_PLAYABLE_SCHEMA` if not.
+
+How to meet them:
+- A single-target skill (one letter) can't use `pair` (A.5). Make the **entry skill a small group** (2–4 items), e.g.
+  `AR.LETTER.GROUP1.SOUND` for ب ت ن with `listen_identify` (select) + `same_item_faces` glyph↔audio.sound (pair),
+  and put per-letter skills (position, tracing) after it.
+- Multi-item skills (numbers 1–5, case A–F) get a `same_item_faces` pair exercise (e.g. numeral↔audio.name).
+- A planet may mix domains (e.g. a letter group + a small counting skill) to bring `quantity` in early.
+  Prereqs still sit on the same or an earlier planet.
+- You still never choose a mini-game (A.1): you write schemas; the engine picks and rotates the mechanics.
+
 ---
 
 # PART B — REVIEW (Reviewer AI)
@@ -434,11 +459,12 @@ colors, single subject centered, plain white background, no text, no letters, no
 - [ ] Each planet totals ≥100 light; prereqs never on a later planet
 - [ ] Letter sound items flagged `tts_risky`
 - [ ] Prompts contain no target-dependent gender
+- [ ] Each planet's entry skills use ≥2 playable schemas (A.11)
 
 ---
 
 ## Appendix — full worked example
 
-See the package `content/ar_kg_demo/` shipped with this file: skills for ب / ت / ن in initial position,
-a review skill pairing the three, and counting 1–5. And `content/en_case_demo/` (English upper/lower case A–F),
-which proves the same engine runs a different curriculum with zero code changes.
+See the package `content/ar_kg_demo/` shipped with this file: group entry skill for ب ت ن sounds,
+per-letter initial skills, a review skill pairing the three, and counting 1–5. And `content/en_case_demo/`
+(English upper/lower case A–F), which proves the same engine runs a different curriculum with zero code changes.

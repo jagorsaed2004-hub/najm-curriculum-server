@@ -20,6 +20,8 @@ import {
   letterGlyph,
   stageIndex,
 } from "../contracts/content.js";
+import { REFERENCE_MECHANICS } from "../contracts/referenceMechanics.js";
+import type { MechanicCapability } from "../contracts/wire.js";
 import { indexPackage } from "./loader.js";
 import { buildTask } from "../tasks/builder.js";
 
@@ -30,20 +32,30 @@ export interface ValidationResult {
   warnings: string[];
 }
 
-/** Phase-1 installed mechanics used for variety / playable-schema warnings. */
-const PHASE1_WARNING_MECHANICS: Array<{ id: string; schema: string; min_stage: Stage }> = [
-  { id: "listen_pick", schema: "select", min_stage: "prek" },
-  { id: "memory_cards", schema: "pair", min_stage: "kg1" },
-  { id: "drag_match", schema: "pair", min_stage: "kg1" },
-  { id: "feed_creature", schema: "quantity", min_stage: "prek" },
-];
-
-function phase1PlayableSchemas(skillStage: Stage, schemas: Set<string>): Set<string> {
+function playableSchemasFor(
+  mechanics: MechanicCapability[],
+  skillStage: Stage,
+  schemas: Set<string>,
+): Set<string> {
   const out = new Set<string>();
-  for (const m of PHASE1_WARNING_MECHANICS) {
+  for (const m of mechanics) {
     if (!schemas.has(m.schema)) continue;
     if (stageIndex(m.min_stage) > stageIndex(skillStage)) continue;
     out.add(m.schema);
+  }
+  return out;
+}
+
+function referenceMechanicsForPlanet(
+  mechanics: MechanicCapability[],
+  planetSchemas: Set<string>,
+  planetStage: Stage,
+): Set<string> {
+  const out = new Set<string>();
+  for (const m of mechanics) {
+    if (!planetSchemas.has(m.schema)) continue;
+    if (stageIndex(m.min_stage) > stageIndex(planetStage)) continue;
+    out.add(m.id);
   }
   return out;
 }
@@ -332,24 +344,53 @@ export function validatePackage(files: PackageFiles): ValidationResult {
     }
   }
 
-  // Warnings (do not fail validation): playable-schema variety under Phase-1 caps.
+  // Constitution A.11 — reference mechanics (config default = Unity Phase-1 five).
+  const refMechs = REFERENCE_MECHANICS;
   for (const [code, sk] of S) {
     const schemas = bySkill.get(code) ?? new Set<string>();
-    const playable = phase1PlayableSchemas(sk.stage, schemas);
+    const playable = playableSchemasFor(refMechs, sk.stage, schemas);
+    // Prefer a playable schema other than select when the subject allows — warning only.
     if (playable.size < 2) {
-      W(`W_SKILL_ONE_PLAYABLE_SCHEMA: ${code} reaches ${playable.size} playable schema(s) under Phase-1 caps (${[...playable].join(",") || "none"})`);
+      W(
+        `W_SKILL_ONE_PLAYABLE_SCHEMA: ${code} reaches ${playable.size} playable schema(s) under reference mechanics (${[...playable].join(",") || "none"})`,
+      );
     }
   }
   for (const pl of pm) {
-    const entry = pl.skills
-      .map((c) => S.get(c))
-      .filter((sk): sk is Skill => !!sk && (sk.prereqs ?? []).length === 0);
+    const planetIdx = pm.findIndex((x) => x.id === pl.id);
+    const entryCodes = pl.skills.filter((code) => {
+      const sk = S.get(code);
+      if (!sk) return false;
+      const prereqs = sk.prereqs ?? [];
+      if (prereqs.length === 0) return true;
+      // Entry if every prereq sits only on an earlier planet (A.11).
+      return prereqs.every((pr) => {
+        const pi = planetOf.get(pr);
+        return pi !== undefined && pi < planetIdx;
+      });
+    });
     const combined = new Set<string>();
-    for (const sk of entry) {
-      for (const s of phase1PlayableSchemas(sk.stage, bySkill.get(sk.code) ?? new Set())) combined.add(s);
+    let entryStage: Stage = "prek";
+    for (const code of entryCodes) {
+      const sk = S.get(code)!;
+      if (stageIndex(sk.stage) > stageIndex(entryStage)) entryStage = sk.stage;
+      for (const s of playableSchemasFor(refMechs, sk.stage, bySkill.get(code) ?? new Set())) combined.add(s);
     }
-    if (entry.length > 0 && combined.size < 2) {
-      W(`W_PLANET_ENTRY_VARIETY: ${pl.id} entry skills reach ${combined.size} playable schema(s) under Phase-1 caps`);
+    if (entryCodes.length > 0 && combined.size < 2) {
+      E(`E_PLANET_ENTRY_VARIETY: ${pl.id} entry skills reach ${combined.size} playable schema(s) under reference mechanics`);
+    }
+
+    const planetSchemas = new Set<string>();
+    let planetStage: Stage = "prek";
+    for (const code of pl.skills) {
+      const sk = S.get(code);
+      if (!sk) continue;
+      if (stageIndex(sk.stage) > stageIndex(planetStage)) planetStage = sk.stage;
+      for (const s of bySkill.get(code) ?? []) planetSchemas.add(s);
+    }
+    const mechReach = referenceMechanicsForPlanet(refMechs, planetSchemas, planetStage);
+    if (pl.skills.length > 0 && mechReach.size < 3) {
+      W(`W_PLANET_MIX: ${pl.id} reaches ${mechReach.size} distinct reference mechanic(s) (${[...mechReach].join(",") || "none"})`);
     }
   }
 

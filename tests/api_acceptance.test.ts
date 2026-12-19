@@ -82,11 +82,9 @@ describe("acceptance 4–11 — API", () => {
     const { device_token } = await registerDevice(app);
     const child = await createChild(app, device_token, "kg2");
     const arabicSkills = [
-      "AR.LETTER.BA.SOUND",
+      "AR.LETTER.GROUP1.SOUND",
       "AR.LETTER.BA.INITIAL",
-      "AR.LETTER.TA.SOUND",
       "AR.LETTER.TA.INITIAL",
-      "AR.LETTER.NUN.SOUND",
       "AR.LETTER.NUN.INITIAL",
       "AR.LETTER.REVIEW1.INITIAL",
     ];
@@ -192,7 +190,7 @@ describe("acceptance 4–11 — API", () => {
       void filtered;
     }
 
-    // Directly ensure mastery windows for all 7 skills if planner didn't touch every skill yet
+    // Directly ensure mastery windows for all 5 Arabic planet_01 skills if planner didn't touch every skill yet
     const rows = await db.select().from(skillProgress).where(eq(skillProgress.childId, child.id));
     for (const skill of arabicSkills) {
       const row = rows.find((r) => r.skill === skill);
@@ -245,6 +243,11 @@ describe("acceptance 4–11 — API", () => {
     const p2 = await nextPack(app, device_token, child.id, last.id);
     expect(p2.statusCode).toBe(200);
     expect(p2.json().planet_id).toBe("planet_02");
+    // 22: first planet_02 level mixes ≥3 mechanics including feed_creature
+    const p2pack = p2.json();
+    const mechs = new Set(p2pack.slots.map((s: { variants: { normal: { mechanic: string } } }) => s.variants.normal.mechanic));
+    expect(mechs.size).toBeGreaterThanOrEqual(3);
+    expect(mechs.has("feed_creature")).toBe(true);
     void next;
     await app.close();
   });
@@ -301,18 +304,18 @@ describe("acceptance 4–11 — API", () => {
     await app.close();
   });
 
-  it("9: publish v0.2 for new packs; issued pack unchanged; rollback restores v0.1", async () => {
+  it("9: publish newer version for new packs; issued pack unchanged; rollback restores prior", async () => {
     const { app, db } = await bootServer();
     const { device_token } = await registerDevice(app);
     const child = await createChild(app, device_token, "kg2");
     const pack1 = (await nextPack(app, device_token, child.id)).json();
-    expect(pack1.content.version).toBe("0.1.0");
+    expect(pack1.content.version).toBe("0.2.0");
 
-    // Build v0.2 zip from ar_kg_demo with bumped version
+    // Build v0.2.1 zip from the same (valid A.11) content shape with bumped version
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "najm-v2-"));
     fs.cpSync(path.join(ROOT, "content/ar_kg_demo"), dir, { recursive: true });
     const man = JSON.parse(fs.readFileSync(path.join(dir, "manifest.json"), "utf8"));
-    man.version = "0.2.0";
+    man.version = "0.2.1";
     fs.writeFileSync(path.join(dir, "manifest.json"), JSON.stringify(man));
     const files: Record<string, Uint8Array> = {};
     for (const name of fs.readdirSync(dir)) {
@@ -325,20 +328,20 @@ describe("acceptance 4–11 — API", () => {
     await publishPackage(db, up.package_id);
 
     const pack2 = (await nextPack(app, device_token, child.id, pack1.pack_id)).json();
-    expect(pack2.content.version).toBe("0.2.0");
+    expect(pack2.content.version).toBe("0.2.1");
 
     const reload = await app.inject({
       method: "GET",
       url: `/v1/children/${child.id}/level-packs/${pack1.pack_id}`,
       headers: authHeaders(device_token),
     });
-    expect(reload.json().content.version).toBe("0.1.0");
+    expect(reload.json().content.version).toBe("0.2.0");
 
-    await rollbackCurriculum(db, "ar_kg_demo", "0.1.0");
+    await rollbackCurriculum(db, "ar_kg_demo", "0.2.0");
     const [live] = await db.select().from(curriculumLive).where(eq(curriculumLive.curriculumId, "ar_kg_demo"));
     expect(live).toBeTruthy();
     const [pkg] = await db.select().from(contentPackages).where(eq(contentPackages.id, live!.packageId));
-    expect(pkg?.version).toBe("0.1.0");
+    expect(pkg?.version).toBe("0.2.0");
     await app.close();
   });
 

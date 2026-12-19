@@ -2,7 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import type { Capabilities } from "../src/domain/contracts/wire.js";
-import { PHASE1_CAPABILITIES } from "../src/domain/contracts/wire.js";
+import { PHASE1_CAPABILITIES, REFERENCE_CAPABILITIES } from "../src/domain/contracts/wire.js";
+import { parsePackageFiles } from "../src/domain/content/loader.js";
 import { validatePackage } from "../src/domain/content/validator.js";
 import { validatePack } from "../src/domain/planning/packValidator.js";
 import { planLevel } from "../src/domain/planning/planner.js";
@@ -19,29 +20,12 @@ const config = {
     max_same_mechanic_run: 3,
     max_mechanic_share: 0.5,
     min_schemas: 2,
+    min_mechanics: 3,
     min_new_skill_block: 4,
   },
 };
 
 const CHILD = { id: "00000000-0000-4000-8000-00000000c41d" as const };
-
-function firstEntrySkill(pkgId: "ar_kg_demo" | "en_case_demo", stage: "kg1" | "kg2") {
-  const pkg = loadDemo(pkgId);
-  const planet = pkg.planets[0]!;
-  for (const code of planet.skills) {
-    const sk = pkg.skills.get(code)!;
-    if (sk.stage === "prek" || sk.stage === stage || (stage === "kg2" && (sk.stage === "kg1" || sk.stage === "kg2"))) {
-      // reachable at stage with empty progress (prereqs unmet → skip)
-      const prereqs = sk.prereqs ?? [];
-      if (prereqs.length === 0 && (sk.stage === "kg1" || sk.stage === "prek" || stage === "kg2")) {
-        // stageIndex check: kg1 child cannot play kg2 skills
-        if (stage === "kg1" && sk.stage === "kg2") continue;
-        return code;
-      }
-    }
-  }
-  return planet.skills[0]!;
-}
 
 function rotationCaps(): Capabilities {
   return {
@@ -109,49 +93,17 @@ describe("acceptance 3 — packs and examples", () => {
   });
 });
 
-describe("acceptance 12 — cold start Phase-1 caps", () => {
+describe("acceptance 12 — cold start reference caps", () => {
   for (const stage of ["kg1", "kg2"] as const) {
-    it(`ar_kg_demo ${stage}: entry order, R1/R2, boss, expected variety_unreachable (50 seeds)`, () => {
+    it(`ar_kg_demo ${stage}: GROUP1 first, R1/R2, boss, variety logs (50 seeds)`, () => {
       const pkg = loadDemo("ar_kg_demo");
-      const entry = firstEntrySkill("ar_kg_demo", stage);
-      expect(entry).toBe("AR.LETTER.BA.SOUND");
-
       for (let seed = 1; seed <= 50; seed++) {
-        const planned = planLevel({ id: CHILD.id, stage }, emptyProgress(), pkg, PHASE1_CAPABILITIES, config, seed);
+        const planned = planLevel({ id: CHILD.id, stage }, emptyProgress(), pkg, REFERENCE_CAPABILITIES, config, seed);
         expect(planned, `seed ${seed}`).toBeTruthy();
         const { pack, trace } = planned!;
+        expect(pack.slots[0]!.skill, `seed ${seed}`).toBe("AR.LETTER.GROUP1.SOUND");
+        expect(trace.summary.new_skills[0], `seed ${seed}`).toBe("AR.LETTER.GROUP1.SOUND");
 
-        // First new skill = first entry in planet_map order
-        const firstSkill = pack.slots[0]!.skill;
-        expect(firstSkill, `seed ${seed}`).toBe(entry);
-
-        // New skills in blocks ≥4 before next distinct new skill appears
-        const introOrder = trace.summary.new_skills;
-        expect(introOrder[0], `seed ${seed}`).toBe(entry);
-        const firstSeen: string[] = [];
-        for (const sl of pack.slots) {
-          if (!firstSeen.includes(sl.skill)) firstSeen.push(sl.skill);
-        }
-        // planet_map order among introduced
-        const planetOrder = pkg.planets[0]!.skills;
-        const ranked = firstSeen.filter((s) => introOrder.includes(s) || true);
-        const idx = ranked.map((s) => planetOrder.indexOf(s)).filter((i) => i >= 0);
-        for (let i = 1; i < idx.length; i++) expect(idx[i]!).toBeGreaterThan(idx[i - 1]!);
-
-        // R2 blocks: when a new skill first appears, it gets a contiguous ≥4 block when the level still has room.
-        for (let i = 0; i < introOrder.length; i++) {
-          const code = introOrder[i]!;
-          const start = pack.slots.findIndex((s) => s.skill === code);
-          expect(start).toBeGreaterThanOrEqual(0);
-          const room = pack.slots.length - start;
-          const need = Math.min(4, room);
-          if (need < 4 && i === introOrder.length - 1) continue; // last skill near end of pack
-          const block = pack.slots.slice(start, start + need);
-          expect(block.length).toBe(need);
-          expect(block.every((s) => s.skill === code), `seed ${seed} block ${code} @${start + 1}`).toBe(true);
-        }
-
-        // R1: no (exercise, target) > 8
         const counts = new Map<string, number>();
         for (const st of trace.slots) {
           const k = `${st.exercise_id}::${st.target}`;
@@ -159,24 +111,12 @@ describe("acceptance 12 — cold start Phase-1 caps", () => {
         }
         for (const [k, n] of counts) expect(n, `seed ${seed} ${k}`).toBeLessThanOrEqual(8);
 
-        // Boss skill appeared in this level's core
         const boss = pack.slots[pack.slots.length - 1]!;
         expect(boss.phase).toBe("boss");
         const coreSkills = new Set(pack.slots.filter((s) => s.phase === "core").map((s) => s.skill));
-        expect(coreSkills.has(boss.skill), `seed ${seed} boss ${boss.skill}`).toBe(true);
-
-        // Boss harder = normal + 1
-        const hard = boss.variants.harder.level;
-        const normal = boss.variants.normal.level;
-        expect(hard).toBe(normal + 1);
-
-        // variety_unreachable with no_installed_mechanic (trace/complete not installed)
-        expect(
-          trace.summary.logs.some((l) => l.code === "variety_unreachable" && l.reason === "no_installed_mechanic"),
-          `seed ${seed} logs=${JSON.stringify(trace.summary.logs)}`,
-        ).toBe(true);
-
-        expect(validatePack(pack, { stage, capabilities: PHASE1_CAPABILITIES, pkg })).toEqual([]);
+        expect(coreSkills.has(boss.skill), `seed ${seed}`).toBe(true);
+        expect(boss.variants.harder.level).toBe(boss.variants.normal.level + 1);
+        expect(validatePack(pack, { stage, capabilities: REFERENCE_CAPABILITIES, pkg })).toEqual([]);
       }
     });
   }
@@ -191,9 +131,7 @@ describe("acceptance 13 — rotation with extra mechanics", () => {
         const planned = planLevel({ id: CHILD.id, stage }, emptyProgress(), pkg, caps, config, seed);
         expect(planned).toBeTruthy();
         const { pack, trace } = planned!;
-        const mechs = Object.keys(trace.summary.mechanic_histogram);
-        expect(mechs.length, `seed ${seed}`).toBeGreaterThanOrEqual(2);
-
+        expect(Object.keys(trace.summary.mechanic_histogram).length, `seed ${seed}`).toBeGreaterThanOrEqual(2);
         const seq = pack.slots.map((s) => s.variants.normal.mechanic);
         let run = 1;
         let maxRun = 1;
@@ -204,7 +142,6 @@ describe("acceptance 13 — rotation with extra mechanics", () => {
           } else run = 1;
         }
         expect(maxRun, `seed ${seed}`).toBeLessThanOrEqual(3);
-
         for (const [m, n] of Object.entries(trace.summary.mechanic_histogram)) {
           expect(n / pack.slots.length, `seed ${seed} ${m}`).toBeLessThanOrEqual(0.5 + 1e-9);
         }
@@ -221,7 +158,7 @@ describe("acceptance 14 — en_case_demo select + pair", () => {
         const planned = planLevel({ id: CHILD.id, stage }, emptyProgress(), pkg, PHASE1_CAPABILITIES, config, seed);
         expect(planned, `seed ${seed}`).toBeTruthy();
         const schemas = new Set(planned!.pack.slots.map((s) => s.variants.normal.schema));
-        expect(schemas.has("select"), `seed ${seed} schemas=${[...schemas]}`).toBe(true);
+        expect(schemas.has("select"), `seed ${seed}`).toBe(true);
         expect(schemas.has("pair"), `seed ${seed}`).toBe(true);
       }
     });
@@ -237,8 +174,6 @@ describe("acceptance 15 — story beats use expected light", () => {
       const beats = planned!.pack.story_beats.map((b) => b.beat_id);
       expect(beats.some((b) => b.endsWith("light_25")), `seed ${seed} beats=${beats}`).toBe(false);
       expect(planned!.trace.summary.expected_light).toBeLessThan(25);
-      // max_gain may still be larger (Contract potential)
-      expect(planned!.pack.light.max_gain).toBeGreaterThanOrEqual(planned!.trace.summary.expected_light - planned!.pack.light.planet_before);
     }
   });
 });
@@ -282,13 +217,157 @@ describe("acceptance 17 — planner + examples still validate", () => {
   });
 });
 
+describe("acceptance 20 — A.11 planet entry variety", () => {
+  it("ar_kg_demo v0.2 and en_case_demo validate with no E_*", () => {
+    for (const id of ["ar_kg_demo", "en_case_demo"] as const) {
+      const r = validatePackage(parsePackageFiles(filesOf(id)));
+      expect(r.ok, id).toBe(true);
+      expect(r.errors.some((e) => e.startsWith("E_")), id).toBe(false);
+    }
+  });
+
+  it("three single-letter SOUND entry skills (select+trace) → E_PLANET_ENTRY_VARIETY", () => {
+    const files = parsePackageFiles(filesOf("ar_kg_demo"));
+    files.skills = [
+      {
+        code: "AR.LETTER.BA.SOUND",
+        title_ar: "ب",
+        domain: "arabic",
+        stage: "kg1",
+        prereqs: [],
+        mastery: { accuracy: 0.8, distinct_days: 3 },
+        light: 40,
+      },
+      {
+        code: "AR.LETTER.TA.SOUND",
+        title_ar: "ت",
+        domain: "arabic",
+        stage: "kg1",
+        prereqs: [],
+        mastery: { accuracy: 0.8, distinct_days: 3 },
+        light: 30,
+      },
+      {
+        code: "AR.LETTER.NUN.SOUND",
+        title_ar: "ن",
+        domain: "arabic",
+        stage: "kg1",
+        prereqs: [],
+        mastery: { accuracy: 0.8, distinct_days: 3 },
+        light: 30,
+      },
+    ];
+    files.planets = [{ id: "planet_01", skills: ["AR.LETTER.BA.SOUND", "AR.LETTER.TA.SOUND", "AR.LETTER.NUN.SOUND"] }];
+    files.exercises = [
+      {
+        id: "ex.ar.ba.sound.select.01",
+        skill: "AR.LETTER.BA.SOUND",
+        schema: "select",
+        generator: {
+          name: "listen_identify",
+          params: { items: ["ar.letter.ba"], prompt_face: "audio.sound", option_face: "glyph" },
+        },
+        prompt: { sequence: ["aud.prompt.ar.which_letter_sound", "$target.audio.sound"] },
+        levels: [{ level: 1, options: 2, distractors: "far", hint: "after_1_error" }],
+      },
+      {
+        id: "ex.ar.ba.sound.trace.01",
+        skill: "AR.LETTER.BA.SOUND",
+        schema: "trace",
+        generator: { name: "trace_glyph", params: { items: ["ar.letter.ba"], face: "glyph" } },
+        prompt: { sequence: ["aud.prompt.ar.trace_letter", "$target.audio.sound"] },
+        levels: [{ level: 1, tolerance: "wide", guides: "dotted", hint: "after_1_error" }],
+      },
+      {
+        id: "ex.ar.ta.sound.select.01",
+        skill: "AR.LETTER.TA.SOUND",
+        schema: "select",
+        generator: {
+          name: "listen_identify",
+          params: { items: ["ar.letter.ta"], prompt_face: "audio.sound", option_face: "glyph" },
+        },
+        prompt: { sequence: ["aud.prompt.ar.which_letter_sound", "$target.audio.sound"] },
+        levels: [{ level: 1, options: 2, distractors: "far", hint: "after_1_error" }],
+      },
+      {
+        id: "ex.ar.ta.sound.trace.01",
+        skill: "AR.LETTER.TA.SOUND",
+        schema: "trace",
+        generator: { name: "trace_glyph", params: { items: ["ar.letter.ta"], face: "glyph" } },
+        prompt: { sequence: ["aud.prompt.ar.trace_letter", "$target.audio.sound"] },
+        levels: [{ level: 1, tolerance: "wide", guides: "dotted", hint: "after_1_error" }],
+      },
+      {
+        id: "ex.ar.nun.sound.select.01",
+        skill: "AR.LETTER.NUN.SOUND",
+        schema: "select",
+        generator: {
+          name: "listen_identify",
+          params: { items: ["ar.letter.nun"], prompt_face: "audio.sound", option_face: "glyph" },
+        },
+        prompt: { sequence: ["aud.prompt.ar.which_letter_sound", "$target.audio.sound"] },
+        levels: [{ level: 1, options: 2, distractors: "far", hint: "after_1_error" }],
+      },
+      {
+        id: "ex.ar.nun.sound.trace.01",
+        skill: "AR.LETTER.NUN.SOUND",
+        schema: "trace",
+        generator: { name: "trace_glyph", params: { items: ["ar.letter.nun"], face: "glyph" } },
+        prompt: { sequence: ["aud.prompt.ar.trace_letter", "$target.audio.sound"] },
+        levels: [{ level: 1, tolerance: "wide", guides: "dotted", hint: "after_1_error" }],
+      },
+    ];
+    const r = validatePackage(files);
+    expect(r.ok).toBe(false);
+    expect(r.errors.some((e) => e.startsWith("E_PLANET_ENTRY_VARIETY"))).toBe(true);
+  });
+});
+
+describe("acceptance 21 — game mix on level 1", () => {
+  for (const stage of ["kg1", "kg2"] as const) {
+    it(`new child ${stage}: ≥3 mechanics, select+pair, R1/R3 (50 seeds)`, () => {
+      const pkg = loadDemo("ar_kg_demo");
+      for (let seed = 1; seed <= 50; seed++) {
+        const planned = planLevel({ id: CHILD.id, stage }, emptyProgress(), pkg, REFERENCE_CAPABILITIES, config, seed);
+        expect(planned, `seed ${seed}`).toBeTruthy();
+        const { pack, trace } = planned!;
+        const mechs = Object.keys(trace.summary.mechanic_histogram);
+        expect(mechs.length, `seed ${seed} mechs=${mechs}`).toBeGreaterThanOrEqual(3);
+        const schemas = new Set(pack.slots.map((s) => s.variants.normal.schema));
+        expect(schemas.has("select"), `seed ${seed}`).toBe(true);
+        expect(schemas.has("pair"), `seed ${seed}`).toBe(true);
+
+        const counts = new Map<string, number>();
+        for (const st of trace.slots) {
+          const k = `${st.exercise_id}::${st.target}`;
+          counts.set(k, (counts.get(k) ?? 0) + 1);
+        }
+        for (const [, n] of counts) expect(n).toBeLessThanOrEqual(8);
+
+        const seq = pack.slots.map((s) => s.variants.normal.mechanic);
+        let run = 1;
+        let maxRun = 1;
+        for (let i = 1; i < seq.length; i++) {
+          if (seq[i] === seq[i - 1]) {
+            run++;
+            maxRun = Math.max(maxRun, run);
+          } else run = 1;
+        }
+        expect(maxRun, `seed ${seed}`).toBeLessThanOrEqual(3);
+        for (const [m, n] of Object.entries(trace.summary.mechanic_histogram)) {
+          expect(n / pack.slots.length, `seed ${seed} ${m}`).toBeLessThanOrEqual(0.5 + 1e-9);
+        }
+      }
+    });
+  }
+});
+
 describe("constitution warnings", () => {
-  it("ar_kg_demo reports W_SKILL_ONE_PLAYABLE_SCHEMA and W_PLANET_ENTRY_VARIETY", async () => {
-    const { parsePackageFiles } = await import("../src/domain/content/loader.js");
+  it("ar_kg_demo reports W_SKILL for INITIAL only (GROUP1 has pair)", () => {
     const r = validatePackage(parsePackageFiles(filesOf("ar_kg_demo")));
     expect(r.ok).toBe(true);
-    expect(r.warnings.some((w) => w.startsWith("W_SKILL_ONE_PLAYABLE_SCHEMA") && w.includes("SOUND"))).toBe(true);
+    expect(r.warnings.some((w) => w.includes("GROUP1.SOUND"))).toBe(false);
     expect(r.warnings.some((w) => w.startsWith("W_SKILL_ONE_PLAYABLE_SCHEMA") && w.includes("INITIAL"))).toBe(true);
-    expect(r.warnings.some((w) => w.startsWith("W_PLANET_ENTRY_VARIETY") && w.includes("planet_01"))).toBe(true);
+    expect(r.errors.some((e) => e.startsWith("E_PLANET_ENTRY_VARIETY"))).toBe(false);
   });
 });

@@ -1,8 +1,8 @@
 {
   "skills": [
     {
-      "code": "AR.LETTER.BA.SOUND",
-      "title_ar": "صوت حرف الباء وشكله",
+      "code": "AR.LETTER.GROUP1.SOUND",
+      "title_ar": "أصوات ب ت ن",
       "domain": "arabic",
       "stage": "kg1",
       "prereqs": [],
@@ -10,7 +10,7 @@
         "accuracy": 0.8,
         "distinct_days": 3
       },
-      "light": 10
+      "light": 30
     },
     {
       "code": "AR.LETTER.BA.INITIAL",
@@ -18,25 +18,13 @@
       "domain": "arabic",
       "stage": "kg2",
       "prereqs": [
-        "AR.LETTER.BA.SOUND"
+        "AR.LETTER.GROUP1.SOUND"
       ],
       "mastery": {
         "accuracy": 0.8,
         "distinct_days": 3
       },
       "light": 15
-    },
-    {
-      "code": "AR.LETTER.TA.SOUND",
-      "title_ar": "صوت حرف التاء وشكله",
-      "domain": "arabic",
-      "stage": "kg1",
-      "prereqs": [],
-      "mastery": {
-        "accuracy": 0.8,
-        "distinct_days": 3
-      },
-      "light": 10
     },
     {
       "code": "AR.LETTER.TA.INITIAL",
@@ -44,7 +32,7 @@
       "domain": "arabic",
       "stage": "kg2",
       "prereqs": [
-        "AR.LETTER.TA.SOUND"
+        "AR.LETTER.GROUP1.SOUND"
       ],
       "mastery": {
         "accuracy": 0.8,
@@ -53,24 +41,12 @@
       "light": 15
     },
     {
-      "code": "AR.LETTER.NUN.SOUND",
-      "title_ar": "صوت حرف النون وشكله",
-      "domain": "arabic",
-      "stage": "kg1",
-      "prereqs": [],
-      "mastery": {
-        "accuracy": 0.8,
-        "distinct_days": 3
-      },
-      "light": 10
-    },
-    {
       "code": "AR.LETTER.NUN.INITIAL",
       "title_ar": "حرف النون في أول الكلمة",
       "domain": "arabic",
       "stage": "kg2",
       "prereqs": [
-        "AR.LETTER.NUN.SOUND"
+        "AR.LETTER.GROUP1.SOUND"
       ],
       "mastery": {
         "accuracy": 0.8,

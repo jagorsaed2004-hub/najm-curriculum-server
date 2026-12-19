@@ -1,9 +1,10 @@
 # Report — ar_kg_demo
-- Skills: 9 | Items: 47 | Exercises: 18 | Audio lines: 65 | Images: 20
+- Skills: 7 | Items: 47 | Exercises: 17 | Audio lines: 67 | Images: 20
 - Planets: planet_01 → 100 light · planet_02 → 100 light
 
 ## Assumptions
 - Hand-built reference fixture to prove the engine, not a full curriculum.
+- Entry skill `AR.LETTER.GROUP1.SOUND` groups ب ت ن so planet_01 opens with select + pair (Constitution A.11).
 - Letter items exist for every letter used in any word, so `letters[]` always resolves.
 - Numbers are spoken by Najm in Egyptian Arabic (واحد، اتنين، تلاتة…).
 

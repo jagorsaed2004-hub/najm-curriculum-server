@@ -383,7 +383,9 @@
           "level": 1,
           "schema": "select",
           "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "alt_mechanics": [
+            "basket_drop"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -425,7 +427,9 @@
           "level": 1,
           "schema": "select",
           "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "alt_mechanics": [
+            "basket_drop"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -467,7 +471,9 @@
           "level": 2,
           "schema": "select",
           "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "alt_mechanics": [
+            "basket_drop"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -663,8 +669,10 @@
           "skill": "EN.LETTER.CASE.A_F",
           "level": 1,
           "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "mechanic": "basket_drop",
+          "alt_mechanics": [
+            "listen_pick"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -705,8 +713,10 @@
           "skill": "EN.LETTER.CASE.A_F",
           "level": 1,
           "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "mechanic": "basket_drop",
+          "alt_mechanics": [
+            "listen_pick"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -747,8 +757,10 @@
           "skill": "EN.LETTER.CASE.A_F",
           "level": 2,
           "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "mechanic": "basket_drop",
+          "alt_mechanics": [
+            "listen_pick"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -945,7 +957,9 @@
           "level": 1,
           "schema": "select",
           "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "alt_mechanics": [
+            "basket_drop"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -987,7 +1001,9 @@
           "level": 1,
           "schema": "select",
           "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "alt_mechanics": [
+            "basket_drop"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -1029,7 +1045,9 @@
           "level": 2,
           "schema": "select",
           "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "alt_mechanics": [
+            "basket_drop"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -1225,8 +1243,10 @@
           "skill": "EN.LETTER.CASE.A_F",
           "level": 1,
           "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "mechanic": "basket_drop",
+          "alt_mechanics": [
+            "listen_pick"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -1267,8 +1287,10 @@
           "skill": "EN.LETTER.CASE.A_F",
           "level": 1,
           "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "mechanic": "basket_drop",
+          "alt_mechanics": [
+            "listen_pick"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -1309,8 +1331,10 @@
           "skill": "EN.LETTER.CASE.A_F",
           "level": 2,
           "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "mechanic": "basket_drop",
+          "alt_mechanics": [
+            "listen_pick"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -1507,7 +1531,9 @@
           "level": 1,
           "schema": "select",
           "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "alt_mechanics": [
+            "basket_drop"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -1549,7 +1575,9 @@
           "level": 1,
           "schema": "select",
           "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "alt_mechanics": [
+            "basket_drop"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -1591,7 +1619,9 @@
           "level": 2,
           "schema": "select",
           "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "alt_mechanics": [
+            "basket_drop"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -1787,8 +1817,10 @@
           "skill": "EN.LETTER.CASE.A_F",
           "level": 1,
           "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "mechanic": "basket_drop",
+          "alt_mechanics": [
+            "listen_pick"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -1829,8 +1861,10 @@
           "skill": "EN.LETTER.CASE.A_F",
           "level": 1,
           "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "mechanic": "basket_drop",
+          "alt_mechanics": [
+            "listen_pick"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -1871,8 +1905,10 @@
           "skill": "EN.LETTER.CASE.A_F",
           "level": 2,
           "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "mechanic": "basket_drop",
+          "alt_mechanics": [
+            "listen_pick"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -2069,7 +2105,9 @@
           "level": 1,
           "schema": "select",
           "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "alt_mechanics": [
+            "basket_drop"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -2111,7 +2149,9 @@
           "level": 1,
           "schema": "select",
           "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "alt_mechanics": [
+            "basket_drop"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -2153,7 +2193,9 @@
           "level": 2,
           "schema": "select",
           "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "alt_mechanics": [
+            "basket_drop"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -2349,8 +2391,10 @@
           "skill": "EN.LETTER.CASE.A_F",
           "level": 1,
           "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "mechanic": "basket_drop",
+          "alt_mechanics": [
+            "listen_pick"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -2391,8 +2435,10 @@
           "skill": "EN.LETTER.CASE.A_F",
           "level": 1,
           "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "mechanic": "basket_drop",
+          "alt_mechanics": [
+            "listen_pick"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -2433,8 +2479,10 @@
           "skill": "EN.LETTER.CASE.A_F",
           "level": 2,
           "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "mechanic": "basket_drop",
+          "alt_mechanics": [
+            "listen_pick"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -2631,7 +2679,9 @@
           "level": 1,
           "schema": "select",
           "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "alt_mechanics": [
+            "basket_drop"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -2673,7 +2723,9 @@
           "level": 1,
           "schema": "select",
           "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "alt_mechanics": [
+            "basket_drop"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -2715,7 +2767,9 @@
           "level": 2,
           "schema": "select",
           "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "alt_mechanics": [
+            "basket_drop"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -2911,8 +2965,10 @@
           "skill": "EN.LETTER.CASE.A_F",
           "level": 1,
           "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "mechanic": "basket_drop",
+          "alt_mechanics": [
+            "listen_pick"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -2953,8 +3009,10 @@
           "skill": "EN.LETTER.CASE.A_F",
           "level": 1,
           "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "mechanic": "basket_drop",
+          "alt_mechanics": [
+            "listen_pick"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -2995,8 +3053,10 @@
           "skill": "EN.LETTER.CASE.A_F",
           "level": 2,
           "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "mechanic": "basket_drop",
+          "alt_mechanics": [
+            "listen_pick"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -3193,7 +3253,9 @@
           "level": 1,
           "schema": "select",
           "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "alt_mechanics": [
+            "basket_drop"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -3235,7 +3297,9 @@
           "level": 1,
           "schema": "select",
           "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "alt_mechanics": [
+            "basket_drop"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -3277,7 +3341,9 @@
           "level": 2,
           "schema": "select",
           "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "alt_mechanics": [
+            "basket_drop"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -3473,8 +3539,10 @@
           "skill": "EN.LETTER.CASE.A_F",
           "level": 1,
           "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "mechanic": "basket_drop",
+          "alt_mechanics": [
+            "listen_pick"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -3515,8 +3583,10 @@
           "skill": "EN.LETTER.CASE.A_F",
           "level": 1,
           "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "mechanic": "basket_drop",
+          "alt_mechanics": [
+            "listen_pick"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -3557,8 +3627,10 @@
           "skill": "EN.LETTER.CASE.A_F",
           "level": 2,
           "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "mechanic": "basket_drop",
+          "alt_mechanics": [
+            "listen_pick"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {

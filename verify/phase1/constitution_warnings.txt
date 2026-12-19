@@ -1,12 +1,6 @@
-ar_kg_demo WARNINGS:
-W_SKILL_ONE_PLAYABLE_SCHEMA: AR.LETTER.BA.SOUND reaches 1 playable schema(s) under Phase-1 caps (select)
-W_SKILL_ONE_PLAYABLE_SCHEMA: AR.LETTER.BA.INITIAL reaches 1 playable schema(s) under Phase-1 caps (select)
-W_SKILL_ONE_PLAYABLE_SCHEMA: AR.LETTER.TA.SOUND reaches 1 playable schema(s) under Phase-1 caps (select)
-W_SKILL_ONE_PLAYABLE_SCHEMA: AR.LETTER.TA.INITIAL reaches 1 playable schema(s) under Phase-1 caps (select)
-W_SKILL_ONE_PLAYABLE_SCHEMA: AR.LETTER.NUN.SOUND reaches 1 playable schema(s) under Phase-1 caps (select)
-W_SKILL_ONE_PLAYABLE_SCHEMA: AR.LETTER.NUN.INITIAL reaches 1 playable schema(s) under Phase-1 caps (select)
-W_SKILL_ONE_PLAYABLE_SCHEMA: MATH.NUMERAL.1_5 reaches 1 playable schema(s) under Phase-1 caps (select)
-W_PLANET_ENTRY_VARIETY: planet_01 entry skills reach 1 playable schema(s) under Phase-1 caps
-W_PLANET_ENTRY_VARIETY: planet_02 entry skills reach 1 playable schema(s) under Phase-1 caps
+ar_kg_demo:
+W_SKILL_ONE_PLAYABLE_SCHEMA: AR.LETTER.BA.INITIAL reaches 1 playable schema(s) under reference mechanics (select)
+W_SKILL_ONE_PLAYABLE_SCHEMA: AR.LETTER.TA.INITIAL reaches 1 playable schema(s) under reference mechanics (select)
+W_SKILL_ONE_PLAYABLE_SCHEMA: AR.LETTER.NUN.INITIAL reaches 1 playable schema(s) under reference mechanics (select)
 
-en_case_demo WARNINGS:
+en_case_demo:

@@ -70,7 +70,7 @@ describe("acceptance 1 — content validator", () => {
   it("reports planet light below 100", () => {
     const dir = cloneDemo("ar_kg_demo");
     const skills = JSON.parse(fs.readFileSync(path.join(dir, "skills.json"), "utf8"));
-    skills.skills.find((s: { code: string }) => s.code === "AR.LETTER.BA.SOUND").light = 1;
+    skills.skills.find((s: { code: string }) => s.code === "AR.LETTER.GROUP1.SOUND").light = 1;
     fs.writeFileSync(path.join(dir, "skills.json"), JSON.stringify(skills));
     const r = validateDir(dir);
     expect(r.errors.some((e) => /light \d+ < 100/.test(e))).toBe(true);

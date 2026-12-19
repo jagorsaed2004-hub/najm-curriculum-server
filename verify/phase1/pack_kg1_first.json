@@ -7,7 +7,7 @@
   "expires_at": "2027-01-18T10:00:00Z",
   "content": {
     "curriculum_id": "ar_kg_demo",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "lang": "ar",
   "dir": "rtl",
@@ -50,366 +50,6 @@
         "tts_risky"
       ]
     },
-    "ar.letter.ba": {
-      "id": "ar.letter.ba",
-      "type": "letter",
-      "lang": "ar",
-      "stage_min": "kg1",
-      "audio": {
-        "name": "aud.ar.letter.ba.name",
-        "sound": "aud.ar.letter.ba.sound"
-      },
-      "gender": "m",
-      "attrs": {
-        "glyph": "ب",
-        "forms": {
-          "isolated": "ب",
-          "initial": "بـ",
-          "medial": "ـبـ",
-          "final": "ـب"
-        },
-        "connects_left": true
-      },
-      "similar": [
-        "ar.letter.ta",
-        "ar.letter.tha",
-        "ar.letter.nun",
-        "ar.letter.ya"
-      ],
-      "flags": [
-        "tts_risky"
-      ]
-    },
-    "ar.letter.tta": {
-      "id": "ar.letter.tta",
-      "type": "letter",
-      "lang": "ar",
-      "stage_min": "kg1",
-      "audio": {
-        "name": "aud.ar.letter.tta.name"
-      },
-      "gender": "m",
-      "attrs": {
-        "glyph": "ط",
-        "forms": {
-          "isolated": "ط",
-          "initial": "طـ",
-          "medial": "ـطـ",
-          "final": "ـط"
-        },
-        "connects_left": true
-      },
-      "similar": []
-    },
-    "ar.letter.dal": {
-      "id": "ar.letter.dal",
-      "type": "letter",
-      "lang": "ar",
-      "stage_min": "kg1",
-      "audio": {
-        "name": "aud.ar.letter.dal.name"
-      },
-      "gender": "m",
-      "attrs": {
-        "glyph": "د",
-        "forms": {
-          "isolated": "د",
-          "initial": "د",
-          "medial": "ـد",
-          "final": "ـد"
-        },
-        "connects_left": false
-      },
-      "similar": []
-    },
-    "ar.letter.lam": {
-      "id": "ar.letter.lam",
-      "type": "letter",
-      "lang": "ar",
-      "stage_min": "kg1",
-      "audio": {
-        "name": "aud.ar.letter.lam.name"
-      },
-      "gender": "m",
-      "attrs": {
-        "glyph": "ل",
-        "forms": {
-          "isolated": "ل",
-          "initial": "لـ",
-          "medial": "ـلـ",
-          "final": "ـل"
-        },
-        "connects_left": true
-      }
-    },
-    "ar.letter.ta_marbuta": {
-      "id": "ar.letter.ta_marbuta",
-      "type": "letter",
-      "lang": "ar",
-      "stage_min": "kg1",
-      "audio": {
-        "name": "aud.ar.letter.ta_marbuta.name"
-      },
-      "gender": "m",
-      "attrs": {
-        "glyph": "ة",
-        "forms": {
-          "isolated": "ة",
-          "initial": "ة",
-          "medial": "ـة",
-          "final": "ـة"
-        },
-        "connects_left": false
-      }
-    },
-    "ar.letter.hha": {
-      "id": "ar.letter.hha",
-      "type": "letter",
-      "lang": "ar",
-      "stage_min": "kg1",
-      "audio": {
-        "name": "aud.ar.letter.hha.name"
-      },
-      "gender": "m",
-      "attrs": {
-        "glyph": "ح",
-        "forms": {
-          "isolated": "ح",
-          "initial": "حـ",
-          "medial": "ـحـ",
-          "final": "ـح"
-        },
-        "connects_left": true
-      },
-      "similar": [
-        "ar.letter.jim",
-        "ar.letter.kha"
-      ]
-    },
-    "ar.letter.mim": {
-      "id": "ar.letter.mim",
-      "type": "letter",
-      "lang": "ar",
-      "stage_min": "kg1",
-      "audio": {
-        "name": "aud.ar.letter.mim.name"
-      },
-      "gender": "m",
-      "attrs": {
-        "glyph": "م",
-        "forms": {
-          "isolated": "م",
-          "initial": "مـ",
-          "medial": "ـمـ",
-          "final": "ـم"
-        },
-        "connects_left": true
-      }
-    },
-    "ar.letter.shin": {
-      "id": "ar.letter.shin",
-      "type": "letter",
-      "lang": "ar",
-      "stage_min": "kg1",
-      "audio": {
-        "name": "aud.ar.letter.shin.name"
-      },
-      "gender": "m",
-      "attrs": {
-        "glyph": "ش",
-        "forms": {
-          "isolated": "ش",
-          "initial": "شـ",
-          "medial": "ـشـ",
-          "final": "ـش"
-        },
-        "connects_left": true
-      },
-      "similar": [
-        "ar.letter.sin"
-      ]
-    },
-    "ar.letter.ra": {
-      "id": "ar.letter.ra",
-      "type": "letter",
-      "lang": "ar",
-      "stage_min": "kg1",
-      "audio": {
-        "name": "aud.ar.letter.ra.name"
-      },
-      "gender": "m",
-      "attrs": {
-        "glyph": "ر",
-        "forms": {
-          "isolated": "ر",
-          "initial": "ر",
-          "medial": "ـر",
-          "final": "ـر"
-        },
-        "connects_left": false
-      },
-      "similar": []
-    },
-    "ar.letter.tha": {
-      "id": "ar.letter.tha",
-      "type": "letter",
-      "lang": "ar",
-      "stage_min": "kg1",
-      "audio": {
-        "name": "aud.ar.letter.tha.name"
-      },
-      "gender": "m",
-      "attrs": {
-        "glyph": "ث",
-        "forms": {
-          "isolated": "ث",
-          "initial": "ثـ",
-          "medial": "ـثـ",
-          "final": "ـث"
-        },
-        "connects_left": true
-      },
-      "similar": [
-        "ar.letter.ba",
-        "ar.letter.ta",
-        "ar.letter.nun"
-      ]
-    },
-    "ar.letter.kaf": {
-      "id": "ar.letter.kaf",
-      "type": "letter",
-      "lang": "ar",
-      "stage_min": "kg1",
-      "audio": {
-        "name": "aud.ar.letter.kaf.name"
-      },
-      "gender": "m",
-      "attrs": {
-        "glyph": "ك",
-        "forms": {
-          "isolated": "ك",
-          "initial": "كـ",
-          "medial": "ـكـ",
-          "final": "ـك"
-        },
-        "connects_left": true
-      }
-    },
-    "ar.letter.alif": {
-      "id": "ar.letter.alif",
-      "type": "letter",
-      "lang": "ar",
-      "stage_min": "kg1",
-      "audio": {
-        "name": "aud.ar.letter.alif.name"
-      },
-      "gender": "m",
-      "attrs": {
-        "glyph": "ا",
-        "forms": {
-          "isolated": "ا",
-          "initial": "ا",
-          "medial": "ـا",
-          "final": "ـا"
-        },
-        "connects_left": false
-      }
-    },
-    "ar.letter.fa": {
-      "id": "ar.letter.fa",
-      "type": "letter",
-      "lang": "ar",
-      "stage_min": "kg1",
-      "audio": {
-        "name": "aud.ar.letter.fa.name"
-      },
-      "gender": "m",
-      "attrs": {
-        "glyph": "ف",
-        "forms": {
-          "isolated": "ف",
-          "initial": "فـ",
-          "medial": "ـفـ",
-          "final": "ـف"
-        },
-        "connects_left": true
-      },
-      "similar": [
-        "ar.letter.qaf"
-      ]
-    },
-    "ar.letter.kha": {
-      "id": "ar.letter.kha",
-      "type": "letter",
-      "lang": "ar",
-      "stage_min": "kg1",
-      "audio": {
-        "name": "aud.ar.letter.kha.name"
-      },
-      "gender": "m",
-      "attrs": {
-        "glyph": "خ",
-        "forms": {
-          "isolated": "خ",
-          "initial": "خـ",
-          "medial": "ـخـ",
-          "final": "ـخ"
-        },
-        "connects_left": true
-      },
-      "similar": [
-        "ar.letter.jim",
-        "ar.letter.hha"
-      ]
-    },
-    "ar.letter.sin": {
-      "id": "ar.letter.sin",
-      "type": "letter",
-      "lang": "ar",
-      "stage_min": "kg1",
-      "audio": {
-        "name": "aud.ar.letter.sin.name"
-      },
-      "gender": "m",
-      "attrs": {
-        "glyph": "س",
-        "forms": {
-          "isolated": "س",
-          "initial": "سـ",
-          "medial": "ـسـ",
-          "final": "ـس"
-        },
-        "connects_left": true
-      },
-      "similar": [
-        "ar.letter.shin"
-      ]
-    },
-    "ar.letter.ya": {
-      "id": "ar.letter.ya",
-      "type": "letter",
-      "lang": "ar",
-      "stage_min": "kg1",
-      "audio": {
-        "name": "aud.ar.letter.ya.name"
-      },
-      "gender": "m",
-      "attrs": {
-        "glyph": "ي",
-        "forms": {
-          "isolated": "ي",
-          "initial": "يـ",
-          "medial": "ـيـ",
-          "final": "ـي"
-        },
-        "connects_left": true
-      },
-      "similar": [
-        "ar.letter.ba",
-        "ar.letter.ta",
-        "ar.letter.nun"
-      ]
-    },
     "ar.letter.ta": {
       "id": "ar.letter.ta",
       "type": "letter",
@@ -440,6 +80,108 @@
         "tts_risky"
       ]
     },
+    "ar.letter.ba": {
+      "id": "ar.letter.ba",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.ba.name",
+        "sound": "aud.ar.letter.ba.sound"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "ب",
+        "forms": {
+          "isolated": "ب",
+          "initial": "بـ",
+          "medial": "ـبـ",
+          "final": "ـب"
+        },
+        "connects_left": true
+      },
+      "similar": [
+        "ar.letter.ta",
+        "ar.letter.tha",
+        "ar.letter.nun",
+        "ar.letter.ya"
+      ],
+      "flags": [
+        "tts_risky"
+      ]
+    },
+    "ar.letter.ya": {
+      "id": "ar.letter.ya",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.ya.name"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "ي",
+        "forms": {
+          "isolated": "ي",
+          "initial": "يـ",
+          "medial": "ـيـ",
+          "final": "ـي"
+        },
+        "connects_left": true
+      },
+      "similar": [
+        "ar.letter.ba",
+        "ar.letter.ta",
+        "ar.letter.nun"
+      ]
+    },
+    "ar.letter.hha": {
+      "id": "ar.letter.hha",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.hha.name"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "ح",
+        "forms": {
+          "isolated": "ح",
+          "initial": "حـ",
+          "medial": "ـحـ",
+          "final": "ـح"
+        },
+        "connects_left": true
+      },
+      "similar": [
+        "ar.letter.jim",
+        "ar.letter.kha"
+      ]
+    },
+    "ar.letter.shin": {
+      "id": "ar.letter.shin",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.shin.name"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "ش",
+        "forms": {
+          "isolated": "ش",
+          "initial": "شـ",
+          "medial": "ـشـ",
+          "final": "ـش"
+        },
+        "connects_left": true
+      },
+      "similar": [
+        "ar.letter.sin"
+      ]
+    },
     "ar.letter.ain": {
       "id": "ar.letter.ain",
       "type": "letter",
@@ -460,6 +202,72 @@
         "connects_left": true
       },
       "similar": []
+    },
+    "ar.letter.tta": {
+      "id": "ar.letter.tta",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.tta.name"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "ط",
+        "forms": {
+          "isolated": "ط",
+          "initial": "طـ",
+          "medial": "ـطـ",
+          "final": "ـط"
+        },
+        "connects_left": true
+      },
+      "similar": []
+    },
+    "ar.letter.tha": {
+      "id": "ar.letter.tha",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.tha.name"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "ث",
+        "forms": {
+          "isolated": "ث",
+          "initial": "ثـ",
+          "medial": "ـثـ",
+          "final": "ـث"
+        },
+        "connects_left": true
+      },
+      "similar": [
+        "ar.letter.ba",
+        "ar.letter.ta",
+        "ar.letter.nun"
+      ]
+    },
+    "ar.letter.alif": {
+      "id": "ar.letter.alif",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.alif.name"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "ا",
+        "forms": {
+          "isolated": "ا",
+          "initial": "ا",
+          "medial": "ـا",
+          "final": "ـا"
+        },
+        "connects_left": false
+      }
     },
     "ar.letter.qaf": {
       "id": "ar.letter.qaf",
@@ -484,24 +292,109 @@
         "ar.letter.fa"
       ]
     },
-    "ar.letter.waw": {
-      "id": "ar.letter.waw",
+    "ar.letter.fa": {
+      "id": "ar.letter.fa",
       "type": "letter",
       "lang": "ar",
       "stage_min": "kg1",
       "audio": {
-        "name": "aud.ar.letter.waw.name"
+        "name": "aud.ar.letter.fa.name"
       },
       "gender": "m",
       "attrs": {
-        "glyph": "و",
+        "glyph": "ف",
         "forms": {
-          "isolated": "و",
-          "initial": "و",
-          "medial": "ـو",
-          "final": "ـو"
+          "isolated": "ف",
+          "initial": "فـ",
+          "medial": "ـفـ",
+          "final": "ـف"
+        },
+        "connects_left": true
+      },
+      "similar": [
+        "ar.letter.qaf"
+      ]
+    },
+    "ar.letter.ta_marbuta": {
+      "id": "ar.letter.ta_marbuta",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.ta_marbuta.name"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "ة",
+        "forms": {
+          "isolated": "ة",
+          "initial": "ة",
+          "medial": "ـة",
+          "final": "ـة"
         },
         "connects_left": false
+      }
+    },
+    "ar.letter.ra": {
+      "id": "ar.letter.ra",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.ra.name"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "ر",
+        "forms": {
+          "isolated": "ر",
+          "initial": "ر",
+          "medial": "ـر",
+          "final": "ـر"
+        },
+        "connects_left": false
+      },
+      "similar": []
+    },
+    "ar.letter.dal": {
+      "id": "ar.letter.dal",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.dal.name"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "د",
+        "forms": {
+          "isolated": "د",
+          "initial": "د",
+          "medial": "ـد",
+          "final": "ـد"
+        },
+        "connects_left": false
+      },
+      "similar": []
+    },
+    "ar.letter.kaf": {
+      "id": "ar.letter.kaf",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.kaf.name"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "ك",
+        "forms": {
+          "isolated": "ك",
+          "initial": "كـ",
+          "medial": "ـكـ",
+          "final": "ـك"
+        },
+        "connects_left": true
       }
     },
     "ar.letter.jim": {
@@ -527,9 +420,80 @@
         "ar.letter.hha",
         "ar.letter.kha"
       ]
+    },
+    "ar.letter.sin": {
+      "id": "ar.letter.sin",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.sin.name"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "س",
+        "forms": {
+          "isolated": "س",
+          "initial": "سـ",
+          "medial": "ـسـ",
+          "final": "ـس"
+        },
+        "connects_left": true
+      },
+      "similar": [
+        "ar.letter.shin"
+      ]
+    },
+    "ar.letter.waw": {
+      "id": "ar.letter.waw",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.waw.name"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "و",
+        "forms": {
+          "isolated": "و",
+          "initial": "و",
+          "medial": "ـو",
+          "final": "ـو"
+        },
+        "connects_left": false
+      }
+    },
+    "ar.letter.mim": {
+      "id": "ar.letter.mim",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.mim.name"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "م",
+        "forms": {
+          "isolated": "م",
+          "initial": "مـ",
+          "medial": "ـمـ",
+          "final": "ـم"
+        },
+        "connects_left": true
+      }
     }
   },
   "assets": [
+    {
+      "id": "aud.prompt.ar.match_letter_sound",
+      "kind": "audio",
+      "url": null,
+      "sha256": null,
+      "bytes": 0,
+      "text": "وصّل كل حرف بالصوت بتاعه"
+    },
     {
       "id": "aud.prompt.ar.which_letter_sound",
       "kind": "audio",
@@ -537,22 +501,6 @@
       "sha256": null,
       "bytes": 0,
       "text": "فين الحرف اللي بيقول الصوت ده؟"
-    },
-    {
-      "id": "aud.ar.letter.ba.sound",
-      "kind": "audio",
-      "url": null,
-      "sha256": null,
-      "bytes": 0,
-      "text": "بَ"
-    },
-    {
-      "id": "aud.ar.letter.ta.sound",
-      "kind": "audio",
-      "url": null,
-      "sha256": null,
-      "bytes": 0,
-      "text": "تَ"
     },
     {
       "id": "aud.ar.letter.nun.sound",
@@ -563,140 +511,28 @@
       "text": "نَ"
     },
     {
+      "id": "aud.ar.letter.ta.sound",
+      "kind": "audio",
+      "url": null,
+      "sha256": null,
+      "bytes": 0,
+      "text": "تَ"
+    },
+    {
+      "id": "aud.ar.letter.ba.sound",
+      "kind": "audio",
+      "url": null,
+      "sha256": null,
+      "bytes": 0,
+      "text": "بَ"
+    },
+    {
       "id": "aud.ar.letter.nun.name",
       "kind": "audio",
       "url": null,
       "sha256": null,
       "bytes": 0,
       "text": "نون"
-    },
-    {
-      "id": "aud.ar.letter.ba.name",
-      "kind": "audio",
-      "url": null,
-      "sha256": null,
-      "bytes": 0,
-      "text": "باء"
-    },
-    {
-      "id": "aud.ar.letter.tta.name",
-      "kind": "audio",
-      "url": null,
-      "sha256": null,
-      "bytes": 0,
-      "text": "طاء"
-    },
-    {
-      "id": "aud.ar.letter.dal.name",
-      "kind": "audio",
-      "url": null,
-      "sha256": null,
-      "bytes": 0,
-      "text": "دال"
-    },
-    {
-      "id": "aud.ar.letter.lam.name",
-      "kind": "audio",
-      "url": null,
-      "sha256": null,
-      "bytes": 0,
-      "text": "لام"
-    },
-    {
-      "id": "aud.ar.letter.ta_marbuta.name",
-      "kind": "audio",
-      "url": null,
-      "sha256": null,
-      "bytes": 0,
-      "text": "تاء مربوطة"
-    },
-    {
-      "id": "aud.ar.letter.hha.name",
-      "kind": "audio",
-      "url": null,
-      "sha256": null,
-      "bytes": 0,
-      "text": "حاء"
-    },
-    {
-      "id": "aud.ar.letter.mim.name",
-      "kind": "audio",
-      "url": null,
-      "sha256": null,
-      "bytes": 0,
-      "text": "ميم"
-    },
-    {
-      "id": "aud.ar.letter.shin.name",
-      "kind": "audio",
-      "url": null,
-      "sha256": null,
-      "bytes": 0,
-      "text": "شين"
-    },
-    {
-      "id": "aud.ar.letter.ra.name",
-      "kind": "audio",
-      "url": null,
-      "sha256": null,
-      "bytes": 0,
-      "text": "راء"
-    },
-    {
-      "id": "aud.ar.letter.tha.name",
-      "kind": "audio",
-      "url": null,
-      "sha256": null,
-      "bytes": 0,
-      "text": "ثاء"
-    },
-    {
-      "id": "aud.ar.letter.kaf.name",
-      "kind": "audio",
-      "url": null,
-      "sha256": null,
-      "bytes": 0,
-      "text": "كاف"
-    },
-    {
-      "id": "aud.ar.letter.alif.name",
-      "kind": "audio",
-      "url": null,
-      "sha256": null,
-      "bytes": 0,
-      "text": "ألِف"
-    },
-    {
-      "id": "aud.ar.letter.fa.name",
-      "kind": "audio",
-      "url": null,
-      "sha256": null,
-      "bytes": 0,
-      "text": "فاء"
-    },
-    {
-      "id": "aud.ar.letter.kha.name",
-      "kind": "audio",
-      "url": null,
-      "sha256": null,
-      "bytes": 0,
-      "text": "خاء"
-    },
-    {
-      "id": "aud.ar.letter.sin.name",
-      "kind": "audio",
-      "url": null,
-      "sha256": null,
-      "bytes": 0,
-      "text": "سين"
-    },
-    {
-      "id": "aud.ar.letter.ya.name",
-      "kind": "audio",
-      "url": null,
-      "sha256": null,
-      "bytes": 0,
-      "text": "ياء"
     },
     {
       "id": "aud.ar.letter.ta.name",
@@ -707,12 +543,68 @@
       "text": "تاء"
     },
     {
+      "id": "aud.ar.letter.ba.name",
+      "kind": "audio",
+      "url": null,
+      "sha256": null,
+      "bytes": 0,
+      "text": "باء"
+    },
+    {
+      "id": "aud.ar.letter.ya.name",
+      "kind": "audio",
+      "url": null,
+      "sha256": null,
+      "bytes": 0,
+      "text": "ياء"
+    },
+    {
+      "id": "aud.ar.letter.hha.name",
+      "kind": "audio",
+      "url": null,
+      "sha256": null,
+      "bytes": 0,
+      "text": "حاء"
+    },
+    {
+      "id": "aud.ar.letter.shin.name",
+      "kind": "audio",
+      "url": null,
+      "sha256": null,
+      "bytes": 0,
+      "text": "شين"
+    },
+    {
       "id": "aud.ar.letter.ain.name",
       "kind": "audio",
       "url": null,
       "sha256": null,
       "bytes": 0,
       "text": "عين"
+    },
+    {
+      "id": "aud.ar.letter.tta.name",
+      "kind": "audio",
+      "url": null,
+      "sha256": null,
+      "bytes": 0,
+      "text": "طاء"
+    },
+    {
+      "id": "aud.ar.letter.tha.name",
+      "kind": "audio",
+      "url": null,
+      "sha256": null,
+      "bytes": 0,
+      "text": "ثاء"
+    },
+    {
+      "id": "aud.ar.letter.alif.name",
+      "kind": "audio",
+      "url": null,
+      "sha256": null,
+      "bytes": 0,
+      "text": "ألِف"
     },
     {
       "id": "aud.ar.letter.qaf.name",
@@ -723,12 +615,44 @@
       "text": "قاف"
     },
     {
-      "id": "aud.ar.letter.waw.name",
+      "id": "aud.ar.letter.fa.name",
       "kind": "audio",
       "url": null,
       "sha256": null,
       "bytes": 0,
-      "text": "واو"
+      "text": "فاء"
+    },
+    {
+      "id": "aud.ar.letter.ta_marbuta.name",
+      "kind": "audio",
+      "url": null,
+      "sha256": null,
+      "bytes": 0,
+      "text": "تاء مربوطة"
+    },
+    {
+      "id": "aud.ar.letter.ra.name",
+      "kind": "audio",
+      "url": null,
+      "sha256": null,
+      "bytes": 0,
+      "text": "راء"
+    },
+    {
+      "id": "aud.ar.letter.dal.name",
+      "kind": "audio",
+      "url": null,
+      "sha256": null,
+      "bytes": 0,
+      "text": "دال"
+    },
+    {
+      "id": "aud.ar.letter.kaf.name",
+      "kind": "audio",
+      "url": null,
+      "sha256": null,
+      "bytes": 0,
+      "text": "كاف"
     },
     {
       "id": "aud.ar.letter.jim.name",
@@ -737,6 +661,30 @@
       "sha256": null,
       "bytes": 0,
       "text": "جيم"
+    },
+    {
+      "id": "aud.ar.letter.sin.name",
+      "kind": "audio",
+      "url": null,
+      "sha256": null,
+      "bytes": 0,
+      "text": "سين"
+    },
+    {
+      "id": "aud.ar.letter.waw.name",
+      "kind": "audio",
+      "url": null,
+      "sha256": null,
+      "bytes": 0,
+      "text": "واو"
+    },
+    {
+      "id": "aud.ar.letter.mim.name",
+      "kind": "audio",
+      "url": null,
+      "sha256": null,
+      "bytes": 0,
+      "text": "ميم"
     },
     {
       "id": "aud.fb.correct_1",
@@ -791,22 +739,438 @@
     {
       "slot": 1,
       "phase": "warmup",
-      "skill": "AR.LETTER.BA.SOUND",
+      "skill": "AR.LETTER.GROUP1.SOUND",
       "variants": {
         "easier": {
-          "task_id": "44d2112a-43d2-442d-841d-07001ebd3000",
-          "exercise_id": "ex.ar.ba.sound.select.01",
-          "skill": "AR.LETTER.BA.SOUND",
+          "task_id": "73292168-7629-4752-8782-05000749d000",
+          "exercise_id": "ex.ar.group1.sound.pair.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
+          "level": 1,
+          "schema": "pair",
+          "mechanic": "memory_cards",
+          "alt_mechanics": [
+            "drag_match"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.match_letter_sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "ar.letter.nun",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.nun",
+                  "face": "audio.sound"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.ta",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ta",
+                  "face": "audio.sound"
+                }
+              }
+            ],
+            "extra_b": []
+          }
+        },
+        "normal": {
+          "task_id": "0b2767d8-e276-4d27-8102-05000b491d00",
+          "exercise_id": "ex.ar.group1.sound.pair.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
+          "level": 1,
+          "schema": "pair",
+          "mechanic": "memory_cards",
+          "alt_mechanics": [
+            "drag_match"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.match_letter_sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "ar.letter.ba",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ba",
+                  "face": "audio.sound"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.ta",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ta",
+                  "face": "audio.sound"
+                }
+              }
+            ],
+            "extra_b": []
+          }
+        },
+        "harder": {
+          "task_id": "b41c28e6-b31c-4b21-8b91-07000fb5b001",
+          "exercise_id": "ex.ar.group1.sound.pair.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
+          "level": 2,
+          "schema": "pair",
+          "mechanic": "memory_cards",
+          "alt_mechanics": [
+            "drag_match"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.match_letter_sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "ar.letter.ba",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ba",
+                  "face": "audio.sound"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.ta",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ta",
+                  "face": "audio.sound"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.nun",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.nun",
+                  "face": "audio.sound"
+                }
+              }
+            ],
+            "extra_b": []
+          }
+        }
+      }
+    },
+    {
+      "slot": 2,
+      "phase": "warmup",
+      "skill": "AR.LETTER.GROUP1.SOUND",
+      "variants": {
+        "easier": {
+          "task_id": "193310b2-1833-4173-8163-01001fad1000",
+          "exercise_id": "ex.ar.group1.sound.select.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
           "level": 1,
           "schema": "select",
           "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "alt_mechanics": [
+            "basket_drop"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
             "audio": [
               "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ba.sound"
+              "aud.ar.letter.nun.sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "options": [
+              {
+                "item": "ar.letter.ta",
+                "face": "glyph"
+              },
+              {
+                "item": "ar.letter.nun",
+                "face": "glyph"
+              }
+            ],
+            "answer": [
+              "ar.letter.nun"
+            ]
+          }
+        },
+        "normal": {
+          "task_id": "3d918d9a-3c91-43b9-83a9-0100019d1000",
+          "exercise_id": "ex.ar.group1.sound.select.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
+          "level": 1,
+          "schema": "select",
+          "mechanic": "listen_pick",
+          "alt_mechanics": [
+            "basket_drop"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.which_letter_sound",
+              "aud.ar.letter.ta.sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "options": [
+              {
+                "item": "ar.letter.ya",
+                "face": "glyph"
+              },
+              {
+                "item": "ar.letter.ta",
+                "face": "glyph"
+              }
+            ],
+            "answer": [
+              "ar.letter.ta"
+            ]
+          }
+        },
+        "harder": {
+          "task_id": "734805c7-7448-4754-86e4-0700029d1b0f",
+          "exercise_id": "ex.ar.group1.sound.select.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
+          "level": 2,
+          "schema": "select",
+          "mechanic": "listen_pick",
+          "alt_mechanics": [
+            "basket_drop"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.which_letter_sound",
+              "aud.ar.letter.ta.sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "options": [
+              {
+                "item": "ar.letter.ta",
+                "face": "glyph"
+              },
+              {
+                "item": "ar.letter.hha",
+                "face": "glyph"
+              },
+              {
+                "item": "ar.letter.shin",
+                "face": "glyph"
+              }
+            ],
+            "answer": [
+              "ar.letter.ta"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "slot": 3,
+      "phase": "core",
+      "skill": "AR.LETTER.GROUP1.SOUND",
+      "variants": {
+        "easier": {
+          "task_id": "c9a344c8-cca3-4cba-8cea-05000d495000",
+          "exercise_id": "ex.ar.group1.sound.pair.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
+          "level": 1,
+          "schema": "pair",
+          "mechanic": "drag_match",
+          "alt_mechanics": [
+            "memory_cards"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.match_letter_sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "ar.letter.nun",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.nun",
+                  "face": "audio.sound"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.ta",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ta",
+                  "face": "audio.sound"
+                }
+              }
+            ],
+            "extra_b": []
+          }
+        },
+        "normal": {
+          "task_id": "7824b7aa-7724-4762-8752-0f0001bd3000",
+          "exercise_id": "ex.ar.group1.sound.pair.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
+          "level": 1,
+          "schema": "pair",
+          "mechanic": "drag_match",
+          "alt_mechanics": [
+            "memory_cards"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.match_letter_sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "ar.letter.ba",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ba",
+                  "face": "audio.sound"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.nun",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.nun",
+                  "face": "audio.sound"
+                }
+              }
+            ],
+            "extra_b": []
+          }
+        },
+        "harder": {
+          "task_id": "187258c5-1572-4167-8137-0d000cc95000",
+          "exercise_id": "ex.ar.group1.sound.pair.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
+          "level": 2,
+          "schema": "pair",
+          "mechanic": "drag_match",
+          "alt_mechanics": [
+            "memory_cards"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.match_letter_sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "ar.letter.nun",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.nun",
+                  "face": "audio.sound"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.ba",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ba",
+                  "face": "audio.sound"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.ta",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ta",
+                  "face": "audio.sound"
+                }
+              }
+            ],
+            "extra_b": []
+          }
+        }
+      }
+    },
+    {
+      "slot": 4,
+      "phase": "core",
+      "skill": "AR.LETTER.GROUP1.SOUND",
+      "variants": {
+        "easier": {
+          "task_id": "d7df4485-d4df-4d5d-8d2d-03007b497007",
+          "exercise_id": "ex.ar.group1.sound.select.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
+          "level": 1,
+          "schema": "select",
+          "mechanic": "basket_drop",
+          "alt_mechanics": [
+            "listen_pick"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.which_letter_sound",
+              "aud.ar.letter.nun.sound"
             ],
             "show": []
           },
@@ -817,36 +1181,38 @@
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.ba",
+                "item": "ar.letter.ain",
                 "face": "glyph"
               }
             ],
             "answer": [
-              "ar.letter.ba"
+              "ar.letter.nun"
             ]
           }
         },
         "normal": {
-          "task_id": "5fc1f2d2-5ec1-45dc-85cc-010003ed1000",
-          "exercise_id": "ex.ar.ba.sound.select.01",
-          "skill": "AR.LETTER.BA.SOUND",
+          "task_id": "42cadcb0-45ca-444c-847c-07003dd93003",
+          "exercise_id": "ex.ar.group1.sound.select.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
           "level": 1,
           "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "mechanic": "basket_drop",
+          "alt_mechanics": [
+            "listen_pick"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
             "audio": [
               "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ba.sound"
+              "aud.ar.letter.nun.sound"
             ],
             "show": []
           },
           "task": {
             "options": [
               {
-                "item": "ar.letter.ba",
+                "item": "ar.letter.nun",
                 "face": "glyph"
               },
               {
@@ -855,95 +1221,285 @@
               }
             ],
             "answer": [
-              "ar.letter.ba"
+              "ar.letter.nun"
             ]
           }
         },
         "harder": {
-          "task_id": "2ba23482-2aa2-429a-828a-0100066d1001",
-          "exercise_id": "ex.ar.ba.sound.select.01",
-          "skill": "AR.LETTER.BA.SOUND",
+          "task_id": "5e640800-6164-4606-8636-3f0004b93000",
+          "exercise_id": "ex.ar.group1.sound.select.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
           "level": 2,
           "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "mechanic": "basket_drop",
+          "alt_mechanics": [
+            "listen_pick"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
             "audio": [
               "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ba.sound"
+              "aud.ar.letter.nun.sound"
             ],
             "show": []
           },
           "task": {
             "options": [
               {
-                "item": "ar.letter.dal",
+                "item": "ar.letter.nun",
+                "face": "glyph"
+              },
+              {
+                "item": "ar.letter.hha",
                 "face": "glyph"
               },
               {
                 "item": "ar.letter.ba",
                 "face": "glyph"
-              },
-              {
-                "item": "ar.letter.lam",
-                "face": "glyph"
               }
             ],
             "answer": [
-              "ar.letter.ba"
+              "ar.letter.nun"
             ]
           }
         }
       }
     },
     {
-      "slot": 2,
-      "phase": "warmup",
-      "skill": "AR.LETTER.BA.SOUND",
+      "slot": 5,
+      "phase": "core",
+      "skill": "AR.LETTER.GROUP1.SOUND",
       "variants": {
         "easier": {
-          "task_id": "201eae55-1d1e-41e1-81b1-3d0007c95000",
-          "exercise_id": "ex.ar.ba.sound.select.01",
-          "skill": "AR.LETTER.BA.SOUND",
+          "task_id": "9aa03ecf-9ba0-49ca-895a-01007ead9007",
+          "exercise_id": "ex.ar.group1.sound.pair.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
+          "level": 1,
+          "schema": "pair",
+          "mechanic": "memory_cards",
+          "alt_mechanics": [
+            "drag_match"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.match_letter_sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "ar.letter.ta",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ta",
+                  "face": "audio.sound"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.ba",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ba",
+                  "face": "audio.sound"
+                }
+              }
+            ],
+            "extra_b": []
+          }
+        },
+        "normal": {
+          "task_id": "43cf62d8-46cf-445c-848c-05000549d000",
+          "exercise_id": "ex.ar.group1.sound.pair.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
+          "level": 1,
+          "schema": "pair",
+          "mechanic": "memory_cards",
+          "alt_mechanics": [
+            "drag_match"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.match_letter_sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "ar.letter.ta",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ta",
+                  "face": "audio.sound"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.ba",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ba",
+                  "face": "audio.sound"
+                }
+              }
+            ],
+            "extra_b": []
+          }
+        },
+        "harder": {
+          "task_id": "e22bd1c7-e32b-4e42-8dd2-0100029d3900",
+          "exercise_id": "ex.ar.group1.sound.pair.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
+          "level": 2,
+          "schema": "pair",
+          "mechanic": "memory_cards",
+          "alt_mechanics": [
+            "drag_match"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.match_letter_sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "ar.letter.nun",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.nun",
+                  "face": "audio.sound"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.ba",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ba",
+                  "face": "audio.sound"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.ta",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ta",
+                  "face": "audio.sound"
+                }
+              }
+            ],
+            "extra_b": []
+          }
+        }
+      }
+    },
+    {
+      "slot": 6,
+      "phase": "core",
+      "skill": "AR.LETTER.GROUP1.SOUND",
+      "variants": {
+        "easier": {
+          "task_id": "55a16da3-56a1-457a-858a-03000295f000",
+          "exercise_id": "ex.ar.group1.sound.select.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
           "level": 1,
           "schema": "select",
           "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "alt_mechanics": [
+            "basket_drop"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
             "audio": [
               "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ba.sound"
+              "aud.ar.letter.ta.sound"
             ],
             "show": []
           },
           "task": {
             "options": [
               {
-                "item": "ar.letter.ta_marbuta",
+                "item": "ar.letter.tha",
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.ba",
+                "item": "ar.letter.ta",
                 "face": "glyph"
               }
             ],
             "answer": [
-              "ar.letter.ba"
+              "ar.letter.ta"
             ]
           }
         },
         "normal": {
-          "task_id": "fc604e5e-fb60-4fa6-8160-07000295fb00",
-          "exercise_id": "ex.ar.ba.sound.select.01",
-          "skill": "AR.LETTER.BA.SOUND",
+          "task_id": "9d7add01-9a7a-49b7-8a07-070005493b00",
+          "exercise_id": "ex.ar.group1.sound.select.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
           "level": 1,
           "schema": "select",
           "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "alt_mechanics": [
+            "basket_drop"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.which_letter_sound",
+              "aud.ar.letter.nun.sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "options": [
+              {
+                "item": "ar.letter.tta",
+                "face": "glyph"
+              },
+              {
+                "item": "ar.letter.nun",
+                "face": "glyph"
+              }
+            ],
+            "answer": [
+              "ar.letter.nun"
+            ]
+          }
+        },
+        "harder": {
+          "task_id": "da88c276-d988-4d88-8df8-030002957007",
+          "exercise_id": "ex.ar.group1.sound.select.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
+          "level": 2,
+          "schema": "select",
+          "mechanic": "listen_pick",
+          "alt_mechanics": [
+            "basket_drop"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -960,484 +1516,11 @@
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.ba",
-                "face": "glyph"
-              }
-            ],
-            "answer": [
-              "ar.letter.ba"
-            ]
-          }
-        },
-        "harder": {
-          "task_id": "c47d5e92-c37d-4c27-8c17-0700026d3000",
-          "exercise_id": "ex.ar.ba.sound.select.01",
-          "skill": "AR.LETTER.BA.SOUND",
-          "level": 2,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
-          "hint": "after_1_error",
-          "timer_s": null,
-          "prompt": {
-            "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ba.sound"
-            ],
-            "show": []
-          },
-          "task": {
-            "options": [
-              {
-                "item": "ar.letter.dal",
+                "item": "ar.letter.ain",
                 "face": "glyph"
               },
               {
                 "item": "ar.letter.ba",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.mim",
-                "face": "glyph"
-              }
-            ],
-            "answer": [
-              "ar.letter.ba"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "slot": 3,
-      "phase": "core",
-      "skill": "AR.LETTER.BA.SOUND",
-      "variants": {
-        "easier": {
-          "task_id": "51af98b2-50af-44fa-84ea-01000fad1000",
-          "exercise_id": "ex.ar.ba.sound.select.01",
-          "skill": "AR.LETTER.BA.SOUND",
-          "level": 1,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
-          "hint": "after_1_error",
-          "timer_s": null,
-          "prompt": {
-            "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ba.sound"
-            ],
-            "show": []
-          },
-          "task": {
-            "options": [
-              {
-                "item": "ar.letter.ba",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.shin",
-                "face": "glyph"
-              }
-            ],
-            "answer": [
-              "ar.letter.ba"
-            ]
-          }
-        },
-        "normal": {
-          "task_id": "e3122e99-e012-4e11-8e61-030007797001",
-          "exercise_id": "ex.ar.ba.sound.select.01",
-          "skill": "AR.LETTER.BA.SOUND",
-          "level": 1,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
-          "hint": "after_1_error",
-          "timer_s": null,
-          "prompt": {
-            "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ba.sound"
-            ],
-            "show": []
-          },
-          "task": {
-            "options": [
-              {
-                "item": "ar.letter.ra",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.ba",
-                "face": "glyph"
-              }
-            ],
-            "answer": [
-              "ar.letter.ba"
-            ]
-          }
-        },
-        "harder": {
-          "task_id": "094328a0-c432-4b43-8e43-050005f95001",
-          "exercise_id": "ex.ar.ba.sound.select.01",
-          "skill": "AR.LETTER.BA.SOUND",
-          "level": 2,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
-          "hint": "after_1_error",
-          "timer_s": null,
-          "prompt": {
-            "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ba.sound"
-            ],
-            "show": []
-          },
-          "task": {
-            "options": [
-              {
-                "item": "ar.letter.tha",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.ba",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.kaf",
-                "face": "glyph"
-              }
-            ],
-            "answer": [
-              "ar.letter.ba"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "slot": 4,
-      "phase": "core",
-      "skill": "AR.LETTER.BA.SOUND",
-      "variants": {
-        "easier": {
-          "task_id": "c99adf5a-c89a-4c79-8c69-0100029d1000",
-          "exercise_id": "ex.ar.ba.sound.select.01",
-          "skill": "AR.LETTER.BA.SOUND",
-          "level": 1,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
-          "hint": "after_1_error",
-          "timer_s": null,
-          "prompt": {
-            "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ba.sound"
-            ],
-            "show": []
-          },
-          "task": {
-            "options": [
-              {
-                "item": "ar.letter.dal",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.ba",
-                "face": "glyph"
-              }
-            ],
-            "answer": [
-              "ar.letter.ba"
-            ]
-          }
-        },
-        "normal": {
-          "task_id": "442df516-432d-4422-8492-07000695b000",
-          "exercise_id": "ex.ar.ba.sound.select.01",
-          "skill": "AR.LETTER.BA.SOUND",
-          "level": 1,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
-          "hint": "after_1_error",
-          "timer_s": null,
-          "prompt": {
-            "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ba.sound"
-            ],
-            "show": []
-          },
-          "task": {
-            "options": [
-              {
-                "item": "ar.letter.alif",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.ba",
-                "face": "glyph"
-              }
-            ],
-            "answer": [
-              "ar.letter.ba"
-            ]
-          }
-        },
-        "harder": {
-          "task_id": "025760a0-5576-4457-8757-070005f93000",
-          "exercise_id": "ex.ar.ba.sound.select.01",
-          "skill": "AR.LETTER.BA.SOUND",
-          "level": 2,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
-          "hint": "after_1_error",
-          "timer_s": null,
-          "prompt": {
-            "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ba.sound"
-            ],
-            "show": []
-          },
-          "task": {
-            "options": [
-              {
-                "item": "ar.letter.fa",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.kha",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.ba",
-                "face": "glyph"
-              }
-            ],
-            "answer": [
-              "ar.letter.ba"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "slot": 5,
-      "phase": "core",
-      "skill": "AR.LETTER.BA.SOUND",
-      "variants": {
-        "easier": {
-          "task_id": "c26e5972-c16e-4c06-8bf6-03000ead7f00",
-          "exercise_id": "ex.ar.ba.sound.select.01",
-          "skill": "AR.LETTER.BA.SOUND",
-          "level": 1,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
-          "hint": "after_1_error",
-          "timer_s": null,
-          "prompt": {
-            "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ba.sound"
-            ],
-            "show": []
-          },
-          "task": {
-            "options": [
-              {
-                "item": "ar.letter.alif",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.ba",
-                "face": "glyph"
-              }
-            ],
-            "answer": [
-              "ar.letter.ba"
-            ]
-          }
-        },
-        "normal": {
-          "task_id": "4ff67a23-50f6-451f-852f-1f0001953000",
-          "exercise_id": "ex.ar.ba.sound.select.01",
-          "skill": "AR.LETTER.BA.SOUND",
-          "level": 1,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
-          "hint": "after_1_error",
-          "timer_s": null,
-          "prompt": {
-            "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ba.sound"
-            ],
-            "show": []
-          },
-          "task": {
-            "options": [
-              {
-                "item": "ar.letter.ba",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.kha",
-                "face": "glyph"
-              }
-            ],
-            "answer": [
-              "ar.letter.ba"
-            ]
-          }
-        },
-        "harder": {
-          "task_id": "2d382346-2c38-42b3-8323-010002f51900",
-          "exercise_id": "ex.ar.ba.sound.select.01",
-          "skill": "AR.LETTER.BA.SOUND",
-          "level": 2,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
-          "hint": "after_1_error",
-          "timer_s": null,
-          "prompt": {
-            "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ba.sound"
-            ],
-            "show": []
-          },
-          "task": {
-            "options": [
-              {
-                "item": "ar.letter.mim",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.kaf",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.ba",
-                "face": "glyph"
-              }
-            ],
-            "answer": [
-              "ar.letter.ba"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "slot": 6,
-      "phase": "core",
-      "skill": "AR.LETTER.BA.SOUND",
-      "variants": {
-        "easier": {
-          "task_id": "755ff65e-745f-4735-87a5-010002959000",
-          "exercise_id": "ex.ar.ba.sound.select.01",
-          "skill": "AR.LETTER.BA.SOUND",
-          "level": 1,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
-          "hint": "after_1_error",
-          "timer_s": null,
-          "prompt": {
-            "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ba.sound"
-            ],
-            "show": []
-          },
-          "task": {
-            "options": [
-              {
-                "item": "ar.letter.dal",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.ba",
-                "face": "glyph"
-              }
-            ],
-            "answer": [
-              "ar.letter.ba"
-            ]
-          }
-        },
-        "normal": {
-          "task_id": "93c5faa3-94c5-495c-896c-070006953000",
-          "exercise_id": "ex.ar.ba.sound.select.01",
-          "skill": "AR.LETTER.BA.SOUND",
-          "level": 1,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
-          "hint": "after_1_error",
-          "timer_s": null,
-          "prompt": {
-            "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ba.sound"
-            ],
-            "show": []
-          },
-          "task": {
-            "options": [
-              {
-                "item": "ar.letter.sin",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.ba",
-                "face": "glyph"
-              }
-            ],
-            "answer": [
-              "ar.letter.ba"
-            ]
-          }
-        },
-        "harder": {
-          "task_id": "7ef154dc-81f1-480f-87bf-ff000d49fb00",
-          "exercise_id": "ex.ar.ba.sound.select.01",
-          "skill": "AR.LETTER.BA.SOUND",
-          "level": 2,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
-          "hint": "after_1_error",
-          "timer_s": null,
-          "prompt": {
-            "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ba.sound"
-            ],
-            "show": []
-          },
-          "task": {
-            "options": [
-              {
-                "item": "ar.letter.ya",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.ba",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.tta",
                 "face": "glyph"
               }
             ],
@@ -1451,62 +1534,180 @@
     {
       "slot": 7,
       "phase": "core",
-      "skill": "AR.LETTER.BA.SOUND",
+      "skill": "AR.LETTER.GROUP1.SOUND",
       "variants": {
         "easier": {
-          "task_id": "f23d31b7-f33d-4f43-8ed3-010002fd1900",
-          "exercise_id": "ex.ar.ba.sound.select.01",
-          "skill": "AR.LETTER.BA.SOUND",
+          "task_id": "7494dca1-7194-4729-8779-05000b495003",
+          "exercise_id": "ex.ar.group1.sound.pair.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
           "level": 1,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "schema": "pair",
+          "mechanic": "drag_match",
+          "alt_mechanics": [
+            "memory_cards"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
             "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ba.sound"
+              "aud.prompt.ar.match_letter_sound"
             ],
             "show": []
           },
           "task": {
-            "options": [
+            "pairs": [
               {
-                "item": "ar.letter.shin",
-                "face": "glyph"
+                "a": {
+                  "item": "ar.letter.ta",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ta",
+                  "face": "audio.sound"
+                }
               },
               {
-                "item": "ar.letter.ba",
-                "face": "glyph"
+                "a": {
+                  "item": "ar.letter.ba",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ba",
+                  "face": "audio.sound"
+                }
               }
             ],
-            "answer": [
-              "ar.letter.ba"
-            ]
+            "extra_b": []
           }
         },
         "normal": {
-          "task_id": "5c983f67-5d98-45e9-8579-01007f9d9007",
-          "exercise_id": "ex.ar.ba.sound.select.01",
-          "skill": "AR.LETTER.BA.SOUND",
+          "task_id": "a93ceb2e-a83c-4a73-8ae3-010002b59001",
+          "exercise_id": "ex.ar.group1.sound.pair.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
+          "level": 1,
+          "schema": "pair",
+          "mechanic": "drag_match",
+          "alt_mechanics": [
+            "memory_cards"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.match_letter_sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "ar.letter.nun",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.nun",
+                  "face": "audio.sound"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.ta",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ta",
+                  "face": "audio.sound"
+                }
+              }
+            ],
+            "extra_b": []
+          }
+        },
+        "harder": {
+          "task_id": "c2e992c6-c1e9-4c0e-8c7e-030003f57001",
+          "exercise_id": "ex.ar.group1.sound.pair.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
+          "level": 2,
+          "schema": "pair",
+          "mechanic": "drag_match",
+          "alt_mechanics": [
+            "memory_cards"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.match_letter_sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "ar.letter.ta",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ta",
+                  "face": "audio.sound"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.ba",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ba",
+                  "face": "audio.sound"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.nun",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.nun",
+                  "face": "audio.sound"
+                }
+              }
+            ],
+            "extra_b": []
+          }
+        }
+      }
+    },
+    {
+      "slot": 8,
+      "phase": "core",
+      "skill": "AR.LETTER.GROUP1.SOUND",
+      "variants": {
+        "easier": {
+          "task_id": "ad433e33-ae43-4af4-8b04-030001f51f00",
+          "exercise_id": "ex.ar.group1.sound.select.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
           "level": 1,
           "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "mechanic": "basket_drop",
+          "alt_mechanics": [
+            "listen_pick"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
             "audio": [
               "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ba.sound"
+              "aud.ar.letter.ta.sound"
             ],
             "show": []
           },
           "task": {
             "options": [
               {
-                "item": "ar.letter.ba",
+                "item": "ar.letter.ta",
                 "face": "glyph"
               },
               {
@@ -1515,128 +1716,55 @@
               }
             ],
             "answer": [
-              "ar.letter.ba"
-            ]
-          }
-        },
-        "harder": {
-          "task_id": "0fc883cb-10c8-411c-812c-1f0006953000",
-          "exercise_id": "ex.ar.ba.sound.select.01",
-          "skill": "AR.LETTER.BA.SOUND",
-          "level": 2,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
-          "hint": "after_1_error",
-          "timer_s": null,
-          "prompt": {
-            "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ba.sound"
-            ],
-            "show": []
-          },
-          "task": {
-            "options": [
-              {
-                "item": "ar.letter.tha",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.lam",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.ba",
-                "face": "glyph"
-              }
-            ],
-            "answer": [
-              "ar.letter.ba"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "slot": 8,
-      "phase": "core",
-      "skill": "AR.LETTER.BA.SOUND",
-      "variants": {
-        "easier": {
-          "task_id": "b950ff13-ba51-4bb5-8bc5-0301ffb57000",
-          "exercise_id": "ex.ar.ba.sound.select.01",
-          "skill": "AR.LETTER.BA.SOUND",
-          "level": 1,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
-          "hint": "after_1_error",
-          "timer_s": null,
-          "prompt": {
-            "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ba.sound"
-            ],
-            "show": []
-          },
-          "task": {
-            "options": [
-              {
-                "item": "ar.letter.kha",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.ba",
-                "face": "glyph"
-              }
-            ],
-            "answer": [
-              "ar.letter.ba"
+              "ar.letter.ta"
             ]
           }
         },
         "normal": {
-          "task_id": "832e9fa2-822e-4812-8802-010001ad1000",
-          "exercise_id": "ex.ar.ba.sound.select.01",
-          "skill": "AR.LETTER.BA.SOUND",
+          "task_id": "a930faec-ac30-4ab3-8a63-05000549d000",
+          "exercise_id": "ex.ar.group1.sound.select.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
           "level": 1,
           "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "mechanic": "basket_drop",
+          "alt_mechanics": [
+            "listen_pick"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
             "audio": [
               "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ba.sound"
+              "aud.ar.letter.nun.sound"
             ],
             "show": []
           },
           "task": {
             "options": [
               {
-                "item": "ar.letter.ba",
+                "item": "ar.letter.qaf",
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.kha",
+                "item": "ar.letter.nun",
                 "face": "glyph"
               }
             ],
             "answer": [
-              "ar.letter.ba"
+              "ar.letter.nun"
             ]
           }
         },
         "harder": {
-          "task_id": "043278f5-1327-4232-8ff3-05000cc9fd00",
-          "exercise_id": "ex.ar.ba.sound.select.01",
-          "skill": "AR.LETTER.BA.SOUND",
+          "task_id": "533b6713-543b-4553-8563-07000fb53000",
+          "exercise_id": "ex.ar.group1.sound.select.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
           "level": 2,
           "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "mechanic": "basket_drop",
+          "alt_mechanics": [
+            "listen_pick"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -1649,7 +1777,7 @@
           "task": {
             "options": [
               {
-                "item": "ar.letter.ta_marbuta",
+                "item": "ar.letter.fa",
                 "face": "glyph"
               },
               {
@@ -1657,7 +1785,7 @@
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.ra",
+                "item": "ar.letter.nun",
                 "face": "glyph"
               }
             ],
@@ -1671,109 +1799,148 @@
     {
       "slot": 9,
       "phase": "core",
-      "skill": "AR.LETTER.TA.SOUND",
+      "skill": "AR.LETTER.GROUP1.SOUND",
       "variants": {
         "easier": {
-          "task_id": "ec4edb62-eb4e-4ea4-8e94-070002ad3000",
-          "exercise_id": "ex.ar.ta.sound.select.01",
-          "skill": "AR.LETTER.TA.SOUND",
+          "task_id": "98b47cfc-9bb4-49ab-895b-0300fd49f00f",
+          "exercise_id": "ex.ar.group1.sound.pair.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
           "level": 1,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "schema": "pair",
+          "mechanic": "memory_cards",
+          "alt_mechanics": [
+            "drag_match"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
             "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ta.sound"
+              "aud.prompt.ar.match_letter_sound"
             ],
             "show": []
           },
           "task": {
-            "options": [
+            "pairs": [
               {
-                "item": "ar.letter.mim",
-                "face": "glyph"
+                "a": {
+                  "item": "ar.letter.ta",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ta",
+                  "face": "audio.sound"
+                }
               },
               {
-                "item": "ar.letter.ta",
-                "face": "glyph"
+                "a": {
+                  "item": "ar.letter.ba",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ba",
+                  "face": "audio.sound"
+                }
               }
             ],
-            "answer": [
-              "ar.letter.ta"
-            ]
+            "extra_b": []
           }
         },
         "normal": {
-          "task_id": "c7703812-c670-4c57-8c47-01000e6d1000",
-          "exercise_id": "ex.ar.ta.sound.select.01",
-          "skill": "AR.LETTER.TA.SOUND",
+          "task_id": "b50863e6-b408-4b30-8ba0-010001b59000",
+          "exercise_id": "ex.ar.group1.sound.pair.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
           "level": 1,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "schema": "pair",
+          "mechanic": "memory_cards",
+          "alt_mechanics": [
+            "drag_match"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
             "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ta.sound"
+              "aud.prompt.ar.match_letter_sound"
             ],
             "show": []
           },
           "task": {
-            "options": [
+            "pairs": [
               {
-                "item": "ar.letter.nun",
-                "face": "glyph"
+                "a": {
+                  "item": "ar.letter.ta",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ta",
+                  "face": "audio.sound"
+                }
               },
               {
-                "item": "ar.letter.ta",
-                "face": "glyph"
+                "a": {
+                  "item": "ar.letter.nun",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.nun",
+                  "face": "audio.sound"
+                }
               }
             ],
-            "answer": [
-              "ar.letter.ta"
-            ]
+            "extra_b": []
           }
         },
         "harder": {
-          "task_id": "71b71da7-72b7-473b-86cb-0300029d1f00",
-          "exercise_id": "ex.ar.ta.sound.select.01",
-          "skill": "AR.LETTER.TA.SOUND",
+          "task_id": "f7de3496-f6de-4f5d-8fcd-010007959000",
+          "exercise_id": "ex.ar.group1.sound.pair.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
           "level": 2,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "schema": "pair",
+          "mechanic": "memory_cards",
+          "alt_mechanics": [
+            "drag_match"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
             "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ta.sound"
+              "aud.prompt.ar.match_letter_sound"
             ],
             "show": []
           },
           "task": {
-            "options": [
+            "pairs": [
               {
-                "item": "ar.letter.alif",
-                "face": "glyph"
+                "a": {
+                  "item": "ar.letter.nun",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.nun",
+                  "face": "audio.sound"
+                }
               },
               {
-                "item": "ar.letter.shin",
-                "face": "glyph"
+                "a": {
+                  "item": "ar.letter.ta",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ta",
+                  "face": "audio.sound"
+                }
               },
               {
-                "item": "ar.letter.ta",
-                "face": "glyph"
+                "a": {
+                  "item": "ar.letter.ba",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ba",
+                  "face": "audio.sound"
+                }
               }
             ],
-            "answer": [
-              "ar.letter.ta"
-            ]
+            "extra_b": []
           }
         }
       }
@@ -1781,16 +1948,18 @@
     {
       "slot": 10,
       "phase": "core",
-      "skill": "AR.LETTER.TA.SOUND",
+      "skill": "AR.LETTER.GROUP1.SOUND",
       "variants": {
         "easier": {
-          "task_id": "7cc85dcc-7fc8-47ec-879c-03003f497003",
-          "exercise_id": "ex.ar.ta.sound.select.01",
-          "skill": "AR.LETTER.TA.SOUND",
+          "task_id": "9d62f5b4-a062-49f6-89a6-3d000fd95000",
+          "exercise_id": "ex.ar.group1.sound.select.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
           "level": 1,
           "schema": "select",
           "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "alt_mechanics": [
+            "basket_drop"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -1807,7 +1976,7 @@
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.lam",
+                "item": "ar.letter.ya",
                 "face": "glyph"
               }
             ],
@@ -1817,13 +1986,15 @@
           }
         },
         "normal": {
-          "task_id": "b53cc4f0-b83c-4b73-8ba3-0d000d59d000",
-          "exercise_id": "ex.ar.ta.sound.select.01",
-          "skill": "AR.LETTER.TA.SOUND",
+          "task_id": "50c85782-4fc8-44ec-84dc-1f00026d3000",
+          "exercise_id": "ex.ar.group1.sound.select.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
           "level": 1,
           "schema": "select",
           "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "alt_mechanics": [
+            "basket_drop"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -1836,11 +2007,11 @@
           "task": {
             "options": [
               {
-                "item": "ar.letter.ta",
+                "item": "ar.letter.shin",
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.shin",
+                "item": "ar.letter.ta",
                 "face": "glyph"
               }
             ],
@@ -1850,90 +2021,15 @@
           }
         },
         "harder": {
-          "task_id": "480c15aa-470c-4460-8450-0f0001bd3000",
-          "exercise_id": "ex.ar.ta.sound.select.01",
-          "skill": "AR.LETTER.TA.SOUND",
+          "task_id": "f6524f1f-f752-4f85-8f15-01001fad9001",
+          "exercise_id": "ex.ar.group1.sound.select.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
           "level": 2,
           "schema": "select",
           "mechanic": "listen_pick",
-          "alt_mechanics": [],
-          "hint": "after_1_error",
-          "timer_s": null,
-          "prompt": {
-            "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ta.sound"
-            ],
-            "show": []
-          },
-          "task": {
-            "options": [
-              {
-                "item": "ar.letter.ra",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.fa",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.ta",
-                "face": "glyph"
-              }
-            ],
-            "answer": [
-              "ar.letter.ta"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "slot": 11,
-      "phase": "core",
-      "skill": "AR.LETTER.TA.SOUND",
-      "variants": {
-        "easier": {
-          "task_id": "b252e42b-b352-4b45-8b55-010001951000",
-          "exercise_id": "ex.ar.ta.sound.select.01",
-          "skill": "AR.LETTER.TA.SOUND",
-          "level": 1,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
-          "hint": "after_1_error",
-          "timer_s": null,
-          "prompt": {
-            "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ta.sound"
-            ],
-            "show": []
-          },
-          "task": {
-            "options": [
-              {
-                "item": "ar.letter.kha",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.ta",
-                "face": "glyph"
-              }
-            ],
-            "answer": [
-              "ar.letter.ta"
-            ]
-          }
-        },
-        "normal": {
-          "task_id": "cd61aedb-ce61-4cf6-8d06-03001eb51f00",
-          "exercise_id": "ex.ar.ta.sound.select.01",
-          "skill": "AR.LETTER.TA.SOUND",
-          "level": 1,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "alt_mechanics": [
+            "basket_drop"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -1952,42 +2048,9 @@
               {
                 "item": "ar.letter.ta",
                 "face": "glyph"
-              }
-            ],
-            "answer": [
-              "ar.letter.ta"
-            ]
-          }
-        },
-        "harder": {
-          "task_id": "f229137f-f329-4f42-8ed2-0100066d1900",
-          "exercise_id": "ex.ar.ta.sound.select.01",
-          "skill": "AR.LETTER.TA.SOUND",
-          "level": 2,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
-          "hint": "after_1_error",
-          "timer_s": null,
-          "prompt": {
-            "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ta.sound"
-            ],
-            "show": []
-          },
-          "task": {
-            "options": [
-              {
-                "item": "ar.letter.dal",
-                "face": "glyph"
               },
               {
-                "item": "ar.letter.fa",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.ta",
+                "item": "ar.letter.ra",
                 "face": "glyph"
               }
             ],
@@ -1999,24 +2062,175 @@
       }
     },
     {
-      "slot": 12,
+      "slot": 11,
       "phase": "core",
-      "skill": "AR.LETTER.TA.SOUND",
+      "skill": "AR.LETTER.GROUP1.SOUND",
       "variants": {
         "easier": {
-          "task_id": "40d31ecb-41d3-442d-843d-01003e951000",
-          "exercise_id": "ex.ar.ta.sound.select.01",
-          "skill": "AR.LETTER.TA.SOUND",
+          "task_id": "b617c5ff-b717-4b81-8b11-0100026d9007",
+          "exercise_id": "ex.ar.group1.sound.pair.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
+          "level": 1,
+          "schema": "pair",
+          "mechanic": "drag_match",
+          "alt_mechanics": [
+            "memory_cards"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.match_letter_sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "ar.letter.ta",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ta",
+                  "face": "audio.sound"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.nun",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.nun",
+                  "face": "audio.sound"
+                }
+              }
+            ],
+            "extra_b": []
+          }
+        },
+        "normal": {
+          "task_id": "aa974ec2-a997-4a89-8a79-030003edf000",
+          "exercise_id": "ex.ar.group1.sound.pair.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
+          "level": 1,
+          "schema": "pair",
+          "mechanic": "drag_match",
+          "alt_mechanics": [
+            "memory_cards"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.match_letter_sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "ar.letter.ta",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ta",
+                  "face": "audio.sound"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.nun",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.nun",
+                  "face": "audio.sound"
+                }
+              }
+            ],
+            "extra_b": []
+          }
+        },
+        "harder": {
+          "task_id": "d4fe511f-d5fe-4d6f-8cff-010003ad1900",
+          "exercise_id": "ex.ar.group1.sound.pair.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
+          "level": 2,
+          "schema": "pair",
+          "mechanic": "drag_match",
+          "alt_mechanics": [
+            "memory_cards"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.match_letter_sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "ar.letter.ba",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ba",
+                  "face": "audio.sound"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.nun",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.nun",
+                  "face": "audio.sound"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.ta",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ta",
+                  "face": "audio.sound"
+                }
+              }
+            ],
+            "extra_b": []
+          }
+        }
+      }
+    },
+    {
+      "slot": 12,
+      "phase": "core",
+      "skill": "AR.LETTER.GROUP1.SOUND",
+      "variants": {
+        "easier": {
+          "task_id": "b47142db-b571-4b67-8b77-010006b51000",
+          "exercise_id": "ex.ar.group1.sound.select.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
           "level": 1,
           "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "mechanic": "basket_drop",
+          "alt_mechanics": [
+            "listen_pick"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
             "audio": [
               "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ta.sound"
+              "aud.ar.letter.ba.sound"
             ],
             "show": []
           },
@@ -2027,23 +2241,25 @@
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.ta",
+                "item": "ar.letter.nun",
                 "face": "glyph"
               }
             ],
             "answer": [
-              "ar.letter.ta"
+              "ar.letter.ba"
             ]
           }
         },
         "normal": {
-          "task_id": "588f3fc6-578f-4568-85d8-0f0001f5b007",
-          "exercise_id": "ex.ar.ta.sound.select.01",
-          "skill": "AR.LETTER.TA.SOUND",
+          "task_id": "516a9257-526a-4536-84c6-030001bd1f00",
+          "exercise_id": "ex.ar.group1.sound.select.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
           "level": 1,
           "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "mechanic": "basket_drop",
+          "alt_mechanics": [
+            "listen_pick"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -2056,11 +2272,11 @@
           "task": {
             "options": [
               {
-                "item": "ar.letter.lam",
+                "item": "ar.letter.ta",
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.ta",
+                "item": "ar.letter.ra",
                 "face": "glyph"
               }
             ],
@@ -2070,39 +2286,41 @@
           }
         },
         "harder": {
-          "task_id": "f9d3b98d-f6d3-4f7d-8f4d-0f000d593000",
-          "exercise_id": "ex.ar.ta.sound.select.01",
-          "skill": "AR.LETTER.TA.SOUND",
+          "task_id": "e2743b8e-e174-4e07-8e77-030002757007",
+          "exercise_id": "ex.ar.group1.sound.select.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
           "level": 2,
           "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "mechanic": "basket_drop",
+          "alt_mechanics": [
+            "listen_pick"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
             "audio": [
               "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ta.sound"
+              "aud.ar.letter.ba.sound"
             ],
             "show": []
           },
           "task": {
             "options": [
               {
-                "item": "ar.letter.ta",
+                "item": "ar.letter.dal",
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.ain",
+                "item": "ar.letter.kaf",
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.sin",
+                "item": "ar.letter.ba",
                 "face": "glyph"
               }
             ],
             "answer": [
-              "ar.letter.ta"
+              "ar.letter.ba"
             ]
           }
         }
@@ -2111,49 +2329,202 @@
     {
       "slot": 13,
       "phase": "core",
-      "skill": "AR.LETTER.NUN.SOUND",
+      "skill": "AR.LETTER.GROUP1.SOUND",
       "variants": {
         "easier": {
-          "task_id": "b128de9e-b028-4af2-8b62-010003951900",
-          "exercise_id": "ex.ar.nun.sound.select.01",
-          "skill": "AR.LETTER.NUN.SOUND",
+          "task_id": "f4d0249f-f5d0-4f6d-8efd-010002ad1900",
+          "exercise_id": "ex.ar.group1.sound.pair.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
+          "level": 1,
+          "schema": "pair",
+          "mechanic": "memory_cards",
+          "alt_mechanics": [
+            "drag_match"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.match_letter_sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "ar.letter.ta",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ta",
+                  "face": "audio.sound"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.ba",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ba",
+                  "face": "audio.sound"
+                }
+              }
+            ],
+            "extra_b": []
+          }
+        },
+        "normal": {
+          "task_id": "9d386d35-9a38-49b3-8983-070005493000",
+          "exercise_id": "ex.ar.group1.sound.pair.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
+          "level": 1,
+          "schema": "pair",
+          "mechanic": "memory_cards",
+          "alt_mechanics": [
+            "drag_match"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.match_letter_sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "ar.letter.ta",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ta",
+                  "face": "audio.sound"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.nun",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.nun",
+                  "face": "audio.sound"
+                }
+              }
+            ],
+            "extra_b": []
+          }
+        },
+        "harder": {
+          "task_id": "67f7575c-6af7-469f-864f-0d000b49d000",
+          "exercise_id": "ex.ar.group1.sound.pair.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
+          "level": 2,
+          "schema": "pair",
+          "mechanic": "memory_cards",
+          "alt_mechanics": [
+            "drag_match"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.match_letter_sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "ar.letter.ta",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ta",
+                  "face": "audio.sound"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.ba",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ba",
+                  "face": "audio.sound"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.nun",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.nun",
+                  "face": "audio.sound"
+                }
+              }
+            ],
+            "extra_b": []
+          }
+        }
+      }
+    },
+    {
+      "slot": 14,
+      "phase": "practice",
+      "skill": "AR.LETTER.GROUP1.SOUND",
+      "variants": {
+        "easier": {
+          "task_id": "e34dc79d-e04d-4e14-8de4-030005793f00",
+          "exercise_id": "ex.ar.group1.sound.select.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
           "level": 1,
           "schema": "select",
           "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "alt_mechanics": [
+            "basket_drop"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
             "audio": [
               "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.nun.sound"
+              "aud.ar.letter.ta.sound"
             ],
             "show": []
           },
           "task": {
             "options": [
               {
-                "item": "ar.letter.mim",
+                "item": "ar.letter.ta",
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.nun",
+                "item": "ar.letter.jim",
                 "face": "glyph"
               }
             ],
             "answer": [
-              "ar.letter.nun"
+              "ar.letter.ta"
             ]
           }
         },
         "normal": {
-          "task_id": "54763e55-5176-4527-84f7-050007c91d00",
-          "exercise_id": "ex.ar.nun.sound.select.01",
-          "skill": "AR.LETTER.NUN.SOUND",
+          "task_id": "c012e3cd-bd12-4be1-8bb1-7d003cd95003",
+          "exercise_id": "ex.ar.group1.sound.select.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
           "level": 1,
           "schema": "select",
           "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "alt_mechanics": [
+            "basket_drop"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -2170,7 +2541,7 @@
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.ya",
+                "item": "ar.letter.alif",
                 "face": "glyph"
               }
             ],
@@ -2180,13 +2551,245 @@
           }
         },
         "harder": {
-          "task_id": "1e7c5fe6-1d7c-41c7-8237-030001b53f00",
-          "exercise_id": "ex.ar.nun.sound.select.01",
-          "skill": "AR.LETTER.NUN.SOUND",
+          "task_id": "41f46c41-3ef4-43ff-844f-7f000bc97b00",
+          "exercise_id": "ex.ar.group1.sound.select.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
           "level": 2,
           "schema": "select",
           "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "alt_mechanics": [
+            "basket_drop"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.which_letter_sound",
+              "aud.ar.letter.nun.sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "options": [
+              {
+                "item": "ar.letter.ra",
+                "face": "glyph"
+              },
+              {
+                "item": "ar.letter.nun",
+                "face": "glyph"
+              },
+              {
+                "item": "ar.letter.ta_marbuta",
+                "face": "glyph"
+              }
+            ],
+            "answer": [
+              "ar.letter.nun"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "slot": 15,
+      "phase": "core",
+      "skill": "AR.LETTER.GROUP1.SOUND",
+      "variants": {
+        "easier": {
+          "task_id": "a70a04cf-a80a-4a90-8a20-0f0002adb03f",
+          "exercise_id": "ex.ar.group1.sound.pair.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
+          "level": 1,
+          "schema": "pair",
+          "mechanic": "drag_match",
+          "alt_mechanics": [
+            "memory_cards"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.match_letter_sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "ar.letter.ba",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ba",
+                  "face": "audio.sound"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.ta",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ta",
+                  "face": "audio.sound"
+                }
+              }
+            ],
+            "extra_b": []
+          }
+        },
+        "normal": {
+          "task_id": "aacf26e8-adcf-4acc-8afc-07000d493000",
+          "exercise_id": "ex.ar.group1.sound.pair.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
+          "level": 1,
+          "schema": "pair",
+          "mechanic": "drag_match",
+          "alt_mechanics": [
+            "memory_cards"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.match_letter_sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "ar.letter.ta",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ta",
+                  "face": "audio.sound"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.ba",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ba",
+                  "face": "audio.sound"
+                }
+              }
+            ],
+            "extra_b": []
+          }
+        },
+        "harder": {
+          "task_id": "aa3e5807-ab3e-4ac3-8a53-0100019d9000",
+          "exercise_id": "ex.ar.group1.sound.pair.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
+          "level": 2,
+          "schema": "pair",
+          "mechanic": "drag_match",
+          "alt_mechanics": [
+            "memory_cards"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.match_letter_sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "ar.letter.ta",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ta",
+                  "face": "audio.sound"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.nun",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.nun",
+                  "face": "audio.sound"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.ba",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ba",
+                  "face": "audio.sound"
+                }
+              }
+            ],
+            "extra_b": []
+          }
+        }
+      }
+    },
+    {
+      "slot": 16,
+      "phase": "core",
+      "skill": "AR.LETTER.GROUP1.SOUND",
+      "variants": {
+        "easier": {
+          "task_id": "c027ed10-c327-4c22-8c52-03001cd97000",
+          "exercise_id": "ex.ar.group1.sound.select.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
+          "level": 1,
+          "schema": "select",
+          "mechanic": "basket_drop",
+          "alt_mechanics": [
+            "listen_pick"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.which_letter_sound",
+              "aud.ar.letter.ta.sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "options": [
+              {
+                "item": "ar.letter.kaf",
+                "face": "glyph"
+              },
+              {
+                "item": "ar.letter.ta",
+                "face": "glyph"
+              }
+            ],
+            "answer": [
+              "ar.letter.ta"
+            ]
+          }
+        },
+        "normal": {
+          "task_id": "c3dc9da2-c2dc-4c1d-8c0d-010001ad1000",
+          "exercise_id": "ex.ar.group1.sound.select.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
+          "level": 1,
+          "schema": "select",
+          "mechanic": "basket_drop",
+          "alt_mechanics": [
+            "listen_pick"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -2205,83 +2808,6 @@
               {
                 "item": "ar.letter.ra",
                 "face": "glyph"
-              },
-              {
-                "item": "ar.letter.alif",
-                "face": "glyph"
-              }
-            ],
-            "answer": [
-              "ar.letter.nun"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "slot": 14,
-      "phase": "practice",
-      "skill": "AR.LETTER.NUN.SOUND",
-      "variants": {
-        "easier": {
-          "task_id": "a2cb6564-a5cb-4a4c-89fc-07000f793b00",
-          "exercise_id": "ex.ar.nun.sound.select.01",
-          "skill": "AR.LETTER.NUN.SOUND",
-          "level": 1,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
-          "hint": "after_1_error",
-          "timer_s": null,
-          "prompt": {
-            "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.nun.sound"
-            ],
-            "show": []
-          },
-          "task": {
-            "options": [
-              {
-                "item": "ar.letter.qaf",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.nun",
-                "face": "glyph"
-              }
-            ],
-            "answer": [
-              "ar.letter.nun"
-            ]
-          }
-        },
-        "normal": {
-          "task_id": "ecb61280-efb6-4eeb-8f1b-030005b91f00",
-          "exercise_id": "ex.ar.nun.sound.select.01",
-          "skill": "AR.LETTER.NUN.SOUND",
-          "level": 1,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
-          "hint": "after_1_error",
-          "timer_s": null,
-          "prompt": {
-            "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.nun.sound"
-            ],
-            "show": []
-          },
-          "task": {
-            "options": [
-              {
-                "item": "ar.letter.nun",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.ba",
-                "face": "glyph"
               }
             ],
             "answer": [
@@ -2290,13 +2816,15 @@
           }
         },
         "harder": {
-          "task_id": "acafc6db-adaf-4aea-8afa-01000eb51000",
-          "exercise_id": "ex.ar.nun.sound.select.01",
-          "skill": "AR.LETTER.NUN.SOUND",
+          "task_id": "657ccc3b-667c-4677-8687-030001f5f001",
+          "exercise_id": "ex.ar.group1.sound.select.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
           "level": 2,
           "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "mechanic": "basket_drop",
+          "alt_mechanics": [
+            "listen_pick"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -2313,11 +2841,11 @@
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.nun",
+                "item": "ar.letter.ta",
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.alif",
+                "item": "ar.letter.nun",
                 "face": "glyph"
               }
             ],
@@ -2329,51 +2857,239 @@
       }
     },
     {
-      "slot": 15,
-      "phase": "core",
-      "skill": "AR.LETTER.NUN.SOUND",
+      "slot": 17,
+      "phase": "practice",
+      "skill": "AR.LETTER.GROUP1.SOUND",
       "variants": {
         "easier": {
-          "task_id": "1af8468f-1bf8-41cf-815f-01000ead9007",
-          "exercise_id": "ex.ar.nun.sound.select.01",
-          "skill": "AR.LETTER.NUN.SOUND",
+          "task_id": "d00e5689-cd0e-4ce0-8d30-1d0007591d00",
+          "exercise_id": "ex.ar.group1.sound.pair.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
+          "level": 1,
+          "schema": "pair",
+          "mechanic": "memory_cards",
+          "alt_mechanics": [
+            "drag_match"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.match_letter_sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "ar.letter.ba",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ba",
+                  "face": "audio.sound"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.nun",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.nun",
+                  "face": "audio.sound"
+                }
+              }
+            ],
+            "extra_b": []
+          }
+        },
+        "normal": {
+          "task_id": "492501be-4825-4472-84e2-01000195901f",
+          "exercise_id": "ex.ar.group1.sound.pair.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
+          "level": 1,
+          "schema": "pair",
+          "mechanic": "memory_cards",
+          "alt_mechanics": [
+            "drag_match"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.match_letter_sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "ar.letter.ba",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ba",
+                  "face": "audio.sound"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.nun",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.nun",
+                  "face": "audio.sound"
+                }
+              }
+            ],
+            "extra_b": []
+          }
+        },
+        "harder": {
+          "task_id": "4233fea6-4133-4403-8473-030003b5707f",
+          "exercise_id": "ex.ar.group1.sound.pair.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
+          "level": 2,
+          "schema": "pair",
+          "mechanic": "memory_cards",
+          "alt_mechanics": [
+            "drag_match"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.match_letter_sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "ar.letter.ba",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ba",
+                  "face": "audio.sound"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.nun",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.nun",
+                  "face": "audio.sound"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.ta",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ta",
+                  "face": "audio.sound"
+                }
+              }
+            ],
+            "extra_b": []
+          }
+        }
+      }
+    },
+    {
+      "slot": 18,
+      "phase": "core",
+      "skill": "AR.LETTER.GROUP1.SOUND",
+      "variants": {
+        "easier": {
+          "task_id": "7bc3d673-7cc3-47dc-87ec-07000e753000",
+          "exercise_id": "ex.ar.group1.sound.select.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
           "level": 1,
           "schema": "select",
           "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "alt_mechanics": [
+            "basket_drop"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
             "audio": [
               "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.nun.sound"
+              "aud.ar.letter.ba.sound"
             ],
             "show": []
           },
           "task": {
             "options": [
               {
-                "item": "ar.letter.nun",
+                "item": "ar.letter.ba",
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.alif",
+                "item": "ar.letter.tta",
                 "face": "glyph"
               }
             ],
             "answer": [
-              "ar.letter.nun"
+              "ar.letter.ba"
             ]
           }
         },
         "normal": {
-          "task_id": "981d4c5c-9b1d-49a1-8951-03001d49f000",
-          "exercise_id": "ex.ar.nun.sound.select.01",
-          "skill": "AR.LETTER.NUN.SOUND",
+          "task_id": "ba56a78c-bd56-4bc5-8b75-07000bc9b000",
+          "exercise_id": "ex.ar.group1.sound.select.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
           "level": 1,
           "schema": "select",
           "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "alt_mechanics": [
+            "basket_drop"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.which_letter_sound",
+              "aud.ar.letter.ta.sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "options": [
+              {
+                "item": "ar.letter.ta",
+                "face": "glyph"
+              },
+              {
+                "item": "ar.letter.dal",
+                "face": "glyph"
+              }
+            ],
+            "answer": [
+              "ar.letter.ta"
+            ]
+          }
+        },
+        "harder": {
+          "task_id": "35bd44c8-38bd-437b-83ab-0d000d49d000",
+          "exercise_id": "ex.ar.group1.sound.select.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
+          "level": 2,
+          "schema": "select",
+          "mechanic": "listen_pick",
+          "alt_mechanics": [
+            "basket_drop"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -2385,155 +3101,12 @@
           },
           "task": {
             "options": [
-              {
-                "item": "ar.letter.nun",
-                "face": "glyph"
-              },
               {
                 "item": "ar.letter.shin",
                 "face": "glyph"
-              }
-            ],
-            "answer": [
-              "ar.letter.nun"
-            ]
-          }
-        },
-        "harder": {
-          "task_id": "64a579ea-63a5-462a-861a-070001bd3000",
-          "exercise_id": "ex.ar.nun.sound.select.01",
-          "skill": "AR.LETTER.NUN.SOUND",
-          "level": 2,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
-          "hint": "after_1_error",
-          "timer_s": null,
-          "prompt": {
-            "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.nun.sound"
-            ],
-            "show": []
-          },
-          "task": {
-            "options": [
-              {
-                "item": "ar.letter.ain",
-                "face": "glyph"
               },
               {
                 "item": "ar.letter.nun",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.ba",
-                "face": "glyph"
-              }
-            ],
-            "answer": [
-              "ar.letter.nun"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "slot": 16,
-      "phase": "core",
-      "skill": "AR.LETTER.NUN.SOUND",
-      "variants": {
-        "easier": {
-          "task_id": "f265c212-f165-4f06-8ef6-0300026d1f00",
-          "exercise_id": "ex.ar.nun.sound.select.01",
-          "skill": "AR.LETTER.NUN.SOUND",
-          "level": 1,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
-          "hint": "after_1_error",
-          "timer_s": null,
-          "prompt": {
-            "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.nun.sound"
-            ],
-            "show": []
-          },
-          "task": {
-            "options": [
-              {
-                "item": "ar.letter.nun",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.qaf",
-                "face": "glyph"
-              }
-            ],
-            "answer": [
-              "ar.letter.nun"
-            ]
-          }
-        },
-        "normal": {
-          "task_id": "8785b678-8a85-4898-88c8-0d000d495000",
-          "exercise_id": "ex.ar.nun.sound.select.01",
-          "skill": "AR.LETTER.NUN.SOUND",
-          "level": 1,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
-          "hint": "after_1_error",
-          "timer_s": null,
-          "prompt": {
-            "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.nun.sound"
-            ],
-            "show": []
-          },
-          "task": {
-            "options": [
-              {
-                "item": "ar.letter.nun",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.alif",
-                "face": "glyph"
-              }
-            ],
-            "answer": [
-              "ar.letter.nun"
-            ]
-          }
-        },
-        "harder": {
-          "task_id": "706a5e23-716a-4726-8736-010001951000",
-          "exercise_id": "ex.ar.nun.sound.select.01",
-          "skill": "AR.LETTER.NUN.SOUND",
-          "level": 2,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
-          "hint": "after_1_error",
-          "timer_s": null,
-          "prompt": {
-            "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.nun.sound"
-            ],
-            "show": []
-          },
-          "task": {
-            "options": [
-              {
-                "item": "ar.letter.nun",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.waw",
                 "face": "glyph"
               },
               {
@@ -2549,331 +3122,150 @@
       }
     },
     {
-      "slot": 17,
-      "phase": "practice",
-      "skill": "AR.LETTER.TA.SOUND",
-      "variants": {
-        "easier": {
-          "task_id": "8918a789-8618-4871-88c1-0f000559b000",
-          "exercise_id": "ex.ar.ta.sound.select.01",
-          "skill": "AR.LETTER.TA.SOUND",
-          "level": 1,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
-          "hint": "after_1_error",
-          "timer_s": null,
-          "prompt": {
-            "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ta.sound"
-            ],
-            "show": []
-          },
-          "task": {
-            "options": [
-              {
-                "item": "ar.letter.shin",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.ta",
-                "face": "glyph"
-              }
-            ],
-            "answer": [
-              "ar.letter.ta"
-            ]
-          }
-        },
-        "normal": {
-          "task_id": "f25c47ab-f35c-4f45-8f55-01000e951000",
-          "exercise_id": "ex.ar.ta.sound.select.01",
-          "skill": "AR.LETTER.TA.SOUND",
-          "level": 1,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
-          "hint": "after_1_error",
-          "timer_s": null,
-          "prompt": {
-            "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ta.sound"
-            ],
-            "show": []
-          },
-          "task": {
-            "options": [
-              {
-                "item": "ar.letter.ta",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.tta",
-                "face": "glyph"
-              }
-            ],
-            "answer": [
-              "ar.letter.ta"
-            ]
-          }
-        },
-        "harder": {
-          "task_id": "b8b504d9-b5b5-4b6b-8bbb-0d0004f9d000",
-          "exercise_id": "ex.ar.ta.sound.select.01",
-          "skill": "AR.LETTER.TA.SOUND",
-          "level": 2,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
-          "hint": "after_1_error",
-          "timer_s": null,
-          "prompt": {
-            "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ta.sound"
-            ],
-            "show": []
-          },
-          "task": {
-            "options": [
-              {
-                "item": "ar.letter.ta",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.sin",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.hha",
-                "face": "glyph"
-              }
-            ],
-            "answer": [
-              "ar.letter.ta"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "slot": 18,
-      "phase": "core",
-      "skill": "AR.LETTER.TA.SOUND",
-      "variants": {
-        "easier": {
-          "task_id": "bf3a431d-bc3a-4bd3-8ba3-03007d797000",
-          "exercise_id": "ex.ar.ta.sound.select.01",
-          "skill": "AR.LETTER.TA.SOUND",
-          "level": 1,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
-          "hint": "after_1_error",
-          "timer_s": null,
-          "prompt": {
-            "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ta.sound"
-            ],
-            "show": []
-          },
-          "task": {
-            "options": [
-              {
-                "item": "ar.letter.ta",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.ya",
-                "face": "glyph"
-              }
-            ],
-            "answer": [
-              "ar.letter.ta"
-            ]
-          }
-        },
-        "normal": {
-          "task_id": "cb3c1580-ce3c-4cd3-8d03-05000fb91d00",
-          "exercise_id": "ex.ar.ta.sound.select.01",
-          "skill": "AR.LETTER.TA.SOUND",
-          "level": 1,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
-          "hint": "after_1_error",
-          "timer_s": null,
-          "prompt": {
-            "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ta.sound"
-            ],
-            "show": []
-          },
-          "task": {
-            "options": [
-              {
-                "item": "ar.letter.ya",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.ta",
-                "face": "glyph"
-              }
-            ],
-            "answer": [
-              "ar.letter.ta"
-            ]
-          }
-        },
-        "harder": {
-          "task_id": "59dabf78-5cda-45bd-85ed-05007b495000",
-          "exercise_id": "ex.ar.ta.sound.select.01",
-          "skill": "AR.LETTER.TA.SOUND",
-          "level": 2,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
-          "hint": "after_1_error",
-          "timer_s": null,
-          "prompt": {
-            "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ta.sound"
-            ],
-            "show": []
-          },
-          "task": {
-            "options": [
-              {
-                "item": "ar.letter.shin",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.ta",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.dal",
-                "face": "glyph"
-              }
-            ],
-            "answer": [
-              "ar.letter.ta"
-            ]
-          }
-        }
-      }
-    },
-    {
       "slot": 19,
       "phase": "core",
-      "skill": "AR.LETTER.TA.SOUND",
+      "skill": "AR.LETTER.GROUP1.SOUND",
       "variants": {
         "easier": {
-          "task_id": "871341cf-8813-4891-8821-0f0002adb007",
-          "exercise_id": "ex.ar.ta.sound.select.01",
-          "skill": "AR.LETTER.TA.SOUND",
+          "task_id": "b6883367-b788-4b88-8b18-0100079d9001",
+          "exercise_id": "ex.ar.group1.sound.pair.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
           "level": 1,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "schema": "pair",
+          "mechanic": "drag_match",
+          "alt_mechanics": [
+            "memory_cards"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
             "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ta.sound"
+              "aud.prompt.ar.match_letter_sound"
             ],
             "show": []
           },
           "task": {
-            "options": [
+            "pairs": [
               {
-                "item": "ar.letter.hha",
-                "face": "glyph"
+                "a": {
+                  "item": "ar.letter.ba",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ba",
+                  "face": "audio.sound"
+                }
               },
               {
-                "item": "ar.letter.ta",
-                "face": "glyph"
+                "a": {
+                  "item": "ar.letter.ta",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ta",
+                  "face": "audio.sound"
+                }
               }
             ],
-            "answer": [
-              "ar.letter.ta"
-            ]
+            "extra_b": []
           }
         },
         "normal": {
-          "task_id": "d4f4fde6-d3f4-4d2f-8d9f-070001b5b01f",
-          "exercise_id": "ex.ar.ta.sound.select.01",
-          "skill": "AR.LETTER.TA.SOUND",
+          "task_id": "69a2c299-66a2-467a-86ca-0f007f79b007",
+          "exercise_id": "ex.ar.group1.sound.pair.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
           "level": 1,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "schema": "pair",
+          "mechanic": "drag_match",
+          "alt_mechanics": [
+            "memory_cards"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
             "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ta.sound"
+              "aud.prompt.ar.match_letter_sound"
             ],
             "show": []
           },
           "task": {
-            "options": [
+            "pairs": [
               {
-                "item": "ar.letter.ta_marbuta",
-                "face": "glyph"
+                "a": {
+                  "item": "ar.letter.ba",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ba",
+                  "face": "audio.sound"
+                }
               },
               {
-                "item": "ar.letter.ta",
-                "face": "glyph"
+                "a": {
+                  "item": "ar.letter.nun",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.nun",
+                  "face": "audio.sound"
+                }
               }
             ],
-            "answer": [
-              "ar.letter.ta"
-            ]
+            "extra_b": []
           }
         },
         "harder": {
-          "task_id": "5e9499f0-6194-4609-8639-3f0007593003",
-          "exercise_id": "ex.ar.ta.sound.select.01",
-          "skill": "AR.LETTER.TA.SOUND",
+          "task_id": "81491a69-7e49-47f4-8844-ff000fd9fb00",
+          "exercise_id": "ex.ar.group1.sound.pair.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
           "level": 2,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "schema": "pair",
+          "mechanic": "drag_match",
+          "alt_mechanics": [
+            "memory_cards"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
             "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ta.sound"
+              "aud.prompt.ar.match_letter_sound"
             ],
             "show": []
           },
           "task": {
-            "options": [
+            "pairs": [
               {
-                "item": "ar.letter.ra",
-                "face": "glyph"
+                "a": {
+                  "item": "ar.letter.ba",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ba",
+                  "face": "audio.sound"
+                }
               },
               {
-                "item": "ar.letter.ta",
-                "face": "glyph"
+                "a": {
+                  "item": "ar.letter.nun",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.nun",
+                  "face": "audio.sound"
+                }
               },
               {
-                "item": "ar.letter.mim",
-                "face": "glyph"
+                "a": {
+                  "item": "ar.letter.ta",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ta",
+                  "face": "audio.sound"
+                }
               }
             ],
-            "answer": [
-              "ar.letter.ta"
-            ]
+            "extra_b": []
           }
         }
       }
@@ -2881,88 +3273,24 @@
     {
       "slot": 20,
       "phase": "practice",
-      "skill": "AR.LETTER.NUN.SOUND",
+      "skill": "AR.LETTER.GROUP1.SOUND",
       "variants": {
         "easier": {
-          "task_id": "8c477a70-8f47-48e4-8914-030005591f00",
-          "exercise_id": "ex.ar.nun.sound.select.01",
-          "skill": "AR.LETTER.NUN.SOUND",
+          "task_id": "0a3e0029-73df-483d-8d3e-0d03fb59503f",
+          "exercise_id": "ex.ar.group1.sound.select.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
           "level": 1,
           "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "mechanic": "basket_drop",
+          "alt_mechanics": [
+            "listen_pick"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
             "audio": [
               "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.nun.sound"
-            ],
-            "show": []
-          },
-          "task": {
-            "options": [
-              {
-                "item": "ar.letter.ya",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.nun",
-                "face": "glyph"
-              }
-            ],
-            "answer": [
-              "ar.letter.nun"
-            ]
-          }
-        },
-        "normal": {
-          "task_id": "31245872-3024-42f2-82e2-01000ead1000",
-          "exercise_id": "ex.ar.nun.sound.select.01",
-          "skill": "AR.LETTER.NUN.SOUND",
-          "level": 1,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
-          "hint": "after_1_error",
-          "timer_s": null,
-          "prompt": {
-            "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.nun.sound"
-            ],
-            "show": []
-          },
-          "task": {
-            "options": [
-              {
-                "item": "ar.letter.nun",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.ya",
-                "face": "glyph"
-              }
-            ],
-            "answer": [
-              "ar.letter.nun"
-            ]
-          }
-        },
-        "harder": {
-          "task_id": "2455178e-2355-4225-8295-07000275b000",
-          "exercise_id": "ex.ar.nun.sound.select.01",
-          "skill": "AR.LETTER.NUN.SOUND",
-          "level": 2,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
-          "hint": "after_1_error",
-          "timer_s": null,
-          "prompt": {
-            "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.nun.sound"
+              "aud.ar.letter.ta.sound"
             ],
             "show": []
           },
@@ -2973,34 +3301,25 @@
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.nun",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.ain",
+                "item": "ar.letter.tha",
                 "face": "glyph"
               }
             ],
             "answer": [
-              "ar.letter.nun"
+              "ar.letter.ta"
             ]
           }
-        }
-      }
-    },
-    {
-      "slot": 21,
-      "phase": "core",
-      "skill": "AR.LETTER.TA.SOUND",
-      "variants": {
-        "easier": {
-          "task_id": "b60fa32d-b30f-4b40-8b10-05003d595003",
-          "exercise_id": "ex.ar.ta.sound.select.01",
-          "skill": "AR.LETTER.TA.SOUND",
+        },
+        "normal": {
+          "task_id": "a77e8379-a47e-4a57-8aa7-0300fdb9f000",
+          "exercise_id": "ex.ar.group1.sound.select.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
           "level": 1,
           "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "mechanic": "basket_drop",
+          "alt_mechanics": [
+            "listen_pick"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -3026,14 +3345,16 @@
             ]
           }
         },
-        "normal": {
-          "task_id": "8c464235-8946-48a4-8874-05007f49d000",
-          "exercise_id": "ex.ar.ta.sound.select.01",
-          "skill": "AR.LETTER.TA.SOUND",
-          "level": 1,
+        "harder": {
+          "task_id": "018440ec-4844-4384-8fe8-05000549fd00",
+          "exercise_id": "ex.ar.group1.sound.select.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
+          "level": 2,
           "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "mechanic": "basket_drop",
+          "alt_mechanics": [
+            "listen_pick"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -3046,7 +3367,11 @@
           "task": {
             "options": [
               {
-                "item": "ar.letter.ya",
+                "item": "ar.letter.sin",
+                "face": "glyph"
+              },
+              {
+                "item": "ar.letter.waw",
                 "face": "glyph"
               },
               {
@@ -3058,15 +3383,208 @@
               "ar.letter.ta"
             ]
           }
+        }
+      }
+    },
+    {
+      "slot": 21,
+      "phase": "core",
+      "skill": "AR.LETTER.GROUP1.SOUND",
+      "variants": {
+        "easier": {
+          "task_id": "521ea706-511e-4501-8571-030002757000",
+          "exercise_id": "ex.ar.group1.sound.pair.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
+          "level": 1,
+          "schema": "pair",
+          "mechanic": "memory_cards",
+          "alt_mechanics": [
+            "drag_match"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.match_letter_sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "ar.letter.nun",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.nun",
+                  "face": "audio.sound"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.ba",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ba",
+                  "face": "audio.sound"
+                }
+              }
+            ],
+            "extra_b": []
+          }
+        },
+        "normal": {
+          "task_id": "599f05cf-5a9f-45b9-8549-030002adf01f",
+          "exercise_id": "ex.ar.group1.sound.pair.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
+          "level": 1,
+          "schema": "pair",
+          "mechanic": "memory_cards",
+          "alt_mechanics": [
+            "drag_match"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.match_letter_sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "ar.letter.ba",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ba",
+                  "face": "audio.sound"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.nun",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.nun",
+                  "face": "audio.sound"
+                }
+              }
+            ],
+            "extra_b": []
+          }
         },
         "harder": {
-          "task_id": "b7b6f6cd-b4b6-4b5b-8b2b-030004d97001",
-          "exercise_id": "ex.ar.ta.sound.select.01",
-          "skill": "AR.LETTER.TA.SOUND",
+          "task_id": "e4bd2778-e7bd-4e6b-8e9b-03000b49f000",
+          "exercise_id": "ex.ar.group1.sound.pair.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
           "level": 2,
+          "schema": "pair",
+          "mechanic": "memory_cards",
+          "alt_mechanics": [
+            "drag_match"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.match_letter_sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "ar.letter.ta",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ta",
+                  "face": "audio.sound"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.ba",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ba",
+                  "face": "audio.sound"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.nun",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.nun",
+                  "face": "audio.sound"
+                }
+              }
+            ],
+            "extra_b": []
+          }
+        }
+      }
+    },
+    {
+      "slot": 22,
+      "phase": "core",
+      "skill": "AR.LETTER.GROUP1.SOUND",
+      "variants": {
+        "easier": {
+          "task_id": "348161c2-3381-4328-8318-070001ed3000",
+          "exercise_id": "ex.ar.group1.sound.select.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
+          "level": 1,
           "schema": "select",
           "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "alt_mechanics": [
+            "basket_drop"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.which_letter_sound",
+              "aud.ar.letter.ba.sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "options": [
+              {
+                "item": "ar.letter.ya",
+                "face": "glyph"
+              },
+              {
+                "item": "ar.letter.ba",
+                "face": "glyph"
+              }
+            ],
+            "answer": [
+              "ar.letter.ba"
+            ]
+          }
+        },
+        "normal": {
+          "task_id": "abb7d8a1-a8b7-4a9b-8aeb-03000b497000",
+          "exercise_id": "ex.ar.group1.sound.select.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
+          "level": 1,
+          "schema": "select",
+          "mechanic": "listen_pick",
+          "alt_mechanics": [
+            "basket_drop"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -3078,10 +3596,6 @@
           },
           "task": {
             "options": [
-              {
-                "item": "ar.letter.ta_marbuta",
-                "face": "glyph"
-              },
               {
                 "item": "ar.letter.ta",
                 "face": "glyph"
@@ -3095,88 +3609,17 @@
               "ar.letter.ta"
             ]
           }
-        }
-      }
-    },
-    {
-      "slot": 22,
-      "phase": "core",
-      "skill": "AR.LETTER.NUN.SOUND",
-      "variants": {
-        "easier": {
-          "task_id": "b1226b6a-b022-4af2-8ae2-010002bd1000",
-          "exercise_id": "ex.ar.nun.sound.select.01",
-          "skill": "AR.LETTER.NUN.SOUND",
-          "level": 1,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
-          "hint": "after_1_error",
-          "timer_s": null,
-          "prompt": {
-            "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.nun.sound"
-            ],
-            "show": []
-          },
-          "task": {
-            "options": [
-              {
-                "item": "ar.letter.nun",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.ba",
-                "face": "glyph"
-              }
-            ],
-            "answer": [
-              "ar.letter.nun"
-            ]
-          }
-        },
-        "normal": {
-          "task_id": "33d368d1-30d3-431d-836d-03000cc97000",
-          "exercise_id": "ex.ar.nun.sound.select.01",
-          "skill": "AR.LETTER.NUN.SOUND",
-          "level": 1,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
-          "hint": "after_1_error",
-          "timer_s": null,
-          "prompt": {
-            "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.nun.sound"
-            ],
-            "show": []
-          },
-          "task": {
-            "options": [
-              {
-                "item": "ar.letter.nun",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.jim",
-                "face": "glyph"
-              }
-            ],
-            "answer": [
-              "ar.letter.nun"
-            ]
-          }
         },
         "harder": {
-          "task_id": "c45ac5ff-c55a-4c65-8bf5-0100026d7900",
-          "exercise_id": "ex.ar.nun.sound.select.01",
-          "skill": "AR.LETTER.NUN.SOUND",
+          "task_id": "08e0688e-7e06-46e0-8de0-0f000e75b001",
+          "exercise_id": "ex.ar.group1.sound.select.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
           "level": 2,
           "schema": "select",
           "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "alt_mechanics": [
+            "basket_drop"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -3189,15 +3632,15 @@
           "task": {
             "options": [
               {
-                "item": "ar.letter.shin",
-                "face": "glyph"
-              },
-              {
                 "item": "ar.letter.nun",
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.waw",
+                "item": "ar.letter.ya",
+                "face": "glyph"
+              },
+              {
+                "item": "ar.letter.fa",
                 "face": "glyph"
               }
             ],
@@ -3211,109 +3654,148 @@
     {
       "slot": 23,
       "phase": "practice",
-      "skill": "AR.LETTER.NUN.SOUND",
+      "skill": "AR.LETTER.GROUP1.SOUND",
       "variants": {
         "easier": {
-          "task_id": "c50a7cb5-c20a-4c30-8c00-07000b493000",
-          "exercise_id": "ex.ar.nun.sound.select.01",
-          "skill": "AR.LETTER.NUN.SOUND",
+          "task_id": "e44eaafd-e14e-4e24-8df4-05000cb93d00",
+          "exercise_id": "ex.ar.group1.sound.pair.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
           "level": 1,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "schema": "pair",
+          "mechanic": "drag_match",
+          "alt_mechanics": [
+            "memory_cards"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
             "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.nun.sound"
+              "aud.prompt.ar.match_letter_sound"
             ],
             "show": []
           },
           "task": {
-            "options": [
+            "pairs": [
               {
-                "item": "ar.letter.nun",
-                "face": "glyph"
+                "a": {
+                  "item": "ar.letter.ba",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ba",
+                  "face": "audio.sound"
+                }
               },
               {
-                "item": "ar.letter.jim",
-                "face": "glyph"
+                "a": {
+                  "item": "ar.letter.nun",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.nun",
+                  "face": "audio.sound"
+                }
               }
             ],
-            "answer": [
-              "ar.letter.nun"
-            ]
+            "extra_b": []
           }
         },
         "normal": {
-          "task_id": "9bfc4477-9cfc-49df-896f-0700027db007",
-          "exercise_id": "ex.ar.nun.sound.select.01",
-          "skill": "AR.LETTER.NUN.SOUND",
+          "task_id": "9ca19bc8-9fa1-49ea-8a1a-03003b493f00",
+          "exercise_id": "ex.ar.group1.sound.pair.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
           "level": 1,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "schema": "pair",
+          "mechanic": "drag_match",
+          "alt_mechanics": [
+            "memory_cards"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
             "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.nun.sound"
+              "aud.prompt.ar.match_letter_sound"
             ],
             "show": []
           },
           "task": {
-            "options": [
+            "pairs": [
               {
-                "item": "ar.letter.nun",
-                "face": "glyph"
+                "a": {
+                  "item": "ar.letter.ba",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ba",
+                  "face": "audio.sound"
+                }
               },
               {
-                "item": "ar.letter.ta_marbuta",
-                "face": "glyph"
+                "a": {
+                  "item": "ar.letter.nun",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.nun",
+                  "face": "audio.sound"
+                }
               }
             ],
-            "answer": [
-              "ar.letter.nun"
-            ]
+            "extra_b": []
           }
         },
         "harder": {
-          "task_id": "360d4402-350d-4340-8330-0300066d7007",
-          "exercise_id": "ex.ar.nun.sound.select.01",
-          "skill": "AR.LETTER.NUN.SOUND",
+          "task_id": "35684b7e-3468-4336-83a6-010002959001",
+          "exercise_id": "ex.ar.group1.sound.pair.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
           "level": 2,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "schema": "pair",
+          "mechanic": "drag_match",
+          "alt_mechanics": [
+            "memory_cards"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
             "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.nun.sound"
+              "aud.prompt.ar.match_letter_sound"
             ],
             "show": []
           },
           "task": {
-            "options": [
+            "pairs": [
               {
-                "item": "ar.letter.nun",
-                "face": "glyph"
+                "a": {
+                  "item": "ar.letter.nun",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.nun",
+                  "face": "audio.sound"
+                }
               },
               {
-                "item": "ar.letter.dal",
-                "face": "glyph"
+                "a": {
+                  "item": "ar.letter.ta",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ta",
+                  "face": "audio.sound"
+                }
               },
               {
-                "item": "ar.letter.jim",
-                "face": "glyph"
+                "a": {
+                  "item": "ar.letter.ba",
+                  "face": "glyph"
+                },
+                "b": {
+                  "item": "ar.letter.ba",
+                  "face": "audio.sound"
+                }
               }
             ],
-            "answer": [
-              "ar.letter.nun"
-            ]
+            "extra_b": []
           }
         }
       }
@@ -3321,49 +3803,53 @@
     {
       "slot": 24,
       "phase": "boss",
-      "skill": "AR.LETTER.NUN.SOUND",
+      "skill": "AR.LETTER.GROUP1.SOUND",
       "variants": {
         "easier": {
-          "task_id": "c1e048b5-bee0-4bfe-8bce-7f000b493000",
-          "exercise_id": "ex.ar.nun.sound.select.01",
-          "skill": "AR.LETTER.NUN.SOUND",
+          "task_id": "ddddbf99-dadd-4dbd-8e0d-070005793b00",
+          "exercise_id": "ex.ar.group1.sound.select.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
           "level": 1,
           "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "mechanic": "basket_drop",
+          "alt_mechanics": [
+            "listen_pick"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
             "audio": [
               "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.nun.sound"
+              "aud.ar.letter.ba.sound"
             ],
             "show": []
           },
           "task": {
             "options": [
               {
-                "item": "ar.letter.ain",
+                "item": "ar.letter.ba",
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.nun",
+                "item": "ar.letter.mim",
                 "face": "glyph"
               }
             ],
             "answer": [
-              "ar.letter.nun"
+              "ar.letter.ba"
             ]
           }
         },
         "normal": {
-          "task_id": "9ba412ba-9aa4-499a-898a-0100039d1000",
-          "exercise_id": "ex.ar.nun.sound.select.01",
-          "skill": "AR.LETTER.NUN.SOUND",
+          "task_id": "8332b772-8232-4813-8803-010002ad1000",
+          "exercise_id": "ex.ar.group1.sound.select.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
           "level": 1,
           "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "mechanic": "basket_drop",
+          "alt_mechanics": [
+            "listen_pick"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -3376,11 +3862,11 @@
           "task": {
             "options": [
               {
-                "item": "ar.letter.nun",
+                "item": "ar.letter.waw",
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.jim",
+                "item": "ar.letter.nun",
                 "face": "glyph"
               }
             ],
@@ -3390,13 +3876,15 @@
           }
         },
         "harder": {
-          "task_id": "7c326498-7f32-47e3-8813-03000dc9ff00",
-          "exercise_id": "ex.ar.nun.sound.select.01",
-          "skill": "AR.LETTER.NUN.SOUND",
+          "task_id": "80338c9b-8133-4823-8833-010002b51001",
+          "exercise_id": "ex.ar.group1.sound.select.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
           "level": 2,
           "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [],
+          "mechanic": "basket_drop",
+          "alt_mechanics": [
+            "listen_pick"
+          ],
           "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
@@ -3409,15 +3897,15 @@
           "task": {
             "options": [
               {
+                "item": "ar.letter.ya",
+                "face": "glyph"
+              },
+              {
                 "item": "ar.letter.nun",
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.ba",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.tta",
+                "item": "ar.letter.qaf",
                 "face": "glyph"
               }
             ],

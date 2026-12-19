@@ -1,6 +1,7 @@
 /** Wire types — NAJM_CONTRACT.md v1.0. Unknown fields are ignored by consumers. */
 
 import type { Face, HintPolicy, SchemaName, Stage } from "./content.js";
+import { REFERENCE_MECHANICS } from "./referenceMechanics.js";
 
 export interface ItemRef {
   item: string;
@@ -121,17 +122,12 @@ export interface Judgement {
   correct: boolean;
 }
 
-/** Phase-1 installed mechanics from Contract §9. */
+/** Phase-1 / reference capabilities (Constitution A.11 + Unity §6). */
 export const PHASE1_CAPABILITIES: Capabilities = {
   app_version: "1.0.0",
   contract_version: "1.0",
   platform: "android",
-  mechanics: [
-    { id: "listen_pick", schema: "select", version: 1, min_stage: "prek", motor: "tap", max_items: 6 },
-    { id: "memory_cards", schema: "pair", version: 1, min_stage: "kg1", motor: "tap", max_items: 8 },
-    { id: "drag_match", schema: "pair", version: 1, min_stage: "kg1", motor: "drag", max_items: 8 },
-    { id: "feed_creature", schema: "quantity", version: 1, min_stage: "prek", motor: "tap", max_items: 6 },
-  ],
+  mechanics: REFERENCE_MECHANICS,
   faces: [
     "glyph",
     "glyph.initial",
@@ -147,3 +143,6 @@ export const PHASE1_CAPABILITIES: Capabilities = {
     "audio.sound",
   ],
 };
+
+/** Alias used by validator config and acceptance tests 20–22. */
+export const REFERENCE_CAPABILITIES = PHASE1_CAPABILITIES;

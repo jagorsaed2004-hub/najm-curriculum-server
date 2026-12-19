@@ -36,7 +36,7 @@
       "skill": "EN.LETTER.CASE.A_F",
       "exercise_id": "ex.en.case.select.01",
       "schema": "select",
-      "mechanic": "listen_pick",
+      "mechanic": "basket_drop",
       "target": "en.letter.d",
       "rejected": []
     },
@@ -76,7 +76,7 @@
       "skill": "EN.LETTER.CASE.A_F",
       "exercise_id": "ex.en.case.select.01",
       "schema": "select",
-      "mechanic": "listen_pick",
+      "mechanic": "basket_drop",
       "target": "en.letter.c",
       "rejected": []
     },
@@ -116,7 +116,7 @@
       "skill": "EN.LETTER.CASE.A_F",
       "exercise_id": "ex.en.case.select.01",
       "schema": "select",
-      "mechanic": "listen_pick",
+      "mechanic": "basket_drop",
       "target": "en.letter.b",
       "rejected": []
     },
@@ -156,7 +156,7 @@
       "skill": "EN.LETTER.CASE.A_F",
       "exercise_id": "ex.en.case.select.01",
       "schema": "select",
-      "mechanic": "listen_pick",
+      "mechanic": "basket_drop",
       "target": "en.letter.a",
       "rejected": []
     },
@@ -196,7 +196,7 @@
       "skill": "EN.LETTER.CASE.A_F",
       "exercise_id": "ex.en.case.select.01",
       "schema": "select",
-      "mechanic": "listen_pick",
+      "mechanic": "basket_drop",
       "target": "en.letter.f",
       "rejected": []
     },
@@ -236,7 +236,7 @@
       "skill": "EN.LETTER.CASE.A_F",
       "exercise_id": "ex.en.case.select.01",
       "schema": "select",
-      "mechanic": "listen_pick",
+      "mechanic": "basket_drop",
       "target": "en.letter.d",
       "rejected": []
     }
@@ -248,8 +248,9 @@
     },
     "mechanic_histogram": {
       "memory_cards": 6,
-      "listen_pick": 12,
-      "drag_match": 6
+      "listen_pick": 6,
+      "drag_match": 6,
+      "basket_drop": 6
     },
     "new_skills": [
       "EN.LETTER.CASE.A_F"

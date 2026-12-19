@@ -13,6 +13,7 @@ export interface PlannerRules {
   max_same_mechanic_run: number;
   max_mechanic_share: number;
   min_schemas: number;
+  min_mechanics: number;
   min_new_skill_block: number;
 }
 
@@ -38,6 +39,7 @@ export const DEFAULT_PLANNER_RULES: PlannerRules = {
   max_same_mechanic_run: 3,
   max_mechanic_share: 0.5,
   min_schemas: 2,
+  min_mechanics: 3,
   min_new_skill_block: 4,
 };
 
@@ -382,6 +384,7 @@ export function planLevel(
       });
     };
 
+    let relaxRepetition = false;
     const attemptFill = (skillOrder: Skill[]): void => {
       outer: for (const skill of skillOrder) {
         if (!skillUsable(skill)) {
@@ -484,14 +487,14 @@ export function planLevel(
 
             const tk = targetKey(ex.id, targetId);
             const prior = targetUse.get(tk) ?? 0;
-            if (prior >= rules.max_slots_same_target) {
+            if (!relaxRepetition && prior >= rules.max_slots_same_target) {
               rejected.push({ skill: skill.code, exercise_id: ex.id, reason: "repetition_cap" });
               continue;
             }
             const wouldConsecutive = consecutiveKey === tk ? consecutiveCount + 1 : 1;
             // During an R2 new-skill block, finish the ≥4 contiguous slots even if consecutive.
             const inForcedBlock = blockRemaining > 0 && blockSkill === skill.code;
-            if (wouldConsecutive > 3 && !inForcedBlock) {
+            if (!relaxRepetition && wouldConsecutive > 3 && !inForcedBlock) {
               const hasAltExercise = ordered.some((e) => e.id !== ex.id);
               const hasAltSkill = skillOrder.some(
                 (s) => s.code !== skill.code && skillUsable(s) && skillHasTargetCapacity(s),
@@ -584,13 +587,15 @@ export function planLevel(
       }
     }
 
-    // Last resort: prefer any unfinished skill on this planet with capacity (never block a child).
+    // Last resort: never block a child — relax R1 if the planet pool is exhausted.
     if (!built && phase !== "review") {
       forceCapOverride("unfilled_slot");
       blockRemaining = 0;
       blockSkill = null;
+      relaxRepetition = true;
       const withCapacity = unfinished.filter((s) => skillHasTargetCapacity(s));
       attemptFill(withCapacity.length > 0 ? withCapacity : unfinished.length > 0 ? unfinished : planetSkills);
+      relaxRepetition = false;
     }
 
     if (!built || !builtEx) return null;
@@ -616,12 +621,20 @@ export function planLevel(
 
   // Variety soft failures (R3): never block; log when unreachable.
   const schemasUsed = Object.keys(trace.summary.schema_histogram);
+  const mechsUsed = Object.keys(trace.summary.mechanic_histogram);
   if (schemasUsed.length < rules.min_schemas) {
-    const missing = ["trace", "complete", "pair", "select"].filter((s) => !schemasUsed.includes(s));
+    const missing = ["trace", "complete", "pair", "select", "quantity"].filter((s) => !schemasUsed.includes(s));
     const reason = missing.some((s) => !schemaHasMechanic(capabilities, s as never, child.stage))
       ? "no_installed_mechanic"
       : "insufficient_playable_schemas";
     trace.summary.logs.push({ code: "variety_unreachable", reason, detail: { min_schemas: rules.min_schemas, schemas: schemasUsed } });
+  }
+  if (mechsUsed.length < rules.min_mechanics) {
+    trace.summary.logs.push({
+      code: "variety_unreachable",
+      reason: "no_installed_mechanic",
+      detail: { min_mechanics: rules.min_mechanics, mechanics: mechsUsed },
+    });
   }
   for (const [mech, count] of mechanicCounts) {
     if (count / length > rules.max_mechanic_share + 1e-9) {

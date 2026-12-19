@@ -3,11 +3,9 @@
     {
       "id": "planet_01",
       "skills": [
-        "AR.LETTER.BA.SOUND",
+        "AR.LETTER.GROUP1.SOUND",
         "AR.LETTER.BA.INITIAL",
-        "AR.LETTER.TA.SOUND",
         "AR.LETTER.TA.INITIAL",
-        "AR.LETTER.NUN.SOUND",
         "AR.LETTER.NUN.INITIAL",
         "AR.LETTER.REVIEW1.INITIAL"
       ]

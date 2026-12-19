@@ -38,7 +38,8 @@ Then **stop and wait for "GO"**.
 
 1. **Mock mode** first: play the 3 example packs end-to-end from `StreamingAssets` with no server.
 2. **Live mode**: same code against the real API (Contract §10), switched by a config asset — no code changes.
-3. Four mechanics: `listen_pick` (select), `memory_cards` (pair), `drag_match` (pair), `feed_creature` (quantity).
+3. Five mechanics: `listen_pick` (select), `basket_drop` (select), `memory_cards` (pair), `drag_match` (pair), `feed_creature` (quantity).
+   Every planet plays a mix of them from its first level; the server picks and rotates them per slot.
 4. Offline: finish a whole level with no network, start the prefetched next level, sync events when back online.
 5. A thin **bridge** to the existing game (room, planets, Najm, rewards, story beats) — no rewrite of existing scenes.
 
@@ -149,11 +150,12 @@ Missing audio: skip the clip, log `content_warning`, and in dev builds show the 
 
 ---
 
-## 6. The four mechanics
+## 6. The five mechanics
 
 | ID | Schema | Motor | Min stage | Max items | Behaviour |
 |---|---|---|---|---|---|
 | `listen_pick` | select | tap | prek | 6 | options float as big bubbles/stars; tap one; wrong = gentle wiggle; right = burst + praise |
+| `basket_drop` | select | drag | prek | 4 | options sit on a low shelf (order mirrors with RTL); Najm holds a basket; drag the right one into it — or **tap** it and it flies in by itself. Drop zone = whole basket + wide margin. Wrong = hops back + retry; right = lands, sparkle + praise. Must look different from `listen_pick` (no floating bubbles/stars) |
 | `memory_cards` | pair | tap | kg1 | 8 | all a-faces and b-faces face-down (shuffled with a fixed seed from `task_id`); flip two; a match stays open |
 | `drag_match` | pair | drag | kg1 | 8 | a-faces on one side, b-faces (+ `extra_b`) on the other (sides mirror with RTL); drag a → b |
 | `feed_creature` | quantity | tap | prek | 6 | a hungry creature + a tray of `max` objects; tap (or drag) an object to feed it; eaten count shown as pictures, not digits; tap the belly to take one back; big "done" button |
@@ -205,6 +207,9 @@ PlayMode / manual (record a short video for each):
 11. Offline simulation: finish a pack offline → next prefetched pack starts → reconnect → queue flushes.
 12. Kill the app mid-slot → relaunch resumes at that slot.
 
+13. Dev toggle "force mechanic": every `select` slot of `ar_planet01_level01` plays with `basket_drop` start to finish — RTL shelf,
+    drag works, tap fallback works, the select judge is unchanged.
+
 ---
 
 ## 10. Do NOT
@@ -229,4 +234,4 @@ NEXT / BLOCKERS
 
 Suggested order: Contracts DTOs (test 1) → MechanicApi + Render with Arabic test scene (test 9) → Storage + MockApiClient →
 LevelRunner + judges + adaptivity (tests 2–3) → `listen_pick` → `memory_cards` (tests 6–7 partial) → **report** →
-`drag_match` → `feed_creature` (test 8) → EventQueue + sync + offline (tests 4, 10–12) → bridge + parent area → LiveApiClient.
+`drag_match` → `feed_creature` (test 8) → `basket_drop` (test 13) → EventQueue + sync + offline (tests 4, 10–12) → bridge + parent area → LiveApiClient.
