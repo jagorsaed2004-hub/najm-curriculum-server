@@ -1,36 +1,37 @@
 # Najm Curriculum Server — Phase 1
 
-خادم منهج نجم: يحمّل حزم المحتوى، يتحقق منها، يولّد المهام، ويبني حزم المستويات التي يعرضها تطبيق Unity.
-
-هذه المرحلة تغطي طبقة النطاق حتى المخطّط ومدقّق الحزم. واجهة HTTP وقاعدة البيانات تأتي في الكتلة التالية.
+خادم منهج نجم: يحمّل حزم المحتوى، يتحقق منها، يولّد المهام، يبني حزم المستويات، ويتتبع التقدّم. تطبيق Unity يعرض المهام فقط.
 
 ## المتطلبات
 
 - Node.js 22
 - pnpm
 
-## التشغيل المحلي
+لا حاجة لـ Docker في التطوير: **PGlite** (Postgres مضمّن) و**تخزين ملفات محلي** بنفس واجهة S3.
+
+## التشغيل
 
 ```bash
 pnpm install
 pnpm validate content/ar_kg_demo
 pnpm validate content/en_case_demo
 pnpm test
+pnpm seed          # يكتب إلى .data/
+pnpm openapi       # يولّد openapi.yaml
 ```
 
-`pnpm validate` يطبع ملخص الحزمة ثم `PASS`، أو قائمة الأخطاء ويخرج بالرمز 1.
-
-## المحتوى
-
-- `content/ar_kg_demo` و `content/en_case_demo` — حزم تجريبية (لا تُغيَّر)
-- `examples/level_packs/` — شكل حزمة المستوى
-- `NAJM_CONTRACT.md` — عقد السلك مع Unity
-- `NAJM_CONTENT_CONSTITUTION.md` — نموذج المحتوى
-
-## التخطيط الحالي
+## التخطيط
 
 ```
-src/domain/     منطق خالص (عقود، محتوى، مولّدات، مهام، تخطيط)
-src/cli/        validate
-tests/          اختبارات القبول 1–3
+src/domain/   منطق خالص (عقود، محتوى، مولّدات، مهام، تخطيط، تقدّم)
+src/infra/    PGlite/Drizzle + تخزين محلي
+src/api/      Fastify + خدمات
+src/cli/      validate, seed, openapi
+content/ examples/ tools/   من الحزمة، بلا تعديل على العقود/المحتوى
+openapi.yaml  مولَّد ومُلتزم
 ```
+
+## العقد والدستور
+
+- `NAJM_CONTRACT.md` — عقد السلك مع Unity (لا يُغيَّر من طرفنا)
+- `NAJM_CONTENT_CONSTITUTION.md` — نموذج المحتوى (يُستبدل فقط بملفكم)

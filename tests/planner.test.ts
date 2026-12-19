@@ -47,11 +47,12 @@ describe("acceptance 3 — packs and examples", () => {
           seed,
         );
         expect(pack, `${t.id} ${t.stage} seed ${seed}`).toBeTruthy();
+        expect(pack!.slots.length).toBeGreaterThanOrEqual(20);
+        expect(pack!.slots.length).toBeLessThanOrEqual(30);
         const issues = validatePack(pack, {
           stage: t.stage,
           capabilities: PHASE1_CAPABILITIES,
           pkg,
-          requireSlotRange: true,
         });
         expect(issues, `${t.id} ${t.stage} seed ${seed}: ${issues.map((i) => `${i.path} ${i.message}`).join("; ")}`).toEqual([]);
       }

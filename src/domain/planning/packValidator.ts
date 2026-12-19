@@ -1,5 +1,5 @@
 import { SCREEN, type LoadedPackage, type SchemaName, type Stage } from "../contracts/content.js";
-import type { Capabilities, ItemRef, LevelPack, ResolvedTask, TaskBody } from "../contracts/wire.js";
+import type { Capabilities, ItemRef, LevelPack, ResolvedTask } from "../contracts/wire.js";
 import { itemsOnScreen } from "../tasks/screen.js";
 
 export interface PackIssue {
@@ -11,7 +11,6 @@ export interface PackValidateOptions {
   stage?: Stage;
   capabilities?: Capabilities;
   pkg?: LoadedPackage;
-  requireSlotRange?: boolean;
 }
 
 const PHASES = new Set(["warmup", "core", "practice", "review", "boss"]);
@@ -30,34 +29,24 @@ function isObj(v: unknown): v is Record<string, unknown> {
   return typeof v === "object" && v !== null && !Array.isArray(v);
 }
 
-function refsOf(task: ResolvedTask): ItemRef[] {
-  const out: ItemRef[] = [...(task.prompt?.show ?? [])];
-  const body = task.task as TaskBody & Record<string, unknown>;
-  const push = (r: unknown) => {
-    if (isObj(r) && typeof r["item"] === "string") out.push(r as unknown as ItemRef);
-  };
-  if (task.schema === "select") {
-    for (const o of (body["options"] as unknown[]) ?? []) push(o);
-  } else if (task.schema === "pair") {
-    for (const p of (body["pairs"] as { a: unknown; b: unknown }[]) ?? []) {
-      push(p.a);
-      push(p.b);
+/** Collect every ItemRef id (and quantity `object`) reachable from a task. */
+export function collectReferencedItemIds(task: ResolvedTask): Set<string> {
+  const ids = new Set<string>();
+  const visit = (node: unknown): void => {
+    if (Array.isArray(node)) {
+      for (const x of node) visit(x);
+      return;
     }
-    for (const e of (body["extra_b"] as unknown[]) ?? []) push(e);
-  } else if (task.schema === "classify") {
-    for (const b of (body["bins"] as { label: unknown }[]) ?? []) push(b.label);
-    for (const it of (body["items"] as { ref: unknown }[]) ?? []) push(it.ref);
-  } else if (task.schema === "order") {
-    for (const o of (body["items"] as unknown[]) ?? []) push(o);
-  } else if (task.schema === "quantity") {
-    push(body["object"]);
-  } else if (task.schema === "trace") {
-    push(body["target"]);
-  } else if (task.schema === "complete") {
-    for (const s of (body["sequence"] as unknown[]) ?? []) if (s) push(s);
-    for (const o of (body["options"] as unknown[]) ?? []) push(o);
-  }
-  return out;
+    if (!isObj(node)) return;
+    if (typeof node["item"] === "string" && typeof node["face"] === "string") {
+      ids.add(node["item"]);
+      if (typeof node["object"] === "string") ids.add(node["object"]);
+    }
+    for (const v of Object.values(node)) visit(v);
+  };
+  visit(task.prompt?.show ?? []);
+  visit(task.task);
+  return ids;
 }
 
 function checkBody(task: ResolvedTask, path: string, issues: PackIssue[]): void {
@@ -170,7 +159,7 @@ function checkTask(task: ResolvedTask, path: string, opts: PackValidateOptions, 
 export function validatePack(raw: unknown, opts: PackValidateOptions = {}): PackIssue[] {
   const issues: PackIssue[] = [];
   if (!isObj(raw)) return [{ path: "", message: "pack is not an object" }];
-  const pack = raw as unknown as LevelPack;
+  const pack = raw as unknown as LevelPack & { _example?: unknown };
   for (const k of [
     "pack_id",
     "child_id",
@@ -196,9 +185,11 @@ export function validatePack(raw: unknown, opts: PackValidateOptions = {}): Pack
     issues.push({ path: "slots", message: "slots must be an array" });
     return issues;
   }
-  if (opts.requireSlotRange && (pack.slots.length < 20 || pack.slots.length > 30)) {
+  const isExample = raw["_example"] !== undefined;
+  if (!isExample && (pack.slots.length < 20 || pack.slots.length > 30)) {
     issues.push({ path: "slots", message: `slot count ${pack.slots.length} not in 20–30` });
   }
+
   const referenced = new Set<string>();
   const promptAudio = new Set<string>();
 
@@ -214,10 +205,7 @@ export function validatePack(raw: unknown, opts: PackValidateOptions = {}): Pack
       const tp = `${sp}.${name}`;
       checkTask(task, tp, opts, issues);
       if (!task) continue;
-      for (const r of refsOf(task)) {
-        referenced.add(r.item);
-        if (r.object) referenced.add(r.object);
-      }
+      for (const id of collectReferencedItemIds(task)) referenced.add(id);
       for (const a of task.prompt?.audio ?? []) promptAudio.add(a);
     }
   });
@@ -226,8 +214,9 @@ export function validatePack(raw: unknown, opts: PackValidateOptions = {}): Pack
   for (const id of referenced) {
     if (!(id in items)) issues.push({ path: "items", message: `referenced item ${id} missing from items` });
   }
-  // Extra items are tolerated: the hand-built examples include unused numbers.
-  // Planner output still emits only referenced items.
+  for (const id of Object.keys(items)) {
+    if (!referenced.has(id)) issues.push({ path: "items", message: `item ${id} is not referenced` });
+  }
 
   const assetIds = new Set((pack.assets ?? []).map((a) => a.id));
   const need = new Set<string>(promptAudio);
