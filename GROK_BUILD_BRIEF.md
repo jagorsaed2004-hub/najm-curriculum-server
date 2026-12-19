@@ -114,6 +114,7 @@ Server config keys under `planner.*` (defaults below). These rules win on confli
    - `planner.max_new_skills_per_level` = 1 (default). Every phase counts toward the cap. Introduce sequentially in blocks of ≥ `planner.min_new_skill_block` (4) slots before the next new skill; after that, mix. Only when repetition rules cannot be met with allowed skills may the planner introduce the next entry skill — log `new_skill_cap_overridden` (R2). Hard ceiling: `planner.max_new_skills_hard` = 2 — never a 3rd new skill; if R1 still fails, relax repetition instead (N1).
 4. Rotate across **all** playable exercises of the skill (weighted least-used this level) in core, practice, and boss (B1). Pick mechanic via **capabilities** (Contract §9). Build 3 variants: `easier` = level − 1, `normal` = child level, `harder` = level + 1 — different seeds; different targets where possible.
 5. **Repetition (R1):** `planner.max_slots_same_target` = 8 — no `(exercise_id, target)` in more than 8 slots of one level, and never in more than 3 consecutive slots when any alternative exists.
+   **Answer rotation (N2):** per exercise, pick the least-used possible answer in this level (ties by seed); never the same answer item in two consecutive slots of the same exercise when the pool has ≥2; per level, uses of one answer ≤ ⌈slots of that exercise / pool size⌉ + 1.
 6. **Variety (R3):** `planner.max_same_mechanic_run` = 3, `planner.max_mechanic_share` = 0.5, `planner.min_schemas` = 2, `planner.min_mechanics` = 3. Hard when the candidate pool allows; otherwise build the pack anyway and log `variety_unreachable` + reason (`no_installed_mechanic`, …). Never block a child. Reference mechanics (validator + default caps): `listen_pick`, `basket_drop`, `memory_cards`, `drag_match`, `feed_creature`.
 7. `items` / `assets` / `rewards` as before. **`max_gain`** stays the Contract potential sum. **`story_beats`** use **expected** light: first-practice awards always; a mastery award only if mastery would be reached assuming this level is completed first-try at normal on a new calendar day. No beat unless `planet_before + expected` crosses the threshold (B5).
 8. **`plan_trace`** (server-only, `level_packs.plan_trace_json`, never in pack JSON): per-slot phase/skill/exercise/schema/mechanic/target + rejected candidates with reasons; level summary with histograms, new skills, beats + expected light, and planner logs.
@@ -172,7 +173,7 @@ Prefetch: when `after_pack_id` is given, plan as if that pack's skills progresse
 4. With capabilities lacking `memory_cards` and `drag_match`, no pack contains a `pair` task.
 5. `next` is idempotent for the same `after_pack_id`; prefetch returns a different, valid pack.
 6. Posting the same events twice changes nothing the second time.
-7. Simulated child (script): plays packs with 90% first-try success over 3 simulated days → all 7 Arabic skills mastered,
+7. Simulated child (script): plays packs with 90% first-try success over 3 simulated days → all 5 Arabic skills (ar_kg_demo v0.2.0) mastered,
    `planet_01` light = 100, next pack moves to `planet_02`.
 8. A tampered `attempt` (`correct: true` with a wrong interaction) creates a `rejudge_mismatch` flag and does not count as first-try.
 9. Publish v0.2 of a curriculum → new packs use it; an already-issued pack is unchanged; rollback restores v0.1.
@@ -184,9 +185,15 @@ Prefetch: when `after_pack_id` is given, plan as if that pack's skills progresse
 15. Story beats: no beat at threshold T unless `planet_before + expected light ≥ T`. New-child `ar_kg_demo` pack has no `light_25` beat.
 16. Caps = `listen_pick` only → valid pack, `variety_unreachable` logged, no crash, no 204.
 17. All planner output + the 3 example packs still pass the pack validator.
+18. Progress (F1): 8 first-try slots → level 1,1,2,2,2,3,3,3 (one step per 3-streak), never above the skill's max level; after max, two slots with ≥2 errors bring it 2 below max.
+19. R1 consecutive rule on new-child packs (kg1, kg2), the prefetch pack, and every pack generated in test 7: a run of the same `(exercise_id, target)` > 3 outside an intro block fails; an intro block > 4 fails.
 20. `ar_kg_demo` v0.2.0 and `en_case_demo` validate with no `E_*`; a copy with three single-letter SOUND entry skills (select+trace) is invalid with `E_PLANET_ENTRY_VARIETY`.
 21. New child kg1 and kg2, reference capabilities, 50 seeds: level 1 has ≥3 mechanics including both select and pair; R1 and R3 hold.
 22. The test-7 child's first `planet_02` level: ≥3 mechanics including `feed_creature`.
+23. GROUP1.SOUND mastered (and also with BA.INITIAL in progress), kg2, reference caps: ≤2 new skills in every level (N1).
+24. Same scenarios, 50 seeds: no consecutive repeat of an answer item within the same exercise; per-answer usage within the N2 bound.
+
+**Status: Phase 1 accepted on 2026-12-19 at commit `5d6e030` (39/39).**
 
 ---
 
