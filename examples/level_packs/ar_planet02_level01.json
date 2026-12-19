@@ -1,0 +1,712 @@
+{
+  "_example": "Hand-built example. URLs, hashes and bytes are placeholders. Real packs have 20-30 slots.",
+  "pack_id": "f9934e89-0f8c-576c-9578-26e4c0ef51c3",
+  "child_id": "00000000-0000-4000-8000-00000000c41d",
+  "planet_id": "planet_02",
+  "level_index": 1,
+  "created_at": "2026-12-19T10:00:00Z",
+  "expires_at": "2027-01-18T10:00:00Z",
+  "content": {
+    "curriculum_id": "ar_kg_demo",
+    "version": "0.1.0"
+  },
+  "lang": "ar",
+  "dir": "rtl",
+  "numeral_system": "ar",
+  "session_policy": {
+    "soft_minutes": 10,
+    "hard_minutes": 15
+  },
+  "light": {
+    "planet_before": 0,
+    "max_gain": 20
+  },
+  "items": {
+    "ar.word.batta": {
+      "id": "ar.word.batta",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.word.batta.name"
+      },
+      "image": "img.ar.word.batta",
+      "gender": "f",
+      "tags": [
+        "animal"
+      ],
+      "attrs": {
+        "text": "بطة",
+        "letters": [
+          "ar.letter.ba",
+          "ar.letter.tta",
+          "ar.letter.ta_marbuta"
+        ],
+        "category": "animal"
+      }
+    },
+    "ar.word.nagma": {
+      "id": "ar.word.nagma",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.word.nagma.name"
+      },
+      "image": "img.ar.word.nagma",
+      "gender": "f",
+      "tags": [
+        "nature"
+      ],
+      "attrs": {
+        "text": "نجمة",
+        "letters": [
+          "ar.letter.nun",
+          "ar.letter.jim",
+          "ar.letter.mim",
+          "ar.letter.ta_marbuta"
+        ],
+        "category": "nature"
+      }
+    },
+    "ar.word.tuffaha": {
+      "id": "ar.word.tuffaha",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.word.tuffaha.name"
+      },
+      "image": "img.ar.word.tuffaha",
+      "gender": "f",
+      "tags": [
+        "food"
+      ],
+      "attrs": {
+        "text": "تفاحة",
+        "letters": [
+          "ar.letter.ta",
+          "ar.letter.fa",
+          "ar.letter.alif",
+          "ar.letter.hha",
+          "ar.letter.ta_marbuta"
+        ],
+        "category": "food"
+      }
+    },
+    "num.1": {
+      "id": "num.1",
+      "type": "number",
+      "lang": "none",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.num.1.name"
+      },
+      "gender": "none",
+      "attrs": {
+        "value": 1,
+        "numeral_ar": "١",
+        "numeral_latin": "1"
+      }
+    },
+    "num.2": {
+      "id": "num.2",
+      "type": "number",
+      "lang": "none",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.num.2.name"
+      },
+      "gender": "none",
+      "attrs": {
+        "value": 2,
+        "numeral_ar": "٢",
+        "numeral_latin": "2"
+      }
+    },
+    "num.3": {
+      "id": "num.3",
+      "type": "number",
+      "lang": "none",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.num.3.name"
+      },
+      "gender": "none",
+      "attrs": {
+        "value": 3,
+        "numeral_ar": "٣",
+        "numeral_latin": "3"
+      }
+    },
+    "num.4": {
+      "id": "num.4",
+      "type": "number",
+      "lang": "none",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.num.4.name"
+      },
+      "gender": "none",
+      "attrs": {
+        "value": 4,
+        "numeral_ar": "٤",
+        "numeral_latin": "4"
+      }
+    },
+    "num.5": {
+      "id": "num.5",
+      "type": "number",
+      "lang": "none",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.num.5.name"
+      },
+      "gender": "none",
+      "attrs": {
+        "value": 5,
+        "numeral_ar": "٥",
+        "numeral_latin": "5"
+      }
+    }
+  },
+  "assets": [
+    {
+      "id": "aud.ar.word.batta.name",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/9e12adaa8bd0115f9edfad2ad0cc5d24da9e4d4b5234eaa6d8fbca421fee4b62.ogg",
+      "sha256": "9e12adaa8bd0115f9edfad2ad0cc5d24da9e4d4b5234eaa6d8fbca421fee4b62",
+      "bytes": 0,
+      "text": "بطة"
+    },
+    {
+      "id": "aud.ar.word.nagma.name",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/d723bc50fb32550772ba31714f5424ebd5eeddf113d95bb529ed47a1e03cd7ab.ogg",
+      "sha256": "d723bc50fb32550772ba31714f5424ebd5eeddf113d95bb529ed47a1e03cd7ab",
+      "bytes": 0,
+      "text": "نجمة"
+    },
+    {
+      "id": "aud.ar.word.tuffaha.name",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/dcfda3bea28b69f88e68e02c5b367df433b13e9163762bfaa5759fe504867846.ogg",
+      "sha256": "dcfda3bea28b69f88e68e02c5b367df433b13e9163762bfaa5759fe504867846",
+      "bytes": 0,
+      "text": "تفاحة"
+    },
+    {
+      "id": "aud.fb.correct_1",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/101183389bc5ebf26875fb22bcd77dcfdbb618acb9293d429e72475583725407.ogg",
+      "sha256": "101183389bc5ebf26875fb22bcd77dcfdbb618acb9293d429e72475583725407",
+      "bytes": 0,
+      "text": "شاطر! برافو عليك"
+    },
+    {
+      "id": "aud.fb.correct_2",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/f1635fac1064c6d07e5f40758511b859725d9d58383d76ece495044a37b079df.ogg",
+      "sha256": "f1635fac1064c6d07e5f40758511b859725d9d58383d76ece495044a37b079df",
+      "bytes": 0,
+      "text": "الله! إجابة حلوة أوي"
+    },
+    {
+      "id": "aud.fb.correct_3",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/9eaa2e0c206d336f95c954476a8f7476706b0f717e2cdb1c3f0d1bcb46dea70c.ogg",
+      "sha256": "9eaa2e0c206d336f95c954476a8f7476706b0f717e2cdb1c3f0d1bcb46dea70c",
+      "bytes": 0,
+      "text": "إنت نجم بجد!"
+    },
+    {
+      "id": "aud.fb.hint",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/ac4f3df110f9f183be96ef812ccdd0a1e8c74bba42760e44fe46aecfd961d8c6.ogg",
+      "sha256": "ac4f3df110f9f183be96ef812ccdd0a1e8c74bba42760e44fe46aecfd961d8c6",
+      "bytes": 0,
+      "text": "تعالى أساعدك"
+    },
+    {
+      "id": "aud.fb.try_again_1",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/376e58b282fc2189fee4eef750f735879021177b72f5459218c503964a1ba771.ogg",
+      "sha256": "376e58b282fc2189fee4eef750f735879021177b72f5459218c503964a1ba771",
+      "bytes": 0,
+      "text": "قربت خالص، يلا نجرب تاني"
+    },
+    {
+      "id": "aud.fb.try_again_2",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/ace8471a37b6c2a7aff6094865517e27001fcb9bd54748ac981ac8b348f1cb1e.ogg",
+      "sha256": "ace8471a37b6c2a7aff6094865517e27001fcb9bd54748ac981ac8b348f1cb1e",
+      "bytes": 0,
+      "text": "ولا يهمك، بص كده تاني"
+    },
+    {
+      "id": "aud.num.1.name",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/b57e56c587be9841a7d9977b225276cc31f07ee4448662a564531b09a189208a.ogg",
+      "sha256": "b57e56c587be9841a7d9977b225276cc31f07ee4448662a564531b09a189208a",
+      "bytes": 0,
+      "text": "واحد"
+    },
+    {
+      "id": "aud.num.2.name",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/56e3ca4bf374496dd12d5de43333fe38f1979eb3e7f0073a7cd07b97a6c6f396.ogg",
+      "sha256": "56e3ca4bf374496dd12d5de43333fe38f1979eb3e7f0073a7cd07b97a6c6f396",
+      "bytes": 0,
+      "text": "اتنين"
+    },
+    {
+      "id": "aud.num.3.name",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/5d3ba942822e42b209e7646e2514f93932e27385bd2eaa7e0223f0936be3a541.ogg",
+      "sha256": "5d3ba942822e42b209e7646e2514f93932e27385bd2eaa7e0223f0936be3a541",
+      "bytes": 0,
+      "text": "تلاتة"
+    },
+    {
+      "id": "aud.num.4.name",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/d21f0f4e19e8332ade9e4e538590708a429424cd5ef1c2cc3381319f45f5db53.ogg",
+      "sha256": "d21f0f4e19e8332ade9e4e538590708a429424cd5ef1c2cc3381319f45f5db53",
+      "bytes": 0,
+      "text": "أربعة"
+    },
+    {
+      "id": "aud.num.5.name",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/594378999cf0710b2299446164f9f4ea4d08aa2eebc1ff5c5783d9b5399d9bc2.ogg",
+      "sha256": "594378999cf0710b2299446164f9f4ea4d08aa2eebc1ff5c5783d9b5399d9bc2",
+      "bytes": 0,
+      "text": "خمسة"
+    },
+    {
+      "id": "aud.prompt.make_this_many",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/4c5a82058d5fe2aa78ee0364105c912e50de5ea8990192c4faf37c61833c0ef3.ogg",
+      "sha256": "4c5a82058d5fe2aa78ee0364105c912e50de5ea8990192c4faf37c61833c0ef3",
+      "bytes": 0,
+      "text": "يلا حط العدد ده بالظبط"
+    },
+    {
+      "id": "aud.prompt.match_number_quantity",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/f29ffd3cf6c7c4f755f6fb0eda9503ef8d8053fa53d3fdf853da23ec37790b91.ogg",
+      "sha256": "f29ffd3cf6c7c4f755f6fb0eda9503ef8d8053fa53d3fdf853da23ec37790b91",
+      "bytes": 0,
+      "text": "وصّل كل رقم بالعدد بتاعه"
+    },
+    {
+      "id": "aud.prompt.which_number",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/c4a59e689213cefc9a1f112daf3ca3575e2bba4039d12fd3242a174921e0dec3.ogg",
+      "sha256": "c4a59e689213cefc9a1f112daf3ca3575e2bba4039d12fd3242a174921e0dec3",
+      "bytes": 0,
+      "text": "فين الرقم ده؟"
+    },
+    {
+      "id": "img.ar.word.batta",
+      "kind": "image",
+      "url": "https://cdn.example.invalid/najm/i/436e4b89c94d26e34fa10b4e4924d9a73937e9d124d8e31127840f6d4eb9af6a.png",
+      "sha256": "436e4b89c94d26e34fa10b4e4924d9a73937e9d124d8e31127840f6d4eb9af6a",
+      "bytes": 0
+    },
+    {
+      "id": "img.ar.word.nagma",
+      "kind": "image",
+      "url": "https://cdn.example.invalid/najm/i/071fa271956474e99c80cc72a117de658e9c70945fe411cc193c8c3210acbba0.png",
+      "sha256": "071fa271956474e99c80cc72a117de658e9c70945fe411cc193c8c3210acbba0",
+      "bytes": 0
+    },
+    {
+      "id": "img.ar.word.tuffaha",
+      "kind": "image",
+      "url": "https://cdn.example.invalid/najm/i/f4438dee5028ef532a1e737df2e6a3d5b10b45fea3537ed19a41a571e28c7880.png",
+      "sha256": "f4438dee5028ef532a1e737df2e6a3d5b10b45fea3537ed19a41a571e28c7880",
+      "bytes": 0
+    }
+  ],
+  "slots": [
+    {
+      "slot": 1,
+      "phase": "warmup",
+      "skill": "MATH.NUMERAL.1_5",
+      "variants": {
+        "easier": {
+          "task_id": "e91c2283-24a9-5942-bfe9-c2899f8bb111",
+          "exercise_id": "ex.math.numeral15.select.01",
+          "skill": "MATH.NUMERAL.1_5",
+          "level": 1,
+          "schema": "select",
+          "mechanic": "listen_pick",
+          "alt_mechanics": [],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.which_number",
+              "aud.num.3.name"
+            ],
+            "show": []
+          },
+          "task": {
+            "options": [
+              {
+                "item": "num.1",
+                "face": "numeral"
+              },
+              {
+                "item": "num.3",
+                "face": "numeral"
+              }
+            ],
+            "answer": [
+              "num.3"
+            ]
+          }
+        },
+        "normal": {
+          "task_id": "c9ccb08a-152d-5a6b-8959-c24541f5a7c7",
+          "exercise_id": "ex.math.numeral15.select.01",
+          "skill": "MATH.NUMERAL.1_5",
+          "level": 2,
+          "schema": "select",
+          "mechanic": "listen_pick",
+          "alt_mechanics": [],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.which_number",
+              "aud.num.5.name"
+            ],
+            "show": []
+          },
+          "task": {
+            "options": [
+              {
+                "item": "num.5",
+                "face": "numeral"
+              },
+              {
+                "item": "num.2",
+                "face": "numeral"
+              },
+              {
+                "item": "num.1",
+                "face": "numeral"
+              }
+            ],
+            "answer": [
+              "num.5"
+            ]
+          }
+        },
+        "harder": {
+          "task_id": "02fb191d-5fd9-51fe-a2de-6bfc528cbc61",
+          "exercise_id": "ex.math.numeral15.select.01",
+          "skill": "MATH.NUMERAL.1_5",
+          "level": 3,
+          "schema": "select",
+          "mechanic": "listen_pick",
+          "alt_mechanics": [],
+          "hint": "after_2_errors",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.which_number",
+              "aud.num.4.name"
+            ],
+            "show": []
+          },
+          "task": {
+            "options": [
+              {
+                "item": "num.2",
+                "face": "numeral"
+              },
+              {
+                "item": "num.4",
+                "face": "numeral"
+              },
+              {
+                "item": "num.5",
+                "face": "numeral"
+              },
+              {
+                "item": "num.3",
+                "face": "numeral"
+              }
+            ],
+            "answer": [
+              "num.4"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "slot": 2,
+      "phase": "core",
+      "skill": "MATH.COUNT.1_5",
+      "variants": {
+        "easier": {
+          "task_id": "dba3d537-4f91-5238-9b8c-b420d3fbe275",
+          "exercise_id": "ex.math.count15.quantity.01",
+          "skill": "MATH.COUNT.1_5",
+          "level": 1,
+          "schema": "quantity",
+          "mechanic": "feed_creature",
+          "alt_mechanics": [],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.make_this_many",
+              "aud.num.2.name"
+            ],
+            "show": []
+          },
+          "task": {
+            "target": 2,
+            "object": {
+              "item": "ar.word.tuffaha",
+              "face": "image"
+            },
+            "max": 3
+          }
+        },
+        "normal": {
+          "task_id": "8899c3c2-1e8e-5efb-9ab4-a2191760f4e5",
+          "exercise_id": "ex.math.count15.quantity.01",
+          "skill": "MATH.COUNT.1_5",
+          "level": 2,
+          "schema": "quantity",
+          "mechanic": "feed_creature",
+          "alt_mechanics": [],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.make_this_many",
+              "aud.num.3.name"
+            ],
+            "show": []
+          },
+          "task": {
+            "target": 3,
+            "object": {
+              "item": "ar.word.nagma",
+              "face": "image"
+            },
+            "max": 4
+          }
+        },
+        "harder": {
+          "task_id": "ad4f8947-f4dd-586a-a9e2-9a1aad27d016",
+          "exercise_id": "ex.math.count15.quantity.01",
+          "skill": "MATH.COUNT.1_5",
+          "level": 3,
+          "schema": "quantity",
+          "mechanic": "feed_creature",
+          "alt_mechanics": [],
+          "hint": "after_2_errors",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.make_this_many",
+              "aud.num.5.name"
+            ],
+            "show": []
+          },
+          "task": {
+            "target": 5,
+            "object": {
+              "item": "ar.word.batta",
+              "face": "image"
+            },
+            "max": 5
+          }
+        }
+      }
+    },
+    {
+      "slot": 3,
+      "phase": "practice",
+      "skill": "MATH.COUNT.1_5",
+      "variants": {
+        "easier": {
+          "task_id": "665255e4-1961-5450-afca-862090f4997d",
+          "exercise_id": "ex.math.count15.pair.01",
+          "skill": "MATH.COUNT.1_5",
+          "level": 1,
+          "schema": "pair",
+          "mechanic": "memory_cards",
+          "alt_mechanics": [
+            "drag_match"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.match_number_quantity"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "num.1",
+                  "face": "numeral"
+                },
+                "b": {
+                  "item": "num.1",
+                  "face": "quantity",
+                  "object": "ar.word.tuffaha"
+                }
+              },
+              {
+                "a": {
+                  "item": "num.3",
+                  "face": "numeral"
+                },
+                "b": {
+                  "item": "num.3",
+                  "face": "quantity",
+                  "object": "ar.word.tuffaha"
+                }
+              }
+            ],
+            "extra_b": []
+          }
+        },
+        "normal": {
+          "task_id": "4b2c7a3c-213c-5410-8ea0-b740b11d4290",
+          "exercise_id": "ex.math.count15.pair.01",
+          "skill": "MATH.COUNT.1_5",
+          "level": 2,
+          "schema": "pair",
+          "mechanic": "memory_cards",
+          "alt_mechanics": [
+            "drag_match"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.match_number_quantity"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "num.2",
+                  "face": "numeral"
+                },
+                "b": {
+                  "item": "num.2",
+                  "face": "quantity",
+                  "object": "ar.word.nagma"
+                }
+              },
+              {
+                "a": {
+                  "item": "num.4",
+                  "face": "numeral"
+                },
+                "b": {
+                  "item": "num.4",
+                  "face": "quantity",
+                  "object": "ar.word.nagma"
+                }
+              }
+            ],
+            "extra_b": [
+              {
+                "item": "num.5",
+                "face": "quantity",
+                "object": "ar.word.nagma"
+              }
+            ]
+          }
+        },
+        "harder": {
+          "task_id": "4dc8a5df-fca0-5705-8306-e7263161ec7e",
+          "exercise_id": "ex.math.count15.pair.01",
+          "skill": "MATH.COUNT.1_5",
+          "level": 3,
+          "schema": "pair",
+          "mechanic": "memory_cards",
+          "alt_mechanics": [
+            "drag_match"
+          ],
+          "hint": "after_2_errors",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.match_number_quantity"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "num.1",
+                  "face": "numeral"
+                },
+                "b": {
+                  "item": "num.1",
+                  "face": "quantity",
+                  "object": "ar.word.batta"
+                }
+              },
+              {
+                "a": {
+                  "item": "num.3",
+                  "face": "numeral"
+                },
+                "b": {
+                  "item": "num.3",
+                  "face": "quantity",
+                  "object": "ar.word.batta"
+                }
+              },
+              {
+                "a": {
+                  "item": "num.5",
+                  "face": "numeral"
+                },
+                "b": {
+                  "item": "num.5",
+                  "face": "quantity",
+                  "object": "ar.word.batta"
+                }
+              }
+            ],
+            "extra_b": []
+          }
+        }
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "after_slot": 2,
+      "type": "surprise_box",
+      "reward_id": "rw.sticker.planet02.01"
+    }
+  ],
+  "story_beats": [
+    {
+      "after_slot": 3,
+      "beat_id": "planet_02.light_25"
+    }
+  ]
+}

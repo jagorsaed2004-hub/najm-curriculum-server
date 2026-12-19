@@ -1,0 +1,124 @@
+{
+  "skills": [
+    {
+      "code": "AR.LETTER.BA.SOUND",
+      "title_ar": "صوت حرف الباء وشكله",
+      "domain": "arabic",
+      "stage": "kg1",
+      "prereqs": [],
+      "mastery": {
+        "accuracy": 0.8,
+        "distinct_days": 3
+      },
+      "light": 10
+    },
+    {
+      "code": "AR.LETTER.BA.INITIAL",
+      "title_ar": "حرف الباء في أول الكلمة",
+      "domain": "arabic",
+      "stage": "kg2",
+      "prereqs": [
+        "AR.LETTER.BA.SOUND"
+      ],
+      "mastery": {
+        "accuracy": 0.8,
+        "distinct_days": 3
+      },
+      "light": 15
+    },
+    {
+      "code": "AR.LETTER.TA.SOUND",
+      "title_ar": "صوت حرف التاء وشكله",
+      "domain": "arabic",
+      "stage": "kg1",
+      "prereqs": [],
+      "mastery": {
+        "accuracy": 0.8,
+        "distinct_days": 3
+      },
+      "light": 10
+    },
+    {
+      "code": "AR.LETTER.TA.INITIAL",
+      "title_ar": "حرف التاء في أول الكلمة",
+      "domain": "arabic",
+      "stage": "kg2",
+      "prereqs": [
+        "AR.LETTER.TA.SOUND"
+      ],
+      "mastery": {
+        "accuracy": 0.8,
+        "distinct_days": 3
+      },
+      "light": 15
+    },
+    {
+      "code": "AR.LETTER.NUN.SOUND",
+      "title_ar": "صوت حرف النون وشكله",
+      "domain": "arabic",
+      "stage": "kg1",
+      "prereqs": [],
+      "mastery": {
+        "accuracy": 0.8,
+        "distinct_days": 3
+      },
+      "light": 10
+    },
+    {
+      "code": "AR.LETTER.NUN.INITIAL",
+      "title_ar": "حرف النون في أول الكلمة",
+      "domain": "arabic",
+      "stage": "kg2",
+      "prereqs": [
+        "AR.LETTER.NUN.SOUND"
+      ],
+      "mastery": {
+        "accuracy": 0.8,
+        "distinct_days": 3
+      },
+      "light": 15
+    },
+    {
+      "code": "AR.LETTER.REVIEW1.INITIAL",
+      "title_ar": "مراجعة: ب ت ن في أول الكلمة",
+      "domain": "arabic",
+      "stage": "kg2",
+      "prereqs": [
+        "AR.LETTER.BA.INITIAL",
+        "AR.LETTER.TA.INITIAL",
+        "AR.LETTER.NUN.INITIAL"
+      ],
+      "mastery": {
+        "accuracy": 0.8,
+        "distinct_days": 3
+      },
+      "light": 25
+    },
+    {
+      "code": "MATH.NUMERAL.1_5",
+      "title_ar": "الأرقام من ١ لـ ٥",
+      "domain": "math",
+      "stage": "kg1",
+      "prereqs": [],
+      "mastery": {
+        "accuracy": 0.8,
+        "distinct_days": 3
+      },
+      "light": 50
+    },
+    {
+      "code": "MATH.COUNT.1_5",
+      "title_ar": "العد من ١ لـ ٥",
+      "domain": "math",
+      "stage": "kg1",
+      "prereqs": [
+        "MATH.NUMERAL.1_5"
+      ],
+      "mastery": {
+        "accuracy": 0.8,
+        "distinct_days": 3
+      },
+      "light": 50
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "items": [
+    {
+      "id": "en.letter.a",
+      "type": "letter",
+      "lang": "en",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.en.letter.a.name"
+      },
+      "gender": "none",
+      "attrs": {
+        "upper": "A",
+        "lower": "a"
+      }
+    },
+    {
+      "id": "en.letter.b",
+      "type": "letter",
+      "lang": "en",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.en.letter.b.name"
+      },
+      "gender": "none",
+      "attrs": {
+        "upper": "B",
+        "lower": "b"
+      },
+      "similar": [
+        "en.letter.d"
+      ]
+    },
+    {
+      "id": "en.letter.c",
+      "type": "letter",
+      "lang": "en",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.en.letter.c.name"
+      },
+      "gender": "none",
+      "attrs": {
+        "upper": "C",
+        "lower": "c"
+      }
+    },
+    {
+      "id": "en.letter.d",
+      "type": "letter",
+      "lang": "en",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.en.letter.d.name"
+      },
+      "gender": "none",
+      "attrs": {
+        "upper": "D",
+        "lower": "d"
+      },
+      "similar": [
+        "en.letter.b"
+      ]
+    },
+    {
+      "id": "en.letter.e",
+      "type": "letter",
+      "lang": "en",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.en.letter.e.name"
+      },
+      "gender": "none",
+      "attrs": {
+        "upper": "E",
+        "lower": "e"
+      }
+    },
+    {
+      "id": "en.letter.f",
+      "type": "letter",
+      "lang": "en",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.en.letter.f.name"
+      },
+      "gender": "none",
+      "attrs": {
+        "upper": "F",
+        "lower": "f"
+      }
+    }
+  ]
+}

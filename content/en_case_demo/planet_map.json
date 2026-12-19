@@ -1,0 +1,10 @@
+{
+  "planets": [
+    {
+      "id": "planet_01",
+      "skills": [
+        "EN.LETTER.CASE.A_F"
+      ]
+    }
+  ]
+}

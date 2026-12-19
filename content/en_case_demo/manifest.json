@@ -1,0 +1,12 @@
+{
+  "curriculum_id": "en_case_demo",
+  "version": "0.1.0",
+  "spec_version": "1.0",
+  "lang": "en",
+  "stages": [
+    "kg1"
+  ],
+  "numeral_system": "latin",
+  "source": "Najm engine demo (hand-built reference fixture)",
+  "produced_by": "Claude (reference example)"
+}

@@ -1,0 +1,97 @@
+{
+  "exercises": [
+    {
+      "id": "ex.en.case.pair.01",
+      "skill": "EN.LETTER.CASE.A_F",
+      "schema": "pair",
+      "generator": {
+        "name": "same_item_faces",
+        "params": {
+          "items": [
+            "en.letter.a",
+            "en.letter.b",
+            "en.letter.c",
+            "en.letter.d",
+            "en.letter.e",
+            "en.letter.f"
+          ],
+          "face_a": "upper",
+          "face_b": "lower"
+        }
+      },
+      "prompt": {
+        "sequence": [
+          "aud.prompt.en.match_upper_lower"
+        ]
+      },
+      "levels": [
+        {
+          "level": 1,
+          "pairs": 2,
+          "extra_b": 0,
+          "hint": "after_1_error"
+        },
+        {
+          "level": 2,
+          "pairs": 2,
+          "extra_b": 1,
+          "distractors": "near",
+          "hint": "after_1_error"
+        },
+        {
+          "level": 3,
+          "pairs": 3,
+          "extra_b": 0,
+          "hint": "after_2_errors"
+        }
+      ]
+    },
+    {
+      "id": "ex.en.case.select.01",
+      "skill": "EN.LETTER.CASE.A_F",
+      "schema": "select",
+      "generator": {
+        "name": "same_item_faces",
+        "params": {
+          "items": [
+            "en.letter.a",
+            "en.letter.b",
+            "en.letter.c",
+            "en.letter.d",
+            "en.letter.e",
+            "en.letter.f"
+          ],
+          "face_a": "upper",
+          "face_b": "lower"
+        }
+      },
+      "prompt": {
+        "sequence": [
+          "aud.prompt.en.find_small_letter",
+          "$target.upper",
+          "$target.audio.name"
+        ]
+      },
+      "levels": [
+        {
+          "level": 1,
+          "options": 2,
+          "distractors": "far",
+          "hint": "after_1_error"
+        },
+        {
+          "level": 2,
+          "options": 3,
+          "distractors": "far",
+          "hint": "after_1_error"
+        },
+        {
+          "level": 3,
+          "options": 4,
+          "distractors": "near",
+          "hint": "after_2_errors"
+        }
+      ]
+    }
+  ]
+}

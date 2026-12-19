@@ -1,0 +1,680 @@
+{
+  "_example": "Hand-built example. URLs, hashes and bytes are placeholders. Real packs have 20-30 slots.",
+  "pack_id": "a88b0509-85e3-51b8-9032-4d6f89111b2e",
+  "child_id": "00000000-0000-4000-8000-00000000c41d",
+  "planet_id": "planet_01",
+  "level_index": 1,
+  "created_at": "2026-12-19T10:00:00Z",
+  "expires_at": "2027-01-18T10:00:00Z",
+  "content": {
+    "curriculum_id": "en_case_demo",
+    "version": "0.1.0"
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "numeral_system": "latin",
+  "session_policy": {
+    "soft_minutes": 10,
+    "hard_minutes": 15
+  },
+  "light": {
+    "planet_before": 0,
+    "max_gain": 20
+  },
+  "items": {
+    "en.letter.a": {
+      "id": "en.letter.a",
+      "type": "letter",
+      "lang": "en",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.en.letter.a.name"
+      },
+      "gender": "none",
+      "attrs": {
+        "upper": "A",
+        "lower": "a"
+      }
+    },
+    "en.letter.b": {
+      "id": "en.letter.b",
+      "type": "letter",
+      "lang": "en",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.en.letter.b.name"
+      },
+      "gender": "none",
+      "attrs": {
+        "upper": "B",
+        "lower": "b"
+      }
+    },
+    "en.letter.c": {
+      "id": "en.letter.c",
+      "type": "letter",
+      "lang": "en",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.en.letter.c.name"
+      },
+      "gender": "none",
+      "attrs": {
+        "upper": "C",
+        "lower": "c"
+      }
+    },
+    "en.letter.d": {
+      "id": "en.letter.d",
+      "type": "letter",
+      "lang": "en",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.en.letter.d.name"
+      },
+      "gender": "none",
+      "attrs": {
+        "upper": "D",
+        "lower": "d"
+      }
+    },
+    "en.letter.e": {
+      "id": "en.letter.e",
+      "type": "letter",
+      "lang": "en",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.en.letter.e.name"
+      },
+      "gender": "none",
+      "attrs": {
+        "upper": "E",
+        "lower": "e"
+      }
+    },
+    "en.letter.f": {
+      "id": "en.letter.f",
+      "type": "letter",
+      "lang": "en",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.en.letter.f.name"
+      },
+      "gender": "none",
+      "attrs": {
+        "upper": "F",
+        "lower": "f"
+      }
+    }
+  },
+  "assets": [
+    {
+      "id": "aud.en.letter.a.name",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/2ac1a4f92fd2f3367e02a05fdbc6f5699cda36e782cb63d58c52d4aba43939d5.ogg",
+      "sha256": "2ac1a4f92fd2f3367e02a05fdbc6f5699cda36e782cb63d58c52d4aba43939d5",
+      "bytes": 0,
+      "text": "A"
+    },
+    {
+      "id": "aud.en.letter.b.name",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/e39d055d3e708f4d05309800c794fb4afe67e95c2f0a3b08dd2445b9340d1dc9.ogg",
+      "sha256": "e39d055d3e708f4d05309800c794fb4afe67e95c2f0a3b08dd2445b9340d1dc9",
+      "bytes": 0,
+      "text": "B"
+    },
+    {
+      "id": "aud.en.letter.c.name",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/e0e2301818cc261bdc343eb811cd7c48dcb7dd36e0ea4090777b8da6bf98fe77.ogg",
+      "sha256": "e0e2301818cc261bdc343eb811cd7c48dcb7dd36e0ea4090777b8da6bf98fe77",
+      "bytes": 0,
+      "text": "C"
+    },
+    {
+      "id": "aud.en.letter.d.name",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/81e41a36e57a3092974b322fbb4dd499d46a10ae89804b6343407d953582e23f.ogg",
+      "sha256": "81e41a36e57a3092974b322fbb4dd499d46a10ae89804b6343407d953582e23f",
+      "bytes": 0,
+      "text": "D"
+    },
+    {
+      "id": "aud.en.letter.e.name",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/69621395c1efd100a1c9acf1464854c75fec3fecd9082182eccd48f111bddb11.ogg",
+      "sha256": "69621395c1efd100a1c9acf1464854c75fec3fecd9082182eccd48f111bddb11",
+      "bytes": 0,
+      "text": "E"
+    },
+    {
+      "id": "aud.en.letter.f.name",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/8527987fd2276b93c9a9d5b313e9699619ab710847a280b87a4fe7b283c185f0.ogg",
+      "sha256": "8527987fd2276b93c9a9d5b313e9699619ab710847a280b87a4fe7b283c185f0",
+      "bytes": 0,
+      "text": "F"
+    },
+    {
+      "id": "aud.fb.correct_1",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/101183389bc5ebf26875fb22bcd77dcfdbb618acb9293d429e72475583725407.ogg",
+      "sha256": "101183389bc5ebf26875fb22bcd77dcfdbb618acb9293d429e72475583725407",
+      "bytes": 0,
+      "text": "شاطر! برافو عليك"
+    },
+    {
+      "id": "aud.fb.correct_2",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/f1635fac1064c6d07e5f40758511b859725d9d58383d76ece495044a37b079df.ogg",
+      "sha256": "f1635fac1064c6d07e5f40758511b859725d9d58383d76ece495044a37b079df",
+      "bytes": 0,
+      "text": "الله! إجابة حلوة أوي"
+    },
+    {
+      "id": "aud.fb.correct_3",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/9eaa2e0c206d336f95c954476a8f7476706b0f717e2cdb1c3f0d1bcb46dea70c.ogg",
+      "sha256": "9eaa2e0c206d336f95c954476a8f7476706b0f717e2cdb1c3f0d1bcb46dea70c",
+      "bytes": 0,
+      "text": "إنت نجم بجد!"
+    },
+    {
+      "id": "aud.fb.hint",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/ac4f3df110f9f183be96ef812ccdd0a1e8c74bba42760e44fe46aecfd961d8c6.ogg",
+      "sha256": "ac4f3df110f9f183be96ef812ccdd0a1e8c74bba42760e44fe46aecfd961d8c6",
+      "bytes": 0,
+      "text": "تعالى أساعدك"
+    },
+    {
+      "id": "aud.fb.try_again_1",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/376e58b282fc2189fee4eef750f735879021177b72f5459218c503964a1ba771.ogg",
+      "sha256": "376e58b282fc2189fee4eef750f735879021177b72f5459218c503964a1ba771",
+      "bytes": 0,
+      "text": "قربت خالص، يلا نجرب تاني"
+    },
+    {
+      "id": "aud.fb.try_again_2",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/ace8471a37b6c2a7aff6094865517e27001fcb9bd54748ac981ac8b348f1cb1e.ogg",
+      "sha256": "ace8471a37b6c2a7aff6094865517e27001fcb9bd54748ac981ac8b348f1cb1e",
+      "bytes": 0,
+      "text": "ولا يهمك، بص كده تاني"
+    },
+    {
+      "id": "aud.prompt.en.find_small_letter",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/6170c4b2981e74889b91629438208bae070390b0cfee831c69a68ed1c16b20ca.ogg",
+      "sha256": "6170c4b2981e74889b91629438208bae070390b0cfee831c69a68ed1c16b20ca",
+      "bytes": 0,
+      "text": "فين الحرف الصغير بتاع الحرف ده؟"
+    },
+    {
+      "id": "aud.prompt.en.match_upper_lower",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/d017a2c6e800f4eb9ea419eab35316a716c8b33edde6561493b6768e5d820503.ogg",
+      "sha256": "d017a2c6e800f4eb9ea419eab35316a716c8b33edde6561493b6768e5d820503",
+      "bytes": 0,
+      "text": "وصّل كل حرف كبير بالحرف الصغير بتاعه"
+    }
+  ],
+  "slots": [
+    {
+      "slot": 1,
+      "phase": "warmup",
+      "skill": "EN.LETTER.CASE.A_F",
+      "variants": {
+        "easier": {
+          "task_id": "084d87e7-a4bd-51e3-b3e9-54e74293644c",
+          "exercise_id": "ex.en.case.pair.01",
+          "skill": "EN.LETTER.CASE.A_F",
+          "level": 1,
+          "schema": "pair",
+          "mechanic": "memory_cards",
+          "alt_mechanics": [
+            "drag_match"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.en.match_upper_lower"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "en.letter.a",
+                  "face": "upper"
+                },
+                "b": {
+                  "item": "en.letter.a",
+                  "face": "lower"
+                }
+              },
+              {
+                "a": {
+                  "item": "en.letter.b",
+                  "face": "upper"
+                },
+                "b": {
+                  "item": "en.letter.b",
+                  "face": "lower"
+                }
+              }
+            ],
+            "extra_b": []
+          }
+        },
+        "normal": {
+          "task_id": "5dfdf253-440c-543a-95c6-58bb97bffcc6",
+          "exercise_id": "ex.en.case.pair.01",
+          "skill": "EN.LETTER.CASE.A_F",
+          "level": 2,
+          "schema": "pair",
+          "mechanic": "memory_cards",
+          "alt_mechanics": [
+            "drag_match"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.en.match_upper_lower"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "en.letter.c",
+                  "face": "upper"
+                },
+                "b": {
+                  "item": "en.letter.c",
+                  "face": "lower"
+                }
+              },
+              {
+                "a": {
+                  "item": "en.letter.d",
+                  "face": "upper"
+                },
+                "b": {
+                  "item": "en.letter.d",
+                  "face": "lower"
+                }
+              }
+            ],
+            "extra_b": [
+              {
+                "item": "en.letter.b",
+                "face": "lower"
+              }
+            ]
+          }
+        },
+        "harder": {
+          "task_id": "e6772560-fd31-5929-8b0f-9d7551669363",
+          "exercise_id": "ex.en.case.pair.01",
+          "skill": "EN.LETTER.CASE.A_F",
+          "level": 3,
+          "schema": "pair",
+          "mechanic": "memory_cards",
+          "alt_mechanics": [
+            "drag_match"
+          ],
+          "hint": "after_2_errors",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.en.match_upper_lower"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "en.letter.a",
+                  "face": "upper"
+                },
+                "b": {
+                  "item": "en.letter.a",
+                  "face": "lower"
+                }
+              },
+              {
+                "a": {
+                  "item": "en.letter.e",
+                  "face": "upper"
+                },
+                "b": {
+                  "item": "en.letter.e",
+                  "face": "lower"
+                }
+              },
+              {
+                "a": {
+                  "item": "en.letter.f",
+                  "face": "upper"
+                },
+                "b": {
+                  "item": "en.letter.f",
+                  "face": "lower"
+                }
+              }
+            ],
+            "extra_b": []
+          }
+        }
+      }
+    },
+    {
+      "slot": 2,
+      "phase": "core",
+      "skill": "EN.LETTER.CASE.A_F",
+      "variants": {
+        "easier": {
+          "task_id": "3075c789-0e69-563f-a71f-436426e9313e",
+          "exercise_id": "ex.en.case.pair.01",
+          "skill": "EN.LETTER.CASE.A_F",
+          "level": 1,
+          "schema": "pair",
+          "mechanic": "drag_match",
+          "alt_mechanics": [
+            "memory_cards"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.en.match_upper_lower"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "en.letter.e",
+                  "face": "upper"
+                },
+                "b": {
+                  "item": "en.letter.e",
+                  "face": "lower"
+                }
+              },
+              {
+                "a": {
+                  "item": "en.letter.f",
+                  "face": "upper"
+                },
+                "b": {
+                  "item": "en.letter.f",
+                  "face": "lower"
+                }
+              }
+            ],
+            "extra_b": []
+          }
+        },
+        "normal": {
+          "task_id": "de27cfcd-98e1-5b0b-971d-25f83261c19a",
+          "exercise_id": "ex.en.case.pair.01",
+          "skill": "EN.LETTER.CASE.A_F",
+          "level": 2,
+          "schema": "pair",
+          "mechanic": "drag_match",
+          "alt_mechanics": [
+            "memory_cards"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.en.match_upper_lower"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "en.letter.b",
+                  "face": "upper"
+                },
+                "b": {
+                  "item": "en.letter.b",
+                  "face": "lower"
+                }
+              },
+              {
+                "a": {
+                  "item": "en.letter.a",
+                  "face": "upper"
+                },
+                "b": {
+                  "item": "en.letter.a",
+                  "face": "lower"
+                }
+              }
+            ],
+            "extra_b": [
+              {
+                "item": "en.letter.d",
+                "face": "lower"
+              }
+            ]
+          }
+        },
+        "harder": {
+          "task_id": "429b3f49-5252-5fe2-80d2-debcd733cdf9",
+          "exercise_id": "ex.en.case.pair.01",
+          "skill": "EN.LETTER.CASE.A_F",
+          "level": 3,
+          "schema": "pair",
+          "mechanic": "drag_match",
+          "alt_mechanics": [
+            "memory_cards"
+          ],
+          "hint": "after_2_errors",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.en.match_upper_lower"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "en.letter.b",
+                  "face": "upper"
+                },
+                "b": {
+                  "item": "en.letter.b",
+                  "face": "lower"
+                }
+              },
+              {
+                "a": {
+                  "item": "en.letter.c",
+                  "face": "upper"
+                },
+                "b": {
+                  "item": "en.letter.c",
+                  "face": "lower"
+                }
+              },
+              {
+                "a": {
+                  "item": "en.letter.d",
+                  "face": "upper"
+                },
+                "b": {
+                  "item": "en.letter.d",
+                  "face": "lower"
+                }
+              }
+            ],
+            "extra_b": []
+          }
+        }
+      }
+    },
+    {
+      "slot": 3,
+      "phase": "practice",
+      "skill": "EN.LETTER.CASE.A_F",
+      "variants": {
+        "easier": {
+          "task_id": "bbb774ce-10dc-58a2-b846-5e30c30c9371",
+          "exercise_id": "ex.en.case.select.01",
+          "skill": "EN.LETTER.CASE.A_F",
+          "level": 1,
+          "schema": "select",
+          "mechanic": "listen_pick",
+          "alt_mechanics": [],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.en.find_small_letter",
+              "aud.en.letter.e.name"
+            ],
+            "show": [
+              {
+                "item": "en.letter.e",
+                "face": "upper"
+              }
+            ]
+          },
+          "task": {
+            "options": [
+              {
+                "item": "en.letter.a",
+                "face": "lower"
+              },
+              {
+                "item": "en.letter.e",
+                "face": "lower"
+              }
+            ],
+            "answer": [
+              "en.letter.e"
+            ]
+          }
+        },
+        "normal": {
+          "task_id": "e9f319e9-8224-5353-a251-6691babaf3ab",
+          "exercise_id": "ex.en.case.select.01",
+          "skill": "EN.LETTER.CASE.A_F",
+          "level": 2,
+          "schema": "select",
+          "mechanic": "listen_pick",
+          "alt_mechanics": [],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.en.find_small_letter",
+              "aud.en.letter.c.name"
+            ],
+            "show": [
+              {
+                "item": "en.letter.c",
+                "face": "upper"
+              }
+            ]
+          },
+          "task": {
+            "options": [
+              {
+                "item": "en.letter.f",
+                "face": "lower"
+              },
+              {
+                "item": "en.letter.c",
+                "face": "lower"
+              },
+              {
+                "item": "en.letter.a",
+                "face": "lower"
+              }
+            ],
+            "answer": [
+              "en.letter.c"
+            ]
+          }
+        },
+        "harder": {
+          "task_id": "34eda011-6b95-5ab5-afbd-9f2a603cadae",
+          "exercise_id": "ex.en.case.select.01",
+          "skill": "EN.LETTER.CASE.A_F",
+          "level": 3,
+          "schema": "select",
+          "mechanic": "listen_pick",
+          "alt_mechanics": [],
+          "hint": "after_2_errors",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.en.find_small_letter",
+              "aud.en.letter.b.name"
+            ],
+            "show": [
+              {
+                "item": "en.letter.b",
+                "face": "upper"
+              }
+            ]
+          },
+          "task": {
+            "options": [
+              {
+                "item": "en.letter.d",
+                "face": "lower"
+              },
+              {
+                "item": "en.letter.a",
+                "face": "lower"
+              },
+              {
+                "item": "en.letter.f",
+                "face": "lower"
+              },
+              {
+                "item": "en.letter.b",
+                "face": "lower"
+              }
+            ],
+            "answer": [
+              "en.letter.b"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "after_slot": 2,
+      "type": "surprise_box",
+      "reward_id": "rw.sticker.planet01.01"
+    }
+  ],
+  "story_beats": [
+    {
+      "after_slot": 3,
+      "beat_id": "planet_01.light_25"
+    }
+  ]
+}

@@ -1,0 +1,1057 @@
+{
+  "items": [
+    {
+      "id": "ar.letter.alif",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.alif.name"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "ا",
+        "forms": {
+          "isolated": "ا",
+          "initial": "ا",
+          "medial": "ـا",
+          "final": "ـا"
+        },
+        "connects_left": false
+      }
+    },
+    {
+      "id": "ar.letter.ba",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.ba.name",
+        "sound": "aud.ar.letter.ba.sound"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "ب",
+        "forms": {
+          "isolated": "ب",
+          "initial": "بـ",
+          "medial": "ـبـ",
+          "final": "ـب"
+        },
+        "connects_left": true
+      },
+      "similar": [
+        "ar.letter.ta",
+        "ar.letter.tha",
+        "ar.letter.nun",
+        "ar.letter.ya"
+      ],
+      "flags": [
+        "tts_risky"
+      ]
+    },
+    {
+      "id": "ar.letter.ta",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.ta.name",
+        "sound": "aud.ar.letter.ta.sound"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "ت",
+        "forms": {
+          "isolated": "ت",
+          "initial": "تـ",
+          "medial": "ـتـ",
+          "final": "ـت"
+        },
+        "connects_left": true
+      },
+      "similar": [
+        "ar.letter.ba",
+        "ar.letter.tha",
+        "ar.letter.nun",
+        "ar.letter.ya"
+      ],
+      "flags": [
+        "tts_risky"
+      ]
+    },
+    {
+      "id": "ar.letter.tha",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.tha.name"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "ث",
+        "forms": {
+          "isolated": "ث",
+          "initial": "ثـ",
+          "medial": "ـثـ",
+          "final": "ـث"
+        },
+        "connects_left": true
+      },
+      "similar": [
+        "ar.letter.ba",
+        "ar.letter.ta",
+        "ar.letter.nun"
+      ]
+    },
+    {
+      "id": "ar.letter.jim",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.jim.name"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "ج",
+        "forms": {
+          "isolated": "ج",
+          "initial": "جـ",
+          "medial": "ـجـ",
+          "final": "ـج"
+        },
+        "connects_left": true
+      },
+      "similar": [
+        "ar.letter.hha",
+        "ar.letter.kha"
+      ]
+    },
+    {
+      "id": "ar.letter.hha",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.hha.name"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "ح",
+        "forms": {
+          "isolated": "ح",
+          "initial": "حـ",
+          "medial": "ـحـ",
+          "final": "ـح"
+        },
+        "connects_left": true
+      },
+      "similar": [
+        "ar.letter.jim",
+        "ar.letter.kha"
+      ]
+    },
+    {
+      "id": "ar.letter.kha",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.kha.name"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "خ",
+        "forms": {
+          "isolated": "خ",
+          "initial": "خـ",
+          "medial": "ـخـ",
+          "final": "ـخ"
+        },
+        "connects_left": true
+      },
+      "similar": [
+        "ar.letter.jim",
+        "ar.letter.hha"
+      ]
+    },
+    {
+      "id": "ar.letter.dal",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.dal.name"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "د",
+        "forms": {
+          "isolated": "د",
+          "initial": "د",
+          "medial": "ـد",
+          "final": "ـد"
+        },
+        "connects_left": false
+      },
+      "similar": []
+    },
+    {
+      "id": "ar.letter.ra",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.ra.name"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "ر",
+        "forms": {
+          "isolated": "ر",
+          "initial": "ر",
+          "medial": "ـر",
+          "final": "ـر"
+        },
+        "connects_left": false
+      },
+      "similar": []
+    },
+    {
+      "id": "ar.letter.sin",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.sin.name"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "س",
+        "forms": {
+          "isolated": "س",
+          "initial": "سـ",
+          "medial": "ـسـ",
+          "final": "ـس"
+        },
+        "connects_left": true
+      },
+      "similar": [
+        "ar.letter.shin"
+      ]
+    },
+    {
+      "id": "ar.letter.shin",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.shin.name"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "ش",
+        "forms": {
+          "isolated": "ش",
+          "initial": "شـ",
+          "medial": "ـشـ",
+          "final": "ـش"
+        },
+        "connects_left": true
+      },
+      "similar": [
+        "ar.letter.sin"
+      ]
+    },
+    {
+      "id": "ar.letter.tta",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.tta.name"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "ط",
+        "forms": {
+          "isolated": "ط",
+          "initial": "طـ",
+          "medial": "ـطـ",
+          "final": "ـط"
+        },
+        "connects_left": true
+      },
+      "similar": []
+    },
+    {
+      "id": "ar.letter.ain",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.ain.name"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "ع",
+        "forms": {
+          "isolated": "ع",
+          "initial": "عـ",
+          "medial": "ـعـ",
+          "final": "ـع"
+        },
+        "connects_left": true
+      },
+      "similar": []
+    },
+    {
+      "id": "ar.letter.fa",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.fa.name"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "ف",
+        "forms": {
+          "isolated": "ف",
+          "initial": "فـ",
+          "medial": "ـفـ",
+          "final": "ـف"
+        },
+        "connects_left": true
+      },
+      "similar": [
+        "ar.letter.qaf"
+      ]
+    },
+    {
+      "id": "ar.letter.qaf",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.qaf.name"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "ق",
+        "forms": {
+          "isolated": "ق",
+          "initial": "قـ",
+          "medial": "ـقـ",
+          "final": "ـق"
+        },
+        "connects_left": true
+      },
+      "similar": [
+        "ar.letter.fa"
+      ]
+    },
+    {
+      "id": "ar.letter.kaf",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.kaf.name"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "ك",
+        "forms": {
+          "isolated": "ك",
+          "initial": "كـ",
+          "medial": "ـكـ",
+          "final": "ـك"
+        },
+        "connects_left": true
+      }
+    },
+    {
+      "id": "ar.letter.lam",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.lam.name"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "ل",
+        "forms": {
+          "isolated": "ل",
+          "initial": "لـ",
+          "medial": "ـلـ",
+          "final": "ـل"
+        },
+        "connects_left": true
+      }
+    },
+    {
+      "id": "ar.letter.mim",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.mim.name"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "م",
+        "forms": {
+          "isolated": "م",
+          "initial": "مـ",
+          "medial": "ـمـ",
+          "final": "ـم"
+        },
+        "connects_left": true
+      }
+    },
+    {
+      "id": "ar.letter.nun",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.nun.name",
+        "sound": "aud.ar.letter.nun.sound"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "ن",
+        "forms": {
+          "isolated": "ن",
+          "initial": "نـ",
+          "medial": "ـنـ",
+          "final": "ـن"
+        },
+        "connects_left": true
+      },
+      "similar": [
+        "ar.letter.ba",
+        "ar.letter.ta",
+        "ar.letter.ya"
+      ],
+      "flags": [
+        "tts_risky"
+      ]
+    },
+    {
+      "id": "ar.letter.waw",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.waw.name"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "و",
+        "forms": {
+          "isolated": "و",
+          "initial": "و",
+          "medial": "ـو",
+          "final": "ـو"
+        },
+        "connects_left": false
+      }
+    },
+    {
+      "id": "ar.letter.ya",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.ya.name"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "ي",
+        "forms": {
+          "isolated": "ي",
+          "initial": "يـ",
+          "medial": "ـيـ",
+          "final": "ـي"
+        },
+        "connects_left": true
+      },
+      "similar": [
+        "ar.letter.ba",
+        "ar.letter.ta",
+        "ar.letter.nun"
+      ]
+    },
+    {
+      "id": "ar.letter.ta_marbuta",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.ta_marbuta.name"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "ة",
+        "forms": {
+          "isolated": "ة",
+          "initial": "ة",
+          "medial": "ـة",
+          "final": "ـة"
+        },
+        "connects_left": false
+      }
+    },
+    {
+      "id": "ar.word.batta",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.word.batta.name"
+      },
+      "image": "img.ar.word.batta",
+      "gender": "f",
+      "tags": [
+        "animal"
+      ],
+      "attrs": {
+        "text": "بطة",
+        "letters": [
+          "ar.letter.ba",
+          "ar.letter.tta",
+          "ar.letter.ta_marbuta"
+        ],
+        "category": "animal"
+      }
+    },
+    {
+      "id": "ar.word.bab",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.word.bab.name"
+      },
+      "image": "img.ar.word.bab",
+      "gender": "m",
+      "tags": [
+        "home"
+      ],
+      "attrs": {
+        "text": "باب",
+        "letters": [
+          "ar.letter.ba",
+          "ar.letter.alif",
+          "ar.letter.ba"
+        ],
+        "category": "home"
+      }
+    },
+    {
+      "id": "ar.word.beit",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.word.beit.name"
+      },
+      "image": "img.ar.word.beit",
+      "gender": "m",
+      "tags": [
+        "home"
+      ],
+      "attrs": {
+        "text": "بيت",
+        "letters": [
+          "ar.letter.ba",
+          "ar.letter.ya",
+          "ar.letter.ta"
+        ],
+        "category": "home"
+      }
+    },
+    {
+      "id": "ar.word.baqara",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.word.baqara.name"
+      },
+      "image": "img.ar.word.baqara",
+      "gender": "f",
+      "tags": [
+        "animal"
+      ],
+      "attrs": {
+        "text": "بقرة",
+        "letters": [
+          "ar.letter.ba",
+          "ar.letter.qaf",
+          "ar.letter.ra",
+          "ar.letter.ta_marbuta"
+        ],
+        "category": "animal"
+      }
+    },
+    {
+      "id": "ar.word.tuffaha",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.word.tuffaha.name"
+      },
+      "image": "img.ar.word.tuffaha",
+      "gender": "f",
+      "tags": [
+        "food"
+      ],
+      "attrs": {
+        "text": "تفاحة",
+        "letters": [
+          "ar.letter.ta",
+          "ar.letter.fa",
+          "ar.letter.alif",
+          "ar.letter.hha",
+          "ar.letter.ta_marbuta"
+        ],
+        "category": "food"
+      }
+    },
+    {
+      "id": "ar.word.tamr",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.word.tamr.name"
+      },
+      "image": "img.ar.word.tamr",
+      "gender": "m",
+      "tags": [
+        "food"
+      ],
+      "attrs": {
+        "text": "تمر",
+        "letters": [
+          "ar.letter.ta",
+          "ar.letter.mim",
+          "ar.letter.ra"
+        ],
+        "category": "food"
+      }
+    },
+    {
+      "id": "ar.word.toot",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.word.toot.name"
+      },
+      "image": "img.ar.word.toot",
+      "gender": "m",
+      "tags": [
+        "food"
+      ],
+      "attrs": {
+        "text": "توت",
+        "letters": [
+          "ar.letter.ta",
+          "ar.letter.waw",
+          "ar.letter.ta"
+        ],
+        "category": "food"
+      }
+    },
+    {
+      "id": "ar.word.nakhla",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.word.nakhla.name"
+      },
+      "image": "img.ar.word.nakhla",
+      "gender": "f",
+      "tags": [
+        "nature"
+      ],
+      "attrs": {
+        "text": "نخلة",
+        "letters": [
+          "ar.letter.nun",
+          "ar.letter.kha",
+          "ar.letter.lam",
+          "ar.letter.ta_marbuta"
+        ],
+        "category": "nature"
+      }
+    },
+    {
+      "id": "ar.word.nagma",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.word.nagma.name"
+      },
+      "image": "img.ar.word.nagma",
+      "gender": "f",
+      "tags": [
+        "nature"
+      ],
+      "attrs": {
+        "text": "نجمة",
+        "letters": [
+          "ar.letter.nun",
+          "ar.letter.jim",
+          "ar.letter.mim",
+          "ar.letter.ta_marbuta"
+        ],
+        "category": "nature"
+      }
+    },
+    {
+      "id": "ar.word.namla",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.word.namla.name"
+      },
+      "image": "img.ar.word.namla",
+      "gender": "f",
+      "tags": [
+        "animal"
+      ],
+      "attrs": {
+        "text": "نملة",
+        "letters": [
+          "ar.letter.nun",
+          "ar.letter.mim",
+          "ar.letter.lam",
+          "ar.letter.ta_marbuta"
+        ],
+        "category": "animal"
+      }
+    },
+    {
+      "id": "ar.word.samaka",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.word.samaka.name"
+      },
+      "image": "img.ar.word.samaka",
+      "gender": "f",
+      "tags": [
+        "animal"
+      ],
+      "attrs": {
+        "text": "سمكة",
+        "letters": [
+          "ar.letter.sin",
+          "ar.letter.mim",
+          "ar.letter.kaf",
+          "ar.letter.ta_marbuta"
+        ],
+        "category": "animal"
+      }
+    },
+    {
+      "id": "ar.word.shams",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.word.shams.name"
+      },
+      "image": "img.ar.word.shams",
+      "gender": "f",
+      "tags": [
+        "nature"
+      ],
+      "attrs": {
+        "text": "شمس",
+        "letters": [
+          "ar.letter.shin",
+          "ar.letter.mim",
+          "ar.letter.sin"
+        ],
+        "category": "nature"
+      }
+    },
+    {
+      "id": "ar.word.qamar",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.word.qamar.name"
+      },
+      "image": "img.ar.word.qamar",
+      "gender": "m",
+      "tags": [
+        "nature"
+      ],
+      "attrs": {
+        "text": "قمر",
+        "letters": [
+          "ar.letter.qaf",
+          "ar.letter.mim",
+          "ar.letter.ra"
+        ],
+        "category": "nature"
+      }
+    },
+    {
+      "id": "ar.word.warda",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.word.warda.name"
+      },
+      "image": "img.ar.word.warda",
+      "gender": "f",
+      "tags": [
+        "nature"
+      ],
+      "attrs": {
+        "text": "وردة",
+        "letters": [
+          "ar.letter.waw",
+          "ar.letter.ra",
+          "ar.letter.dal",
+          "ar.letter.ta_marbuta"
+        ],
+        "category": "nature"
+      }
+    },
+    {
+      "id": "ar.word.feel",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.word.feel.name"
+      },
+      "image": "img.ar.word.feel",
+      "gender": "m",
+      "tags": [
+        "animal"
+      ],
+      "attrs": {
+        "text": "فيل",
+        "letters": [
+          "ar.letter.fa",
+          "ar.letter.ya",
+          "ar.letter.lam"
+        ],
+        "category": "animal"
+      }
+    },
+    {
+      "id": "ar.word.deek",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.word.deek.name"
+      },
+      "image": "img.ar.word.deek",
+      "gender": "m",
+      "tags": [
+        "animal"
+      ],
+      "attrs": {
+        "text": "ديك",
+        "letters": [
+          "ar.letter.dal",
+          "ar.letter.ya",
+          "ar.letter.kaf"
+        ],
+        "category": "animal"
+      }
+    },
+    {
+      "id": "ar.word.gamal",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.word.gamal.name"
+      },
+      "image": "img.ar.word.gamal",
+      "gender": "m",
+      "tags": [
+        "animal"
+      ],
+      "attrs": {
+        "text": "جمل",
+        "letters": [
+          "ar.letter.jim",
+          "ar.letter.mim",
+          "ar.letter.lam"
+        ],
+        "category": "animal"
+      }
+    },
+    {
+      "id": "ar.word.thaalab",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg2",
+      "audio": {
+        "name": "aud.ar.word.thaalab.name"
+      },
+      "image": "img.ar.word.thaalab",
+      "gender": "m",
+      "tags": [
+        "animal"
+      ],
+      "attrs": {
+        "text": "ثعلب",
+        "letters": [
+          "ar.letter.tha",
+          "ar.letter.ain",
+          "ar.letter.lam",
+          "ar.letter.ba"
+        ],
+        "category": "animal"
+      }
+    },
+    {
+      "id": "ar.word.yad",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.word.yad.name"
+      },
+      "image": "img.ar.word.yad",
+      "gender": "f",
+      "tags": [
+        "body"
+      ],
+      "attrs": {
+        "text": "يد",
+        "letters": [
+          "ar.letter.ya",
+          "ar.letter.dal"
+        ],
+        "category": "body"
+      }
+    },
+    {
+      "id": "ar.word.qetta",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.word.qetta.name"
+      },
+      "image": "img.ar.word.qetta",
+      "gender": "f",
+      "tags": [
+        "animal"
+      ],
+      "attrs": {
+        "text": "قطة",
+        "letters": [
+          "ar.letter.qaf",
+          "ar.letter.tta",
+          "ar.letter.ta_marbuta"
+        ],
+        "category": "animal"
+      },
+      "flags": [
+        "ambiguous"
+      ]
+    },
+    {
+      "id": "num.1",
+      "type": "number",
+      "lang": "none",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.num.1.name"
+      },
+      "gender": "none",
+      "attrs": {
+        "value": 1,
+        "numeral_ar": "١",
+        "numeral_latin": "1"
+      }
+    },
+    {
+      "id": "num.2",
+      "type": "number",
+      "lang": "none",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.num.2.name"
+      },
+      "gender": "none",
+      "attrs": {
+        "value": 2,
+        "numeral_ar": "٢",
+        "numeral_latin": "2"
+      }
+    },
+    {
+      "id": "num.3",
+      "type": "number",
+      "lang": "none",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.num.3.name"
+      },
+      "gender": "none",
+      "attrs": {
+        "value": 3,
+        "numeral_ar": "٣",
+        "numeral_latin": "3"
+      }
+    },
+    {
+      "id": "num.4",
+      "type": "number",
+      "lang": "none",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.num.4.name"
+      },
+      "gender": "none",
+      "attrs": {
+        "value": 4,
+        "numeral_ar": "٤",
+        "numeral_latin": "4"
+      }
+    },
+    {
+      "id": "num.5",
+      "type": "number",
+      "lang": "none",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.num.5.name"
+      },
+      "gender": "none",
+      "attrs": {
+        "value": 5,
+        "numeral_ar": "٥",
+        "numeral_latin": "5"
+      }
+    }
+  ]
+}

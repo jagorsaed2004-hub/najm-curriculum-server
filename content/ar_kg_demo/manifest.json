@@ -1,0 +1,13 @@
+{
+  "curriculum_id": "ar_kg_demo",
+  "version": "0.1.0",
+  "spec_version": "1.0",
+  "lang": "ar",
+  "stages": [
+    "kg1",
+    "kg2"
+  ],
+  "numeral_system": "ar",
+  "source": "Najm engine demo (hand-built reference fixture)",
+  "produced_by": "Claude (reference example)"
+}

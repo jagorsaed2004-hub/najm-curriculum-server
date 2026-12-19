@@ -1,0 +1,753 @@
+{
+  "exercises": [
+    {
+      "id": "ex.ar.ba.sound.select.01",
+      "skill": "AR.LETTER.BA.SOUND",
+      "schema": "select",
+      "generator": {
+        "name": "listen_identify",
+        "params": {
+          "items": [
+            "ar.letter.ba"
+          ],
+          "prompt_face": "audio.sound",
+          "option_face": "glyph"
+        }
+      },
+      "prompt": {
+        "sequence": [
+          "aud.prompt.ar.which_letter_sound",
+          "$target.audio.sound"
+        ]
+      },
+      "levels": [
+        {
+          "level": 1,
+          "options": 2,
+          "distractors": "far",
+          "hint": "after_1_error"
+        },
+        {
+          "level": 2,
+          "options": 3,
+          "distractors": "mid",
+          "hint": "after_1_error"
+        },
+        {
+          "level": 3,
+          "options": 4,
+          "distractors": "near",
+          "hint": "after_2_errors"
+        }
+      ]
+    },
+    {
+      "id": "ex.ar.ba.sound.trace.01",
+      "skill": "AR.LETTER.BA.SOUND",
+      "schema": "trace",
+      "generator": {
+        "name": "trace_glyph",
+        "params": {
+          "items": [
+            "ar.letter.ba"
+          ],
+          "face": "glyph"
+        }
+      },
+      "prompt": {
+        "sequence": [
+          "aud.prompt.ar.trace_letter",
+          "$target.audio.sound"
+        ]
+      },
+      "levels": [
+        {
+          "level": 1,
+          "tolerance": "wide",
+          "guides": "dotted",
+          "hint": "after_1_error"
+        },
+        {
+          "level": 2,
+          "tolerance": "medium",
+          "guides": "start_dot",
+          "hint": "after_1_error"
+        },
+        {
+          "level": 3,
+          "tolerance": "medium",
+          "guides": "none",
+          "hint": "after_2_errors"
+        }
+      ]
+    },
+    {
+      "id": "ex.ar.ba.initial.select.01",
+      "skill": "AR.LETTER.BA.INITIAL",
+      "schema": "select",
+      "generator": {
+        "name": "letter_at_position",
+        "params": {
+          "letters": [
+            "ar.letter.ba"
+          ],
+          "position": "initial",
+          "word_pool": "all"
+        }
+      },
+      "prompt": {
+        "sequence": [
+          "aud.prompt.ar.find_starts_with_sound",
+          "$target.audio.sound"
+        ]
+      },
+      "levels": [
+        {
+          "level": 1,
+          "options": 2,
+          "distractors": "far",
+          "hint": "after_1_error"
+        },
+        {
+          "level": 2,
+          "options": 3,
+          "distractors": "mid",
+          "hint": "after_1_error"
+        },
+        {
+          "level": 3,
+          "options": 4,
+          "distractors": "near",
+          "hint": "after_2_errors"
+        }
+      ]
+    },
+    {
+      "id": "ex.ar.ba.initial.complete.01",
+      "skill": "AR.LETTER.BA.INITIAL",
+      "schema": "complete",
+      "generator": {
+        "name": "missing_letter",
+        "params": {
+          "word_pool": [
+            "ar.word.batta",
+            "ar.word.bab",
+            "ar.word.beit",
+            "ar.word.baqara"
+          ],
+          "position": "initial"
+        }
+      },
+      "prompt": {
+        "sequence": [
+          "aud.prompt.ar.missing_first_letter",
+          "$target.audio.name"
+        ]
+      },
+      "levels": [
+        {
+          "level": 1,
+          "options": 2,
+          "distractors": "far",
+          "hint": "after_1_error"
+        },
+        {
+          "level": 2,
+          "options": 3,
+          "distractors": "near",
+          "hint": "after_1_error"
+        },
+        {
+          "level": 3,
+          "options": 4,
+          "distractors": "near",
+          "hint": "after_2_errors"
+        }
+      ]
+    },
+    {
+      "id": "ex.ar.ta.sound.select.01",
+      "skill": "AR.LETTER.TA.SOUND",
+      "schema": "select",
+      "generator": {
+        "name": "listen_identify",
+        "params": {
+          "items": [
+            "ar.letter.ta"
+          ],
+          "prompt_face": "audio.sound",
+          "option_face": "glyph"
+        }
+      },
+      "prompt": {
+        "sequence": [
+          "aud.prompt.ar.which_letter_sound",
+          "$target.audio.sound"
+        ]
+      },
+      "levels": [
+        {
+          "level": 1,
+          "options": 2,
+          "distractors": "far",
+          "hint": "after_1_error"
+        },
+        {
+          "level": 2,
+          "options": 3,
+          "distractors": "mid",
+          "hint": "after_1_error"
+        },
+        {
+          "level": 3,
+          "options": 4,
+          "distractors": "near",
+          "hint": "after_2_errors"
+        }
+      ]
+    },
+    {
+      "id": "ex.ar.ta.sound.trace.01",
+      "skill": "AR.LETTER.TA.SOUND",
+      "schema": "trace",
+      "generator": {
+        "name": "trace_glyph",
+        "params": {
+          "items": [
+            "ar.letter.ta"
+          ],
+          "face": "glyph"
+        }
+      },
+      "prompt": {
+        "sequence": [
+          "aud.prompt.ar.trace_letter",
+          "$target.audio.sound"
+        ]
+      },
+      "levels": [
+        {
+          "level": 1,
+          "tolerance": "wide",
+          "guides": "dotted",
+          "hint": "after_1_error"
+        },
+        {
+          "level": 2,
+          "tolerance": "medium",
+          "guides": "start_dot",
+          "hint": "after_1_error"
+        },
+        {
+          "level": 3,
+          "tolerance": "medium",
+          "guides": "none",
+          "hint": "after_2_errors"
+        }
+      ]
+    },
+    {
+      "id": "ex.ar.ta.initial.select.01",
+      "skill": "AR.LETTER.TA.INITIAL",
+      "schema": "select",
+      "generator": {
+        "name": "letter_at_position",
+        "params": {
+          "letters": [
+            "ar.letter.ta"
+          ],
+          "position": "initial",
+          "word_pool": "all"
+        }
+      },
+      "prompt": {
+        "sequence": [
+          "aud.prompt.ar.find_starts_with_sound",
+          "$target.audio.sound"
+        ]
+      },
+      "levels": [
+        {
+          "level": 1,
+          "options": 2,
+          "distractors": "far",
+          "hint": "after_1_error"
+        },
+        {
+          "level": 2,
+          "options": 3,
+          "distractors": "mid",
+          "hint": "after_1_error"
+        },
+        {
+          "level": 3,
+          "options": 4,
+          "distractors": "near",
+          "hint": "after_2_errors"
+        }
+      ]
+    },
+    {
+      "id": "ex.ar.ta.initial.complete.01",
+      "skill": "AR.LETTER.TA.INITIAL",
+      "schema": "complete",
+      "generator": {
+        "name": "missing_letter",
+        "params": {
+          "word_pool": [
+            "ar.word.tuffaha",
+            "ar.word.tamr",
+            "ar.word.toot"
+          ],
+          "position": "initial"
+        }
+      },
+      "prompt": {
+        "sequence": [
+          "aud.prompt.ar.missing_first_letter",
+          "$target.audio.name"
+        ]
+      },
+      "levels": [
+        {
+          "level": 1,
+          "options": 2,
+          "distractors": "far",
+          "hint": "after_1_error"
+        },
+        {
+          "level": 2,
+          "options": 3,
+          "distractors": "near",
+          "hint": "after_1_error"
+        },
+        {
+          "level": 3,
+          "options": 4,
+          "distractors": "near",
+          "hint": "after_2_errors"
+        }
+      ]
+    },
+    {
+      "id": "ex.ar.nun.sound.select.01",
+      "skill": "AR.LETTER.NUN.SOUND",
+      "schema": "select",
+      "generator": {
+        "name": "listen_identify",
+        "params": {
+          "items": [
+            "ar.letter.nun"
+          ],
+          "prompt_face": "audio.sound",
+          "option_face": "glyph"
+        }
+      },
+      "prompt": {
+        "sequence": [
+          "aud.prompt.ar.which_letter_sound",
+          "$target.audio.sound"
+        ]
+      },
+      "levels": [
+        {
+          "level": 1,
+          "options": 2,
+          "distractors": "far",
+          "hint": "after_1_error"
+        },
+        {
+          "level": 2,
+          "options": 3,
+          "distractors": "mid",
+          "hint": "after_1_error"
+        },
+        {
+          "level": 3,
+          "options": 4,
+          "distractors": "near",
+          "hint": "after_2_errors"
+        }
+      ]
+    },
+    {
+      "id": "ex.ar.nun.sound.trace.01",
+      "skill": "AR.LETTER.NUN.SOUND",
+      "schema": "trace",
+      "generator": {
+        "name": "trace_glyph",
+        "params": {
+          "items": [
+            "ar.letter.nun"
+          ],
+          "face": "glyph"
+        }
+      },
+      "prompt": {
+        "sequence": [
+          "aud.prompt.ar.trace_letter",
+          "$target.audio.sound"
+        ]
+      },
+      "levels": [
+        {
+          "level": 1,
+          "tolerance": "wide",
+          "guides": "dotted",
+          "hint": "after_1_error"
+        },
+        {
+          "level": 2,
+          "tolerance": "medium",
+          "guides": "start_dot",
+          "hint": "after_1_error"
+        },
+        {
+          "level": 3,
+          "tolerance": "medium",
+          "guides": "none",
+          "hint": "after_2_errors"
+        }
+      ]
+    },
+    {
+      "id": "ex.ar.nun.initial.select.01",
+      "skill": "AR.LETTER.NUN.INITIAL",
+      "schema": "select",
+      "generator": {
+        "name": "letter_at_position",
+        "params": {
+          "letters": [
+            "ar.letter.nun"
+          ],
+          "position": "initial",
+          "word_pool": "all"
+        }
+      },
+      "prompt": {
+        "sequence": [
+          "aud.prompt.ar.find_starts_with_sound",
+          "$target.audio.sound"
+        ]
+      },
+      "levels": [
+        {
+          "level": 1,
+          "options": 2,
+          "distractors": "far",
+          "hint": "after_1_error"
+        },
+        {
+          "level": 2,
+          "options": 3,
+          "distractors": "mid",
+          "hint": "after_1_error"
+        },
+        {
+          "level": 3,
+          "options": 4,
+          "distractors": "near",
+          "hint": "after_2_errors"
+        }
+      ]
+    },
+    {
+      "id": "ex.ar.nun.initial.complete.01",
+      "skill": "AR.LETTER.NUN.INITIAL",
+      "schema": "complete",
+      "generator": {
+        "name": "missing_letter",
+        "params": {
+          "word_pool": [
+            "ar.word.nakhla",
+            "ar.word.nagma",
+            "ar.word.namla"
+          ],
+          "position": "initial"
+        }
+      },
+      "prompt": {
+        "sequence": [
+          "aud.prompt.ar.missing_first_letter",
+          "$target.audio.name"
+        ]
+      },
+      "levels": [
+        {
+          "level": 1,
+          "options": 2,
+          "distractors": "far",
+          "hint": "after_1_error"
+        },
+        {
+          "level": 2,
+          "options": 3,
+          "distractors": "near",
+          "hint": "after_1_error"
+        },
+        {
+          "level": 3,
+          "options": 4,
+          "distractors": "near",
+          "hint": "after_2_errors"
+        }
+      ]
+    },
+    {
+      "id": "ex.ar.review1.initial.pair.01",
+      "skill": "AR.LETTER.REVIEW1.INITIAL",
+      "schema": "pair",
+      "generator": {
+        "name": "letter_at_position",
+        "params": {
+          "letters": [
+            "ar.letter.ba",
+            "ar.letter.ta",
+            "ar.letter.nun"
+          ],
+          "position": "initial",
+          "word_pool": "all"
+        }
+      },
+      "prompt": {
+        "sequence": [
+          "aud.prompt.ar.match_letter_picture_start"
+        ]
+      },
+      "levels": [
+        {
+          "level": 1,
+          "pairs": 2,
+          "extra_b": 0,
+          "hint": "after_1_error"
+        },
+        {
+          "level": 2,
+          "pairs": 3,
+          "extra_b": 0,
+          "hint": "after_1_error"
+        },
+        {
+          "level": 3,
+          "pairs": 3,
+          "extra_b": 1,
+          "distractors": "near",
+          "hint": "after_2_errors"
+        }
+      ]
+    },
+    {
+      "id": "ex.ar.review1.initial.select.01",
+      "skill": "AR.LETTER.REVIEW1.INITIAL",
+      "schema": "select",
+      "generator": {
+        "name": "letter_at_position",
+        "params": {
+          "letters": [
+            "ar.letter.ba",
+            "ar.letter.ta",
+            "ar.letter.nun"
+          ],
+          "position": "initial",
+          "word_pool": "all"
+        }
+      },
+      "prompt": {
+        "sequence": [
+          "aud.prompt.ar.find_starts_with_sound",
+          "$target.audio.sound"
+        ]
+      },
+      "levels": [
+        {
+          "level": 1,
+          "options": 3,
+          "distractors": "mid",
+          "hint": "after_1_error"
+        },
+        {
+          "level": 2,
+          "options": 4,
+          "distractors": "near",
+          "hint": "after_1_error"
+        },
+        {
+          "level": 3,
+          "options": 5,
+          "distractors": "near",
+          "hint": "after_2_errors"
+        }
+      ]
+    },
+    {
+      "id": "ex.math.numeral15.select.01",
+      "skill": "MATH.NUMERAL.1_5",
+      "schema": "select",
+      "generator": {
+        "name": "listen_identify",
+        "params": {
+          "items": [
+            "num.1",
+            "num.2",
+            "num.3",
+            "num.4",
+            "num.5"
+          ],
+          "prompt_face": "audio.name",
+          "option_face": "numeral"
+        }
+      },
+      "prompt": {
+        "sequence": [
+          "aud.prompt.which_number",
+          "$target.audio.name"
+        ]
+      },
+      "levels": [
+        {
+          "level": 1,
+          "options": 2,
+          "distractors": "far",
+          "hint": "after_1_error"
+        },
+        {
+          "level": 2,
+          "options": 3,
+          "distractors": "far",
+          "hint": "after_1_error"
+        },
+        {
+          "level": 3,
+          "options": 4,
+          "distractors": "far",
+          "hint": "after_2_errors"
+        }
+      ]
+    },
+    {
+      "id": "ex.math.numeral15.order.01",
+      "skill": "MATH.NUMERAL.1_5",
+      "schema": "order",
+      "generator": {
+        "name": "sequence",
+        "params": {
+          "series": "numbers",
+          "range": [
+            1,
+            5
+          ],
+          "face": "numeral"
+        }
+      },
+      "prompt": {
+        "sequence": [
+          "aud.prompt.order_numbers"
+        ]
+      },
+      "levels": [
+        {
+          "level": 1,
+          "count": 3,
+          "hint": "after_1_error"
+        },
+        {
+          "level": 2,
+          "count": 4,
+          "hint": "after_1_error"
+        },
+        {
+          "level": 3,
+          "count": 5,
+          "hint": "after_2_errors"
+        }
+      ]
+    },
+    {
+      "id": "ex.math.count15.quantity.01",
+      "skill": "MATH.COUNT.1_5",
+      "schema": "quantity",
+      "generator": {
+        "name": "count_to",
+        "params": {
+          "range": [
+            1,
+            5
+          ],
+          "object_pool": [
+            "ar.word.tuffaha",
+            "ar.word.nagma",
+            "ar.word.batta"
+          ]
+        }
+      },
+      "prompt": {
+        "sequence": [
+          "aud.prompt.make_this_many",
+          "$count.audio.name"
+        ]
+      },
+      "levels": [
+        {
+          "level": 1,
+          "target_max": 3,
+          "hint": "after_1_error"
+        },
+        {
+          "level": 2,
+          "target_max": 4,
+          "hint": "after_1_error"
+        },
+        {
+          "level": 3,
+          "target_max": 5,
+          "hint": "after_2_errors"
+        }
+      ]
+    },
+    {
+      "id": "ex.math.count15.pair.01",
+      "skill": "MATH.COUNT.1_5",
+      "schema": "pair",
+      "generator": {
+        "name": "numeral_quantity",
+        "params": {
+          "range": [
+            1,
+            5
+          ],
+          "object_pool": [
+            "ar.word.tuffaha",
+            "ar.word.nagma",
+            "ar.word.batta"
+          ]
+        }
+      },
+      "prompt": {
+        "sequence": [
+          "aud.prompt.match_number_quantity"
+        ]
+      },
+      "levels": [
+        {
+          "level": 1,
+          "pairs": 2,
+          "extra_b": 0,
+          "hint": "after_1_error"
+        },
+        {
+          "level": 2,
+          "pairs": 2,
+          "extra_b": 1,
+          "distractors": "far",
+          "hint": "after_1_error"
+        },
+        {
+          "level": 3,
+          "pairs": 3,
+          "extra_b": 0,
+          "hint": "after_2_errors"
+        }
+      ]
+    }
+  ]
+}

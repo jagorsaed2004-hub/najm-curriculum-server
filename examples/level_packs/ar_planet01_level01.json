@@ -1,0 +1,1721 @@
+{
+  "_example": "Hand-built example. URLs, hashes and bytes are placeholders. Real packs have 20-30 slots.",
+  "pack_id": "ce8b9494-9c4e-571f-85ed-81256de965f3",
+  "child_id": "00000000-0000-4000-8000-00000000c41d",
+  "planet_id": "planet_01",
+  "level_index": 1,
+  "created_at": "2026-12-19T10:00:00Z",
+  "expires_at": "2027-01-18T10:00:00Z",
+  "content": {
+    "curriculum_id": "ar_kg_demo",
+    "version": "0.1.0"
+  },
+  "lang": "ar",
+  "dir": "rtl",
+  "numeral_system": "ar",
+  "session_policy": {
+    "soft_minutes": 10,
+    "hard_minutes": 15
+  },
+  "light": {
+    "planet_before": 0,
+    "max_gain": 20
+  },
+  "items": {
+    "ar.letter.ba": {
+      "id": "ar.letter.ba",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.ba.name",
+        "sound": "aud.ar.letter.ba.sound"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "ب",
+        "forms": {
+          "isolated": "ب",
+          "initial": "بـ",
+          "medial": "ـبـ",
+          "final": "ـب"
+        },
+        "connects_left": true
+      },
+      "flags": [
+        "tts_risky"
+      ]
+    },
+    "ar.letter.kaf": {
+      "id": "ar.letter.kaf",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.kaf.name"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "ك",
+        "forms": {
+          "isolated": "ك",
+          "initial": "كـ",
+          "medial": "ـكـ",
+          "final": "ـك"
+        },
+        "connects_left": true
+      }
+    },
+    "ar.letter.mim": {
+      "id": "ar.letter.mim",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.mim.name"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "م",
+        "forms": {
+          "isolated": "م",
+          "initial": "مـ",
+          "medial": "ـمـ",
+          "final": "ـم"
+        },
+        "connects_left": true
+      }
+    },
+    "ar.letter.nun": {
+      "id": "ar.letter.nun",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.nun.name",
+        "sound": "aud.ar.letter.nun.sound"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "ن",
+        "forms": {
+          "isolated": "ن",
+          "initial": "نـ",
+          "medial": "ـنـ",
+          "final": "ـن"
+        },
+        "connects_left": true
+      },
+      "flags": [
+        "tts_risky"
+      ]
+    },
+    "ar.letter.sin": {
+      "id": "ar.letter.sin",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.sin.name"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "س",
+        "forms": {
+          "isolated": "س",
+          "initial": "سـ",
+          "medial": "ـسـ",
+          "final": "ـس"
+        },
+        "connects_left": true
+      }
+    },
+    "ar.letter.ta": {
+      "id": "ar.letter.ta",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.ta.name",
+        "sound": "aud.ar.letter.ta.sound"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "ت",
+        "forms": {
+          "isolated": "ت",
+          "initial": "تـ",
+          "medial": "ـتـ",
+          "final": "ـت"
+        },
+        "connects_left": true
+      },
+      "flags": [
+        "tts_risky"
+      ]
+    },
+    "ar.letter.tha": {
+      "id": "ar.letter.tha",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.tha.name"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "ث",
+        "forms": {
+          "isolated": "ث",
+          "initial": "ثـ",
+          "medial": "ـثـ",
+          "final": "ـث"
+        },
+        "connects_left": true
+      }
+    },
+    "ar.word.bab": {
+      "id": "ar.word.bab",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.word.bab.name"
+      },
+      "image": "img.ar.word.bab",
+      "gender": "m",
+      "tags": [
+        "home"
+      ],
+      "attrs": {
+        "text": "باب",
+        "letters": [
+          "ar.letter.ba",
+          "ar.letter.alif",
+          "ar.letter.ba"
+        ],
+        "category": "home"
+      }
+    },
+    "ar.word.baqara": {
+      "id": "ar.word.baqara",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.word.baqara.name"
+      },
+      "image": "img.ar.word.baqara",
+      "gender": "f",
+      "tags": [
+        "animal"
+      ],
+      "attrs": {
+        "text": "بقرة",
+        "letters": [
+          "ar.letter.ba",
+          "ar.letter.qaf",
+          "ar.letter.ra",
+          "ar.letter.ta_marbuta"
+        ],
+        "category": "animal"
+      }
+    },
+    "ar.word.batta": {
+      "id": "ar.word.batta",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.word.batta.name"
+      },
+      "image": "img.ar.word.batta",
+      "gender": "f",
+      "tags": [
+        "animal"
+      ],
+      "attrs": {
+        "text": "بطة",
+        "letters": [
+          "ar.letter.ba",
+          "ar.letter.tta",
+          "ar.letter.ta_marbuta"
+        ],
+        "category": "animal"
+      }
+    },
+    "ar.word.beit": {
+      "id": "ar.word.beit",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.word.beit.name"
+      },
+      "image": "img.ar.word.beit",
+      "gender": "m",
+      "tags": [
+        "home"
+      ],
+      "attrs": {
+        "text": "بيت",
+        "letters": [
+          "ar.letter.ba",
+          "ar.letter.ya",
+          "ar.letter.ta"
+        ],
+        "category": "home"
+      }
+    },
+    "ar.word.deek": {
+      "id": "ar.word.deek",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.word.deek.name"
+      },
+      "image": "img.ar.word.deek",
+      "gender": "m",
+      "tags": [
+        "animal"
+      ],
+      "attrs": {
+        "text": "ديك",
+        "letters": [
+          "ar.letter.dal",
+          "ar.letter.ya",
+          "ar.letter.kaf"
+        ],
+        "category": "animal"
+      }
+    },
+    "ar.word.feel": {
+      "id": "ar.word.feel",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.word.feel.name"
+      },
+      "image": "img.ar.word.feel",
+      "gender": "m",
+      "tags": [
+        "animal"
+      ],
+      "attrs": {
+        "text": "فيل",
+        "letters": [
+          "ar.letter.fa",
+          "ar.letter.ya",
+          "ar.letter.lam"
+        ],
+        "category": "animal"
+      }
+    },
+    "ar.word.nagma": {
+      "id": "ar.word.nagma",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.word.nagma.name"
+      },
+      "image": "img.ar.word.nagma",
+      "gender": "f",
+      "tags": [
+        "nature"
+      ],
+      "attrs": {
+        "text": "نجمة",
+        "letters": [
+          "ar.letter.nun",
+          "ar.letter.jim",
+          "ar.letter.mim",
+          "ar.letter.ta_marbuta"
+        ],
+        "category": "nature"
+      }
+    },
+    "ar.word.nakhla": {
+      "id": "ar.word.nakhla",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.word.nakhla.name"
+      },
+      "image": "img.ar.word.nakhla",
+      "gender": "f",
+      "tags": [
+        "nature"
+      ],
+      "attrs": {
+        "text": "نخلة",
+        "letters": [
+          "ar.letter.nun",
+          "ar.letter.kha",
+          "ar.letter.lam",
+          "ar.letter.ta_marbuta"
+        ],
+        "category": "nature"
+      }
+    },
+    "ar.word.namla": {
+      "id": "ar.word.namla",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.word.namla.name"
+      },
+      "image": "img.ar.word.namla",
+      "gender": "f",
+      "tags": [
+        "animal"
+      ],
+      "attrs": {
+        "text": "نملة",
+        "letters": [
+          "ar.letter.nun",
+          "ar.letter.mim",
+          "ar.letter.lam",
+          "ar.letter.ta_marbuta"
+        ],
+        "category": "animal"
+      }
+    },
+    "ar.word.qamar": {
+      "id": "ar.word.qamar",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.word.qamar.name"
+      },
+      "image": "img.ar.word.qamar",
+      "gender": "m",
+      "tags": [
+        "nature"
+      ],
+      "attrs": {
+        "text": "قمر",
+        "letters": [
+          "ar.letter.qaf",
+          "ar.letter.mim",
+          "ar.letter.ra"
+        ],
+        "category": "nature"
+      }
+    },
+    "ar.word.samaka": {
+      "id": "ar.word.samaka",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.word.samaka.name"
+      },
+      "image": "img.ar.word.samaka",
+      "gender": "f",
+      "tags": [
+        "animal"
+      ],
+      "attrs": {
+        "text": "سمكة",
+        "letters": [
+          "ar.letter.sin",
+          "ar.letter.mim",
+          "ar.letter.kaf",
+          "ar.letter.ta_marbuta"
+        ],
+        "category": "animal"
+      }
+    },
+    "ar.word.shams": {
+      "id": "ar.word.shams",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.word.shams.name"
+      },
+      "image": "img.ar.word.shams",
+      "gender": "f",
+      "tags": [
+        "nature"
+      ],
+      "attrs": {
+        "text": "شمس",
+        "letters": [
+          "ar.letter.shin",
+          "ar.letter.mim",
+          "ar.letter.sin"
+        ],
+        "category": "nature"
+      }
+    },
+    "ar.word.tamr": {
+      "id": "ar.word.tamr",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.word.tamr.name"
+      },
+      "image": "img.ar.word.tamr",
+      "gender": "m",
+      "tags": [
+        "food"
+      ],
+      "attrs": {
+        "text": "تمر",
+        "letters": [
+          "ar.letter.ta",
+          "ar.letter.mim",
+          "ar.letter.ra"
+        ],
+        "category": "food"
+      }
+    },
+    "ar.word.thaalab": {
+      "id": "ar.word.thaalab",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg2",
+      "audio": {
+        "name": "aud.ar.word.thaalab.name"
+      },
+      "image": "img.ar.word.thaalab",
+      "gender": "m",
+      "tags": [
+        "animal"
+      ],
+      "attrs": {
+        "text": "ثعلب",
+        "letters": [
+          "ar.letter.tha",
+          "ar.letter.ain",
+          "ar.letter.lam",
+          "ar.letter.ba"
+        ],
+        "category": "animal"
+      }
+    },
+    "ar.word.toot": {
+      "id": "ar.word.toot",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.word.toot.name"
+      },
+      "image": "img.ar.word.toot",
+      "gender": "m",
+      "tags": [
+        "food"
+      ],
+      "attrs": {
+        "text": "توت",
+        "letters": [
+          "ar.letter.ta",
+          "ar.letter.waw",
+          "ar.letter.ta"
+        ],
+        "category": "food"
+      }
+    },
+    "ar.word.tuffaha": {
+      "id": "ar.word.tuffaha",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.word.tuffaha.name"
+      },
+      "image": "img.ar.word.tuffaha",
+      "gender": "f",
+      "tags": [
+        "food"
+      ],
+      "attrs": {
+        "text": "تفاحة",
+        "letters": [
+          "ar.letter.ta",
+          "ar.letter.fa",
+          "ar.letter.alif",
+          "ar.letter.hha",
+          "ar.letter.ta_marbuta"
+        ],
+        "category": "food"
+      }
+    },
+    "ar.word.warda": {
+      "id": "ar.word.warda",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.word.warda.name"
+      },
+      "image": "img.ar.word.warda",
+      "gender": "f",
+      "tags": [
+        "nature"
+      ],
+      "attrs": {
+        "text": "وردة",
+        "letters": [
+          "ar.letter.waw",
+          "ar.letter.ra",
+          "ar.letter.dal",
+          "ar.letter.ta_marbuta"
+        ],
+        "category": "nature"
+      }
+    },
+    "ar.word.yad": {
+      "id": "ar.word.yad",
+      "type": "word",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.word.yad.name"
+      },
+      "image": "img.ar.word.yad",
+      "gender": "f",
+      "tags": [
+        "body"
+      ],
+      "attrs": {
+        "text": "يد",
+        "letters": [
+          "ar.letter.ya",
+          "ar.letter.dal"
+        ],
+        "category": "body"
+      }
+    }
+  },
+  "assets": [
+    {
+      "id": "aud.ar.letter.ba.name",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/44cbc96ba768a5866af3d2a92181f92f1651ce6d4eb3d3409a15e4482ad29bde.ogg",
+      "sha256": "44cbc96ba768a5866af3d2a92181f92f1651ce6d4eb3d3409a15e4482ad29bde",
+      "bytes": 0,
+      "text": "باء"
+    },
+    {
+      "id": "aud.ar.letter.ba.sound",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/5d48f1418aed0c90b5790ec68d72dd7a5e8e603b19d9ad5f318adb3129ca3988.ogg",
+      "sha256": "5d48f1418aed0c90b5790ec68d72dd7a5e8e603b19d9ad5f318adb3129ca3988",
+      "bytes": 0,
+      "text": "بَ"
+    },
+    {
+      "id": "aud.ar.letter.kaf.name",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/a10649f3917f88bfd170b83ce6f91eac301b7db193af1fc0543df3bfd7bfd989.ogg",
+      "sha256": "a10649f3917f88bfd170b83ce6f91eac301b7db193af1fc0543df3bfd7bfd989",
+      "bytes": 0,
+      "text": "كاف"
+    },
+    {
+      "id": "aud.ar.letter.mim.name",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/4b91387abe9dfcc3d3789b98cf8c4c6275ac4f072e8c43390f46c920a136bf3b.ogg",
+      "sha256": "4b91387abe9dfcc3d3789b98cf8c4c6275ac4f072e8c43390f46c920a136bf3b",
+      "bytes": 0,
+      "text": "ميم"
+    },
+    {
+      "id": "aud.ar.letter.nun.name",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/69268996195e22ac5bf1a3a504ffe60160c00990583af8901294edc799f622a4.ogg",
+      "sha256": "69268996195e22ac5bf1a3a504ffe60160c00990583af8901294edc799f622a4",
+      "bytes": 0,
+      "text": "نون"
+    },
+    {
+      "id": "aud.ar.letter.nun.sound",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/07e584c5b71d4f9b940e4d277a67bac420548b02f134705edd5ab866dd97404b.ogg",
+      "sha256": "07e584c5b71d4f9b940e4d277a67bac420548b02f134705edd5ab866dd97404b",
+      "bytes": 0,
+      "text": "نَ"
+    },
+    {
+      "id": "aud.ar.letter.sin.name",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/7c0dbb07b6ae7a96707ff71ecb82d8cf8d32665f639edc08fd881e87d9c2aa40.ogg",
+      "sha256": "7c0dbb07b6ae7a96707ff71ecb82d8cf8d32665f639edc08fd881e87d9c2aa40",
+      "bytes": 0,
+      "text": "سين"
+    },
+    {
+      "id": "aud.ar.letter.ta.name",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/8b281d6876c8b8367c91d3a932b2fcb37fdc84c0fd71c42832580ec5bdbbad68.ogg",
+      "sha256": "8b281d6876c8b8367c91d3a932b2fcb37fdc84c0fd71c42832580ec5bdbbad68",
+      "bytes": 0,
+      "text": "تاء"
+    },
+    {
+      "id": "aud.ar.letter.ta.sound",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/2c705f434efd4e65dbae1b8ff4490a0d76b8ecb403fa1cff24689923a5c3ff1d.ogg",
+      "sha256": "2c705f434efd4e65dbae1b8ff4490a0d76b8ecb403fa1cff24689923a5c3ff1d",
+      "bytes": 0,
+      "text": "تَ"
+    },
+    {
+      "id": "aud.ar.letter.tha.name",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/0a1f947dbfb6e6f602e93ba08c8c1cf072b4563bd0787da3a1a68621fd6758c3.ogg",
+      "sha256": "0a1f947dbfb6e6f602e93ba08c8c1cf072b4563bd0787da3a1a68621fd6758c3",
+      "bytes": 0,
+      "text": "ثاء"
+    },
+    {
+      "id": "aud.ar.word.bab.name",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/2116cd9395eb74f0953d01955153c5ac977d7ef106b57a51329bc5cce66f5c0d.ogg",
+      "sha256": "2116cd9395eb74f0953d01955153c5ac977d7ef106b57a51329bc5cce66f5c0d",
+      "bytes": 0,
+      "text": "باب"
+    },
+    {
+      "id": "aud.ar.word.baqara.name",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/d27478e150935dd535065b0af42cf3a2d0c1a79c6150e21ad43f0dc68420ca22.ogg",
+      "sha256": "d27478e150935dd535065b0af42cf3a2d0c1a79c6150e21ad43f0dc68420ca22",
+      "bytes": 0,
+      "text": "بقرة"
+    },
+    {
+      "id": "aud.ar.word.batta.name",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/9e12adaa8bd0115f9edfad2ad0cc5d24da9e4d4b5234eaa6d8fbca421fee4b62.ogg",
+      "sha256": "9e12adaa8bd0115f9edfad2ad0cc5d24da9e4d4b5234eaa6d8fbca421fee4b62",
+      "bytes": 0,
+      "text": "بطة"
+    },
+    {
+      "id": "aud.ar.word.beit.name",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/0ee22186eed81cec7f24a943f037100ea1da22e9f8af795b5cef4621b0599566.ogg",
+      "sha256": "0ee22186eed81cec7f24a943f037100ea1da22e9f8af795b5cef4621b0599566",
+      "bytes": 0,
+      "text": "بيت"
+    },
+    {
+      "id": "aud.ar.word.deek.name",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/fd1b5854981591a8e6d3aac3e4c6d41e4db1370538fc80c1801ce9365724490f.ogg",
+      "sha256": "fd1b5854981591a8e6d3aac3e4c6d41e4db1370538fc80c1801ce9365724490f",
+      "bytes": 0,
+      "text": "ديك"
+    },
+    {
+      "id": "aud.ar.word.feel.name",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/530a1385e3bb703bc9aa230141c1636314a1f1c21d7af60ca74e2191022e78c7.ogg",
+      "sha256": "530a1385e3bb703bc9aa230141c1636314a1f1c21d7af60ca74e2191022e78c7",
+      "bytes": 0,
+      "text": "فيل"
+    },
+    {
+      "id": "aud.ar.word.nagma.name",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/d723bc50fb32550772ba31714f5424ebd5eeddf113d95bb529ed47a1e03cd7ab.ogg",
+      "sha256": "d723bc50fb32550772ba31714f5424ebd5eeddf113d95bb529ed47a1e03cd7ab",
+      "bytes": 0,
+      "text": "نجمة"
+    },
+    {
+      "id": "aud.ar.word.nakhla.name",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/76f0e32462a86b74b00cfbfa5f482459b7d164a151558baaa0cd678c2d4aa715.ogg",
+      "sha256": "76f0e32462a86b74b00cfbfa5f482459b7d164a151558baaa0cd678c2d4aa715",
+      "bytes": 0,
+      "text": "نخلة"
+    },
+    {
+      "id": "aud.ar.word.namla.name",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/d47f599897a702a9c4c6523064c75d9b3cbc1972b67a7eedbbf52fddea34e4c9.ogg",
+      "sha256": "d47f599897a702a9c4c6523064c75d9b3cbc1972b67a7eedbbf52fddea34e4c9",
+      "bytes": 0,
+      "text": "نملة"
+    },
+    {
+      "id": "aud.ar.word.qamar.name",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/9e909cf7887cd7ad57d1ef651147e1e2abff35194d394bf84e9b40fc4737f836.ogg",
+      "sha256": "9e909cf7887cd7ad57d1ef651147e1e2abff35194d394bf84e9b40fc4737f836",
+      "bytes": 0,
+      "text": "قمر"
+    },
+    {
+      "id": "aud.ar.word.samaka.name",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/b11a2276b14f5076a0eeaed5c6a972b33620842c97e04a039f987c592cae7bcd.ogg",
+      "sha256": "b11a2276b14f5076a0eeaed5c6a972b33620842c97e04a039f987c592cae7bcd",
+      "bytes": 0,
+      "text": "سمكة"
+    },
+    {
+      "id": "aud.ar.word.shams.name",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/6024bbe2545657e98d0851956409f398551fed66350f28d81b3dc9eb6523cf26.ogg",
+      "sha256": "6024bbe2545657e98d0851956409f398551fed66350f28d81b3dc9eb6523cf26",
+      "bytes": 0,
+      "text": "شمس"
+    },
+    {
+      "id": "aud.ar.word.tamr.name",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/e2b2f10afec8e26513664e9b7c8739f2384623ae8531afba402bacfd17f69a70.ogg",
+      "sha256": "e2b2f10afec8e26513664e9b7c8739f2384623ae8531afba402bacfd17f69a70",
+      "bytes": 0,
+      "text": "تمر"
+    },
+    {
+      "id": "aud.ar.word.thaalab.name",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/c0589e549d6184f6a3d19e64d45a501c5bfb0c7a1c3eb65ba5735972d1b579de.ogg",
+      "sha256": "c0589e549d6184f6a3d19e64d45a501c5bfb0c7a1c3eb65ba5735972d1b579de",
+      "bytes": 0,
+      "text": "ثعلب"
+    },
+    {
+      "id": "aud.ar.word.toot.name",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/876d6c89cb2e8b4ea15e6d2e081a93b0e8ef2624a487f259fc028f888e4f48a6.ogg",
+      "sha256": "876d6c89cb2e8b4ea15e6d2e081a93b0e8ef2624a487f259fc028f888e4f48a6",
+      "bytes": 0,
+      "text": "توت"
+    },
+    {
+      "id": "aud.ar.word.tuffaha.name",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/dcfda3bea28b69f88e68e02c5b367df433b13e9163762bfaa5759fe504867846.ogg",
+      "sha256": "dcfda3bea28b69f88e68e02c5b367df433b13e9163762bfaa5759fe504867846",
+      "bytes": 0,
+      "text": "تفاحة"
+    },
+    {
+      "id": "aud.ar.word.warda.name",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/ba69e0f523512c843dd4e7deff832c622421445c93a69ee0d4626559b6f99d9e.ogg",
+      "sha256": "ba69e0f523512c843dd4e7deff832c622421445c93a69ee0d4626559b6f99d9e",
+      "bytes": 0,
+      "text": "وردة"
+    },
+    {
+      "id": "aud.ar.word.yad.name",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/71eaece55e3d0926a0b1066b33686b384ec49cd5d088f4562e726669124efd00.ogg",
+      "sha256": "71eaece55e3d0926a0b1066b33686b384ec49cd5d088f4562e726669124efd00",
+      "bytes": 0,
+      "text": "يد"
+    },
+    {
+      "id": "aud.fb.correct_1",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/101183389bc5ebf26875fb22bcd77dcfdbb618acb9293d429e72475583725407.ogg",
+      "sha256": "101183389bc5ebf26875fb22bcd77dcfdbb618acb9293d429e72475583725407",
+      "bytes": 0,
+      "text": "شاطر! برافو عليك"
+    },
+    {
+      "id": "aud.fb.correct_2",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/f1635fac1064c6d07e5f40758511b859725d9d58383d76ece495044a37b079df.ogg",
+      "sha256": "f1635fac1064c6d07e5f40758511b859725d9d58383d76ece495044a37b079df",
+      "bytes": 0,
+      "text": "الله! إجابة حلوة أوي"
+    },
+    {
+      "id": "aud.fb.correct_3",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/9eaa2e0c206d336f95c954476a8f7476706b0f717e2cdb1c3f0d1bcb46dea70c.ogg",
+      "sha256": "9eaa2e0c206d336f95c954476a8f7476706b0f717e2cdb1c3f0d1bcb46dea70c",
+      "bytes": 0,
+      "text": "إنت نجم بجد!"
+    },
+    {
+      "id": "aud.fb.hint",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/ac4f3df110f9f183be96ef812ccdd0a1e8c74bba42760e44fe46aecfd961d8c6.ogg",
+      "sha256": "ac4f3df110f9f183be96ef812ccdd0a1e8c74bba42760e44fe46aecfd961d8c6",
+      "bytes": 0,
+      "text": "تعالى أساعدك"
+    },
+    {
+      "id": "aud.fb.try_again_1",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/376e58b282fc2189fee4eef750f735879021177b72f5459218c503964a1ba771.ogg",
+      "sha256": "376e58b282fc2189fee4eef750f735879021177b72f5459218c503964a1ba771",
+      "bytes": 0,
+      "text": "قربت خالص، يلا نجرب تاني"
+    },
+    {
+      "id": "aud.fb.try_again_2",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/ace8471a37b6c2a7aff6094865517e27001fcb9bd54748ac981ac8b348f1cb1e.ogg",
+      "sha256": "ace8471a37b6c2a7aff6094865517e27001fcb9bd54748ac981ac8b348f1cb1e",
+      "bytes": 0,
+      "text": "ولا يهمك، بص كده تاني"
+    },
+    {
+      "id": "aud.prompt.ar.find_starts_with_sound",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/0923c5af58e9f24e72006da18ed1d6b444978b41e21c84a183167d3e66e42374.ogg",
+      "sha256": "0923c5af58e9f24e72006da18ed1d6b444978b41e21c84a183167d3e66e42374",
+      "bytes": 0,
+      "text": "دوّر على الصورة اللي أولها الصوت ده"
+    },
+    {
+      "id": "aud.prompt.ar.match_letter_picture_start",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/b2ae0b655c17fd94ca9e360482c9b63ea60ce3fd24e9618174b29b1bc7d87959.ogg",
+      "sha256": "b2ae0b655c17fd94ca9e360482c9b63ea60ce3fd24e9618174b29b1bc7d87959",
+      "bytes": 0,
+      "text": "وصّل كل حرف بالصورة اللي بتبدأ بيه"
+    },
+    {
+      "id": "aud.prompt.ar.which_letter_sound",
+      "kind": "audio",
+      "url": "https://cdn.example.invalid/najm/a/2e64138336f7161602a1a3f9628207394c9ca89dfc17eebaf0dc89f1762c4c4e.ogg",
+      "sha256": "2e64138336f7161602a1a3f9628207394c9ca89dfc17eebaf0dc89f1762c4c4e",
+      "bytes": 0,
+      "text": "فين الحرف اللي بيقول الصوت ده؟"
+    },
+    {
+      "id": "img.ar.word.bab",
+      "kind": "image",
+      "url": "https://cdn.example.invalid/najm/i/b8364e066ac5253dcd77b0ae009a60f61c719fc7c51d763f1c9e452e488d7f05.png",
+      "sha256": "b8364e066ac5253dcd77b0ae009a60f61c719fc7c51d763f1c9e452e488d7f05",
+      "bytes": 0
+    },
+    {
+      "id": "img.ar.word.baqara",
+      "kind": "image",
+      "url": "https://cdn.example.invalid/najm/i/e929d68ec1d5881509fa434cf4e7fef93be014e372217748858984cf2dec71e7.png",
+      "sha256": "e929d68ec1d5881509fa434cf4e7fef93be014e372217748858984cf2dec71e7",
+      "bytes": 0
+    },
+    {
+      "id": "img.ar.word.batta",
+      "kind": "image",
+      "url": "https://cdn.example.invalid/najm/i/436e4b89c94d26e34fa10b4e4924d9a73937e9d124d8e31127840f6d4eb9af6a.png",
+      "sha256": "436e4b89c94d26e34fa10b4e4924d9a73937e9d124d8e31127840f6d4eb9af6a",
+      "bytes": 0
+    },
+    {
+      "id": "img.ar.word.beit",
+      "kind": "image",
+      "url": "https://cdn.example.invalid/najm/i/c2e2946ef437b662c9b166070e7f1c3bddc1e79c3387d169266d8df1c13be56a.png",
+      "sha256": "c2e2946ef437b662c9b166070e7f1c3bddc1e79c3387d169266d8df1c13be56a",
+      "bytes": 0
+    },
+    {
+      "id": "img.ar.word.deek",
+      "kind": "image",
+      "url": "https://cdn.example.invalid/najm/i/ec92a1fe274078b51d8b9d9249edcc4294b38880b5586c5bf4c3e125d9ccd9a5.png",
+      "sha256": "ec92a1fe274078b51d8b9d9249edcc4294b38880b5586c5bf4c3e125d9ccd9a5",
+      "bytes": 0
+    },
+    {
+      "id": "img.ar.word.feel",
+      "kind": "image",
+      "url": "https://cdn.example.invalid/najm/i/24cc9fef4bb2875370e2b1dbb4671f5dc74973ab2746c593aa7a2a5355a4f55c.png",
+      "sha256": "24cc9fef4bb2875370e2b1dbb4671f5dc74973ab2746c593aa7a2a5355a4f55c",
+      "bytes": 0
+    },
+    {
+      "id": "img.ar.word.nagma",
+      "kind": "image",
+      "url": "https://cdn.example.invalid/najm/i/071fa271956474e99c80cc72a117de658e9c70945fe411cc193c8c3210acbba0.png",
+      "sha256": "071fa271956474e99c80cc72a117de658e9c70945fe411cc193c8c3210acbba0",
+      "bytes": 0
+    },
+    {
+      "id": "img.ar.word.nakhla",
+      "kind": "image",
+      "url": "https://cdn.example.invalid/najm/i/ffccc6085d9d4d7b72e3359c14ed8d2f0e5165aa51332e1061bf74364507c0a2.png",
+      "sha256": "ffccc6085d9d4d7b72e3359c14ed8d2f0e5165aa51332e1061bf74364507c0a2",
+      "bytes": 0
+    },
+    {
+      "id": "img.ar.word.namla",
+      "kind": "image",
+      "url": "https://cdn.example.invalid/najm/i/3c6645b8ee89c58ff6dba249257b8a0115bf130ad4eec34d7c0a866eb9cd0dbd.png",
+      "sha256": "3c6645b8ee89c58ff6dba249257b8a0115bf130ad4eec34d7c0a866eb9cd0dbd",
+      "bytes": 0
+    },
+    {
+      "id": "img.ar.word.qamar",
+      "kind": "image",
+      "url": "https://cdn.example.invalid/najm/i/bc98be6fbca40544484f3b0f2ecb5af640048f6acce89d12e47ff7e0a8e2767e.png",
+      "sha256": "bc98be6fbca40544484f3b0f2ecb5af640048f6acce89d12e47ff7e0a8e2767e",
+      "bytes": 0
+    },
+    {
+      "id": "img.ar.word.samaka",
+      "kind": "image",
+      "url": "https://cdn.example.invalid/najm/i/42bc5ad1b6c7330b5ee2799e46f19ff672db0d17aa0b1371a83f6c5e3763b022.png",
+      "sha256": "42bc5ad1b6c7330b5ee2799e46f19ff672db0d17aa0b1371a83f6c5e3763b022",
+      "bytes": 0
+    },
+    {
+      "id": "img.ar.word.shams",
+      "kind": "image",
+      "url": "https://cdn.example.invalid/najm/i/28ad02eb3e15dc822b5737aa843c1ef06a1728d5ba93a4dd90477bb5d9db8f85.png",
+      "sha256": "28ad02eb3e15dc822b5737aa843c1ef06a1728d5ba93a4dd90477bb5d9db8f85",
+      "bytes": 0
+    },
+    {
+      "id": "img.ar.word.tamr",
+      "kind": "image",
+      "url": "https://cdn.example.invalid/najm/i/1e9146d5d8e977c5cf173d7bcb2c907dfee60591d74c32f4a8ee4868e68741d7.png",
+      "sha256": "1e9146d5d8e977c5cf173d7bcb2c907dfee60591d74c32f4a8ee4868e68741d7",
+      "bytes": 0
+    },
+    {
+      "id": "img.ar.word.thaalab",
+      "kind": "image",
+      "url": "https://cdn.example.invalid/najm/i/73e991f8972657a5778e093739255ac8c8bbc3b1b431c7476500efa399d9f151.png",
+      "sha256": "73e991f8972657a5778e093739255ac8c8bbc3b1b431c7476500efa399d9f151",
+      "bytes": 0
+    },
+    {
+      "id": "img.ar.word.toot",
+      "kind": "image",
+      "url": "https://cdn.example.invalid/najm/i/e642a586812ba536634cbed0b824af49bbf952238714dc8e2374c854245e4505.png",
+      "sha256": "e642a586812ba536634cbed0b824af49bbf952238714dc8e2374c854245e4505",
+      "bytes": 0
+    },
+    {
+      "id": "img.ar.word.tuffaha",
+      "kind": "image",
+      "url": "https://cdn.example.invalid/najm/i/f4438dee5028ef532a1e737df2e6a3d5b10b45fea3537ed19a41a571e28c7880.png",
+      "sha256": "f4438dee5028ef532a1e737df2e6a3d5b10b45fea3537ed19a41a571e28c7880",
+      "bytes": 0
+    },
+    {
+      "id": "img.ar.word.warda",
+      "kind": "image",
+      "url": "https://cdn.example.invalid/najm/i/2fe743fe43ec36e3a26a42f9013a8751cdffa2804bf906f41e66aa7e6e731e45.png",
+      "sha256": "2fe743fe43ec36e3a26a42f9013a8751cdffa2804bf906f41e66aa7e6e731e45",
+      "bytes": 0
+    },
+    {
+      "id": "img.ar.word.yad",
+      "kind": "image",
+      "url": "https://cdn.example.invalid/najm/i/87b49b176f99eb628148dba743236c11fbef9f3bf991643cbe7773c4a34bccba.png",
+      "sha256": "87b49b176f99eb628148dba743236c11fbef9f3bf991643cbe7773c4a34bccba",
+      "bytes": 0
+    }
+  ],
+  "slots": [
+    {
+      "slot": 1,
+      "phase": "warmup",
+      "skill": "AR.LETTER.BA.SOUND",
+      "variants": {
+        "easier": {
+          "task_id": "865f49dd-d887-580b-a86e-4e690f393b2c",
+          "exercise_id": "ex.ar.ba.sound.select.01",
+          "skill": "AR.LETTER.BA.SOUND",
+          "level": 1,
+          "schema": "select",
+          "mechanic": "listen_pick",
+          "alt_mechanics": [],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.which_letter_sound",
+              "aud.ar.letter.ba.sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "options": [
+              {
+                "item": "ar.letter.mim",
+                "face": "glyph"
+              },
+              {
+                "item": "ar.letter.ba",
+                "face": "glyph"
+              }
+            ],
+            "answer": [
+              "ar.letter.ba"
+            ]
+          }
+        },
+        "normal": {
+          "task_id": "278b0921-58cf-5a2b-8ae8-969673432877",
+          "exercise_id": "ex.ar.ba.sound.select.01",
+          "skill": "AR.LETTER.BA.SOUND",
+          "level": 2,
+          "schema": "select",
+          "mechanic": "listen_pick",
+          "alt_mechanics": [],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.which_letter_sound",
+              "aud.ar.letter.ba.sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "options": [
+              {
+                "item": "ar.letter.sin",
+                "face": "glyph"
+              },
+              {
+                "item": "ar.letter.ba",
+                "face": "glyph"
+              },
+              {
+                "item": "ar.letter.kaf",
+                "face": "glyph"
+              }
+            ],
+            "answer": [
+              "ar.letter.ba"
+            ]
+          }
+        },
+        "harder": {
+          "task_id": "4084b667-877d-539c-ac40-1fadc8e14602",
+          "exercise_id": "ex.ar.ba.sound.select.01",
+          "skill": "AR.LETTER.BA.SOUND",
+          "level": 3,
+          "schema": "select",
+          "mechanic": "listen_pick",
+          "alt_mechanics": [],
+          "hint": "after_2_errors",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.which_letter_sound",
+              "aud.ar.letter.ba.sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "options": [
+              {
+                "item": "ar.letter.ta",
+                "face": "glyph"
+              },
+              {
+                "item": "ar.letter.nun",
+                "face": "glyph"
+              },
+              {
+                "item": "ar.letter.ba",
+                "face": "glyph"
+              },
+              {
+                "item": "ar.letter.tha",
+                "face": "glyph"
+              }
+            ],
+            "answer": [
+              "ar.letter.ba"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "slot": 2,
+      "phase": "core",
+      "skill": "AR.LETTER.BA.INITIAL",
+      "variants": {
+        "easier": {
+          "task_id": "e8ee889c-f710-53ed-980d-6fc5dee5c1d9",
+          "exercise_id": "ex.ar.ba.initial.select.01",
+          "skill": "AR.LETTER.BA.INITIAL",
+          "level": 1,
+          "schema": "select",
+          "mechanic": "listen_pick",
+          "alt_mechanics": [],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.find_starts_with_sound",
+              "aud.ar.letter.ba.sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "options": [
+              {
+                "item": "ar.word.shams",
+                "face": "image"
+              },
+              {
+                "item": "ar.word.batta",
+                "face": "image"
+              }
+            ],
+            "answer": [
+              "ar.word.batta"
+            ]
+          }
+        },
+        "normal": {
+          "task_id": "b0734a31-b0ed-534f-869f-002f1a786a8f",
+          "exercise_id": "ex.ar.ba.initial.select.01",
+          "skill": "AR.LETTER.BA.INITIAL",
+          "level": 2,
+          "schema": "select",
+          "mechanic": "listen_pick",
+          "alt_mechanics": [],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.find_starts_with_sound",
+              "aud.ar.letter.ba.sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "options": [
+              {
+                "item": "ar.word.bab",
+                "face": "image"
+              },
+              {
+                "item": "ar.word.qamar",
+                "face": "image"
+              },
+              {
+                "item": "ar.word.feel",
+                "face": "image"
+              }
+            ],
+            "answer": [
+              "ar.word.bab"
+            ]
+          }
+        },
+        "harder": {
+          "task_id": "4bcbeea0-a302-57fc-91f6-cfbd0864b6fc",
+          "exercise_id": "ex.ar.ba.initial.select.01",
+          "skill": "AR.LETTER.BA.INITIAL",
+          "level": 3,
+          "schema": "select",
+          "mechanic": "listen_pick",
+          "alt_mechanics": [],
+          "hint": "after_2_errors",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.find_starts_with_sound",
+              "aud.ar.letter.ba.sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "options": [
+              {
+                "item": "ar.word.tuffaha",
+                "face": "image"
+              },
+              {
+                "item": "ar.word.nakhla",
+                "face": "image"
+              },
+              {
+                "item": "ar.word.beit",
+                "face": "image"
+              },
+              {
+                "item": "ar.word.yad",
+                "face": "image"
+              }
+            ],
+            "answer": [
+              "ar.word.beit"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "slot": 3,
+      "phase": "core",
+      "skill": "AR.LETTER.TA.INITIAL",
+      "variants": {
+        "easier": {
+          "task_id": "70450589-8ffd-5a95-ab32-8df481ffa532",
+          "exercise_id": "ex.ar.ta.initial.select.01",
+          "skill": "AR.LETTER.TA.INITIAL",
+          "level": 1,
+          "schema": "select",
+          "mechanic": "listen_pick",
+          "alt_mechanics": [],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.find_starts_with_sound",
+              "aud.ar.letter.ta.sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "options": [
+              {
+                "item": "ar.word.tamr",
+                "face": "image"
+              },
+              {
+                "item": "ar.word.warda",
+                "face": "image"
+              }
+            ],
+            "answer": [
+              "ar.word.tamr"
+            ]
+          }
+        },
+        "normal": {
+          "task_id": "43264a1e-90cc-5852-a204-3601efa9eb80",
+          "exercise_id": "ex.ar.ta.initial.select.01",
+          "skill": "AR.LETTER.TA.INITIAL",
+          "level": 2,
+          "schema": "select",
+          "mechanic": "listen_pick",
+          "alt_mechanics": [],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.find_starts_with_sound",
+              "aud.ar.letter.ta.sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "options": [
+              {
+                "item": "ar.word.samaka",
+                "face": "image"
+              },
+              {
+                "item": "ar.word.deek",
+                "face": "image"
+              },
+              {
+                "item": "ar.word.toot",
+                "face": "image"
+              }
+            ],
+            "answer": [
+              "ar.word.toot"
+            ]
+          }
+        },
+        "harder": {
+          "task_id": "b4a0b9a1-3367-5066-9d6a-445032496d0d",
+          "exercise_id": "ex.ar.ta.initial.select.01",
+          "skill": "AR.LETTER.TA.INITIAL",
+          "level": 3,
+          "schema": "select",
+          "mechanic": "listen_pick",
+          "alt_mechanics": [],
+          "hint": "after_2_errors",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.find_starts_with_sound",
+              "aud.ar.letter.ta.sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "options": [
+              {
+                "item": "ar.word.batta",
+                "face": "image"
+              },
+              {
+                "item": "ar.word.tuffaha",
+                "face": "image"
+              },
+              {
+                "item": "ar.word.namla",
+                "face": "image"
+              },
+              {
+                "item": "ar.word.yad",
+                "face": "image"
+              }
+            ],
+            "answer": [
+              "ar.word.tuffaha"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "slot": 4,
+      "phase": "practice",
+      "skill": "AR.LETTER.REVIEW1.INITIAL",
+      "variants": {
+        "easier": {
+          "task_id": "4c0a27ca-77a9-58a8-8cff-0edcab2240e6",
+          "exercise_id": "ex.ar.review1.initial.pair.01",
+          "skill": "AR.LETTER.REVIEW1.INITIAL",
+          "level": 1,
+          "schema": "pair",
+          "mechanic": "memory_cards",
+          "alt_mechanics": [
+            "drag_match"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.match_letter_picture_start"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "ar.letter.ba",
+                  "face": "glyph.initial"
+                },
+                "b": {
+                  "item": "ar.word.batta",
+                  "face": "image"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.nun",
+                  "face": "glyph.initial"
+                },
+                "b": {
+                  "item": "ar.word.nagma",
+                  "face": "image"
+                }
+              }
+            ],
+            "extra_b": []
+          }
+        },
+        "normal": {
+          "task_id": "77f1d839-b3a2-5220-afe4-81f94418ea26",
+          "exercise_id": "ex.ar.review1.initial.pair.01",
+          "skill": "AR.LETTER.REVIEW1.INITIAL",
+          "level": 2,
+          "schema": "pair",
+          "mechanic": "memory_cards",
+          "alt_mechanics": [
+            "drag_match"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.match_letter_picture_start"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "ar.letter.ba",
+                  "face": "glyph.initial"
+                },
+                "b": {
+                  "item": "ar.word.bab",
+                  "face": "image"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.ta",
+                  "face": "glyph.initial"
+                },
+                "b": {
+                  "item": "ar.word.tamr",
+                  "face": "image"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.nun",
+                  "face": "glyph.initial"
+                },
+                "b": {
+                  "item": "ar.word.nakhla",
+                  "face": "image"
+                }
+              }
+            ],
+            "extra_b": []
+          }
+        },
+        "harder": {
+          "task_id": "8e86ef50-7f19-58c6-8a39-4d6e1d45c6d0",
+          "exercise_id": "ex.ar.review1.initial.pair.01",
+          "skill": "AR.LETTER.REVIEW1.INITIAL",
+          "level": 3,
+          "schema": "pair",
+          "mechanic": "memory_cards",
+          "alt_mechanics": [
+            "drag_match"
+          ],
+          "hint": "after_2_errors",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.match_letter_picture_start"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "ar.letter.ba",
+                  "face": "glyph.initial"
+                },
+                "b": {
+                  "item": "ar.word.baqara",
+                  "face": "image"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.ta",
+                  "face": "glyph.initial"
+                },
+                "b": {
+                  "item": "ar.word.toot",
+                  "face": "image"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.nun",
+                  "face": "glyph.initial"
+                },
+                "b": {
+                  "item": "ar.word.namla",
+                  "face": "image"
+                }
+              }
+            ],
+            "extra_b": [
+              {
+                "item": "ar.word.yad",
+                "face": "image"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "slot": 5,
+      "phase": "practice",
+      "skill": "AR.LETTER.REVIEW1.INITIAL",
+      "variants": {
+        "easier": {
+          "task_id": "7d3158e7-5523-5cec-b8fa-8e49cf0689d7",
+          "exercise_id": "ex.ar.review1.initial.pair.01",
+          "skill": "AR.LETTER.REVIEW1.INITIAL",
+          "level": 1,
+          "schema": "pair",
+          "mechanic": "drag_match",
+          "alt_mechanics": [
+            "memory_cards"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.match_letter_picture_start"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "ar.letter.ta",
+                  "face": "glyph.initial"
+                },
+                "b": {
+                  "item": "ar.word.toot",
+                  "face": "image"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.ba",
+                  "face": "glyph.initial"
+                },
+                "b": {
+                  "item": "ar.word.baqara",
+                  "face": "image"
+                }
+              }
+            ],
+            "extra_b": []
+          }
+        },
+        "normal": {
+          "task_id": "e0d165fa-16df-5f1f-86c3-0b5fd9bfb765",
+          "exercise_id": "ex.ar.review1.initial.pair.01",
+          "skill": "AR.LETTER.REVIEW1.INITIAL",
+          "level": 2,
+          "schema": "pair",
+          "mechanic": "drag_match",
+          "alt_mechanics": [
+            "memory_cards"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.match_letter_picture_start"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "ar.letter.ba",
+                  "face": "glyph.initial"
+                },
+                "b": {
+                  "item": "ar.word.beit",
+                  "face": "image"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.ta",
+                  "face": "glyph.initial"
+                },
+                "b": {
+                  "item": "ar.word.tuffaha",
+                  "face": "image"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.nun",
+                  "face": "glyph.initial"
+                },
+                "b": {
+                  "item": "ar.word.namla",
+                  "face": "image"
+                }
+              }
+            ],
+            "extra_b": []
+          }
+        },
+        "harder": {
+          "task_id": "1824a618-cc21-51d8-83fb-8b8bd03ea0ca",
+          "exercise_id": "ex.ar.review1.initial.pair.01",
+          "skill": "AR.LETTER.REVIEW1.INITIAL",
+          "level": 3,
+          "schema": "pair",
+          "mechanic": "drag_match",
+          "alt_mechanics": [
+            "memory_cards"
+          ],
+          "hint": "after_2_errors",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.match_letter_picture_start"
+            ],
+            "show": []
+          },
+          "task": {
+            "pairs": [
+              {
+                "a": {
+                  "item": "ar.letter.ba",
+                  "face": "glyph.initial"
+                },
+                "b": {
+                  "item": "ar.word.batta",
+                  "face": "image"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.ta",
+                  "face": "glyph.initial"
+                },
+                "b": {
+                  "item": "ar.word.tamr",
+                  "face": "image"
+                }
+              },
+              {
+                "a": {
+                  "item": "ar.letter.nun",
+                  "face": "glyph.initial"
+                },
+                "b": {
+                  "item": "ar.word.nagma",
+                  "face": "image"
+                }
+              }
+            ],
+            "extra_b": [
+              {
+                "item": "ar.word.thaalab",
+                "face": "image"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "after_slot": 3,
+      "type": "surprise_box",
+      "reward_id": "rw.sticker.planet01.01"
+    }
+  ],
+  "story_beats": [
+    {
+      "after_slot": 5,
+      "beat_id": "planet_01.light_25"
+    }
+  ]
+}

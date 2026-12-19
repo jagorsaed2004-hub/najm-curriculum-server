@@ -1,0 +1,16 @@
+{
+  "skills": [
+    {
+      "code": "EN.LETTER.CASE.A_F",
+      "title_ar": "الحروف الكبيرة والصغيرة A–F",
+      "domain": "english",
+      "stage": "kg1",
+      "prereqs": [],
+      "mastery": {
+        "accuracy": 0.8,
+        "distinct_days": 3
+      },
+      "light": 100
+    }
+  ]
+}
