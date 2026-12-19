@@ -4,17 +4,14 @@ import { CONTRACT_VERSION } from "../api/config.js";
 import { createDb } from "../infra/db/client.js";
 import { acquireDataLock } from "../infra/dataLock.js";
 import { LocalFilesystemStorage } from "../infra/storage/local.js";
+import { rankLanAddresses } from "./lan.js";
 import { dataPaths } from "./paths.js";
 
 // Usage: pnpm dev   (env: HOST, PORT, PUBLIC_BASE_URL, ADMIN_TOKEN, NAJM_DATA_DIR)
 // Local development server only (brief §8: no public deploy in Phase 1).
 
 function lanAddresses(): string[] {
-  const out: string[] = [];
-  for (const list of Object.values(os.networkInterfaces())) {
-    for (const a of list ?? []) if (a.family === "IPv4" && !a.internal) out.push(a.address);
-  }
-  return out;
+  return rankLanAddresses(os.networkInterfaces());
 }
 
 async function main() {
