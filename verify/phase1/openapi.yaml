@@ -1,0 +1,489 @@
+openapi: 3.0.3
+info:
+  title: Najm Curriculum Server
+  version: 1.0.0
+  description: Wire contract v1.0 between Unity and the Najm curriculum server
+servers:
+  - url: /
+components:
+  schemas: {}
+  parameters: {}
+paths:
+  /v1/devices:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                install_id:
+                  type: string
+                  format: uuid
+                platform:
+                  type: string
+                app_version:
+                  type: string
+              required:
+                - install_id
+                - platform
+                - app_version
+      responses:
+        "201":
+          description: created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  device_id:
+                    type: string
+                    format: uuid
+                  device_token:
+                    type: string
+                required:
+                  - device_id
+                  - device_token
+  /v1/children:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nickname:
+                  type: string
+                stage:
+                  type: string
+                  enum:
+                    - prek
+                    - kg1
+                    - kg2
+                avatar_id:
+                  type: string
+              required:
+                - nickname
+                - stage
+      responses:
+        "201":
+          description: created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                  nickname:
+                    type: string
+                  stage:
+                    type: string
+                    enum:
+                      - prek
+                      - kg1
+                      - kg2
+                  avatar_id:
+                    type: string
+                  created_at:
+                    type: string
+                required:
+                  - id
+                  - nickname
+                  - stage
+                  - avatar_id
+                  - created_at
+    get:
+      responses:
+        "200":
+          description: list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  children:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                          format: uuid
+                        nickname:
+                          type: string
+                        stage:
+                          type: string
+                          enum:
+                            - prek
+                            - kg1
+                            - kg2
+                        avatar_id:
+                          type: string
+                        created_at:
+                          type: string
+                      required:
+                        - id
+                        - nickname
+                        - stage
+                        - avatar_id
+                        - created_at
+                required:
+                  - children
+  /v1/children/{id}:
+    patch:
+      parameters:
+        - schema:
+            type: string
+            format: uuid
+          required: true
+          name: id
+          in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nickname:
+                  type: string
+                stage:
+                  type: string
+                  enum:
+                    - prek
+                    - kg1
+                    - kg2
+                avatar_id:
+                  type: string
+      responses:
+        "200":
+          description: updated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                  nickname:
+                    type: string
+                  stage:
+                    type: string
+                    enum:
+                      - prek
+                      - kg1
+                      - kg2
+                  avatar_id:
+                    type: string
+                  created_at:
+                    type: string
+                required:
+                  - id
+                  - nickname
+                  - stage
+                  - avatar_id
+                  - created_at
+    delete:
+      parameters:
+        - schema:
+            type: string
+            format: uuid
+          required: true
+          name: id
+          in: path
+      responses:
+        "204":
+          description: deleted
+  /v1/children/{id}/level-packs/next:
+    post:
+      parameters:
+        - schema:
+            type: string
+            format: uuid
+          required: true
+          name: id
+          in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                capabilities:
+                  type: object
+                  additionalProperties:
+                    nullable: true
+                after_pack_id:
+                  type: string
+                  nullable: true
+                  format: uuid
+              required:
+                - capabilities
+      responses:
+        "200":
+          description: LevelPack
+        "204":
+          description: nothing available
+  /v1/children/{id}/level-packs/{pack_id}:
+    get:
+      parameters:
+        - schema:
+            type: string
+            format: uuid
+          required: true
+          name: id
+          in: path
+        - schema:
+            type: string
+            format: uuid
+          required: true
+          name: pack_id
+          in: path
+      responses:
+        "200":
+          description: LevelPack
+  /v1/events:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                events:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      event_id:
+                        type: string
+                        format: uuid
+                      type:
+                        type: string
+                      ts:
+                        type: string
+                      child_id:
+                        type: string
+                        format: uuid
+                      pack_id:
+                        type: string
+                        format: uuid
+                      session_id:
+                        type: string
+                        format: uuid
+                      payload:
+                        type: object
+                        additionalProperties:
+                          nullable: true
+                    required:
+                      - event_id
+                      - type
+                      - ts
+                      - child_id
+                      - payload
+              required:
+                - events
+      responses:
+        "200":
+          description: accepted/rejected
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  accepted:
+                    type: array
+                    items:
+                      type: string
+                  rejected:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        event_id:
+                          type: string
+                        code:
+                          type: string
+                      required:
+                        - event_id
+                        - code
+                required:
+                  - accepted
+                  - rejected
+  /v1/children/{id}/progress:
+    get:
+      parameters:
+        - schema:
+            type: string
+            format: uuid
+          required: true
+          name: id
+          in: path
+      responses:
+        "200":
+          description: Progress
+  /v1/config:
+    get:
+      responses:
+        "200":
+          description: RemoteConfig
+  /v1/parent/children/{id}/report:
+    get:
+      parameters:
+        - schema:
+            type: string
+            format: uuid
+          required: true
+          name: id
+          in: path
+      responses:
+        "200":
+          description: parent report
+  /v1/parent/settings:
+    get:
+      responses:
+        "200":
+          description: ParentSettings
+    put:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties:
+                nullable: true
+      responses:
+        "200":
+          description: ParentSettings
+  /v1/admin/packages:
+    post:
+      responses:
+        "201":
+          description: upload result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  package_id:
+                    type: string
+                    format: uuid
+                  status:
+                    type: string
+                    enum:
+                      - valid
+                      - invalid
+                  report:
+                    type: object
+                    properties:
+                      ok:
+                        type: boolean
+                      summary:
+                        type: string
+                      errors:
+                        type: array
+                        items:
+                          type: string
+                    required:
+                      - ok
+                      - summary
+                      - errors
+                required:
+                  - package_id
+                  - status
+                  - report
+  /v1/admin/packages/{package_id}/publish:
+    post:
+      parameters:
+        - schema:
+            type: string
+            format: uuid
+          required: true
+          name: package_id
+          in: path
+      responses:
+        "200":
+          description: published
+  /v1/admin/curricula/{curriculum_id}/rollback:
+    post:
+      parameters:
+        - schema:
+            type: string
+          required: true
+          name: curriculum_id
+          in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                version:
+                  type: string
+              required:
+                - version
+      responses:
+        "200":
+          description: rolled back
+  /v1/admin/packages/{package_id}/assets:
+    post:
+      parameters:
+        - schema:
+            type: string
+            format: uuid
+          required: true
+          name: package_id
+          in: path
+      responses:
+        "200":
+          description: uploaded
+  /v1/admin/packages/{package_id}/assets/missing:
+    get:
+      parameters:
+        - schema:
+            type: string
+            format: uuid
+          required: true
+          name: package_id
+          in: path
+      responses:
+        "200":
+          description: missing assets
+  /v1/admin/tracks:
+    put:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                stage:
+                  type: object
+                  additionalProperties:
+                    type: array
+                    items:
+                      type: string
+              required:
+                - stage
+      responses:
+        "200":
+          description: ok
+  /v1/admin/config:
+    patch:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties:
+                nullable: true
+      responses:
+        "200":
+          description: RemoteConfig
+  /v1/admin/flags:
+    get:
+      responses:
+        "200":
+          description: qa flags

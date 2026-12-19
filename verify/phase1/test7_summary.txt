@@ -1,0 +1,185 @@
+child_id=342233e8-7e58-4a12-9cc5-2c5bcc78d628
+next_pack_planet=planet_02
+skill_progress rows=7
+planet_light rows=1
+
+=== skill_progress ===
+[
+  {
+    "child_id": "342233e8-7e58-4a12-9cc5-2c5bcc78d628",
+    "skill": "AR.LETTER.BA.SOUND",
+    "level": 3,
+    "attempts_window_json": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "practice_days": [
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21"
+    ],
+    "mastered_at": "2026-12-21T15:00:00.000Z",
+    "first_practised_at": "2026-12-19T10:00:00.000Z"
+  },
+  {
+    "child_id": "342233e8-7e58-4a12-9cc5-2c5bcc78d628",
+    "skill": "AR.LETTER.TA.SOUND",
+    "level": 3,
+    "attempts_window_json": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "practice_days": [
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21"
+    ],
+    "mastered_at": "2026-12-21T15:00:00.000Z",
+    "first_practised_at": "2026-12-19T10:00:00.000Z"
+  },
+  {
+    "child_id": "342233e8-7e58-4a12-9cc5-2c5bcc78d628",
+    "skill": "AR.LETTER.BA.INITIAL",
+    "level": 3,
+    "attempts_window_json": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "practice_days": [
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21"
+    ],
+    "mastered_at": "2026-12-21T15:00:00.000Z",
+    "first_practised_at": "2026-12-19T10:00:00.000Z"
+  },
+  {
+    "child_id": "342233e8-7e58-4a12-9cc5-2c5bcc78d628",
+    "skill": "AR.LETTER.TA.INITIAL",
+    "level": 3,
+    "attempts_window_json": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "practice_days": [
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21"
+    ],
+    "mastered_at": "2026-12-21T15:00:00.000Z",
+    "first_practised_at": "2026-12-19T10:00:00.000Z"
+  },
+  {
+    "child_id": "342233e8-7e58-4a12-9cc5-2c5bcc78d628",
+    "skill": "AR.LETTER.NUN.SOUND",
+    "level": 3,
+    "attempts_window_json": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "practice_days": [
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21"
+    ],
+    "mastered_at": "2026-12-21T15:00:00.000Z",
+    "first_practised_at": "2026-12-19T10:00:00.000Z"
+  },
+  {
+    "child_id": "342233e8-7e58-4a12-9cc5-2c5bcc78d628",
+    "skill": "AR.LETTER.NUN.INITIAL",
+    "level": 3,
+    "attempts_window_json": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "practice_days": [
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21"
+    ],
+    "mastered_at": "2026-12-21T15:00:00.000Z",
+    "first_practised_at": "2026-12-19T10:00:00.000Z"
+  },
+  {
+    "child_id": "342233e8-7e58-4a12-9cc5-2c5bcc78d628",
+    "skill": "AR.LETTER.REVIEW1.INITIAL",
+    "level": 3,
+    "attempts_window_json": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "practice_days": [
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21"
+    ],
+    "mastered_at": "2026-12-21T15:00:00.000Z",
+    "first_practised_at": "2026-12-19T10:00:00.000Z"
+  }
+]
+
+=== planet_light ===
+[
+  {
+    "child_id": "342233e8-7e58-4a12-9cc5-2c5bcc78d628",
+    "planet_id": "planet_01",
+    "light": 100
+  }
+]

@@ -1,0 +1,32 @@
+$ pnpm test
+(captured via: pnpm exec vitest run --reporter=verbose)
+
+
+ RUN  v5.1.2 /agent/repos/tmp-18748ddf48410d2e
+
+ ✓ tests/generators.test.ts > acceptance 2 — generators > letter_at_position(ba, initial) obeys distractor rules across 200 seeds 68ms
+ ✓ tests/generators.test.ts > acceptance 2 — generators > same_item_faces(upper, lower) pairs each item with itself 8ms
+ ✓ tests/generators.test.ts > acceptance 2 — generators > is deterministic for the same exercise, level and seed 1ms
+ ✓ tests/planner.test.ts > acceptance 3 — packs and examples > example level packs pass the pack validator 11ms
+ ✓ tests/planner.test.ts > acceptance 3 — packs and examples > planner packs for both demo tracks pass the pack validator 30ms
+ ✓ tests/cannot_fill.test.ts > cannot_fill without relaxing safety rules > returns cannot_fill when near distractors cannot be filled without breaking letter safety 5ms
+ ✓ tests/validate.test.ts > acceptance 1 — content validator > passes both demo curricula via CLI 1307ms
+ ✓ tests/validate.test.ts > acceptance 1 — content validator > reports a word starting with ال 7ms
+ ✓ tests/validate.test.ts > acceptance 1 — content validator > reports a missing audio id 3ms
+ ✓ tests/validate.test.ts > acceptance 1 — content validator > reports pairs greater than distinct letters 5ms
+ ✓ tests/validate.test.ts > acceptance 1 — content validator > reports planet light below 100 2ms
+ ✓ tests/validate.test.ts > acceptance 1 — content validator > marks an invalid zip package as invalid with a report 11ms
+ ✓ tests/api_acceptance.test.ts > acceptance 4–11 — API > 4: no pair tasks when pair mechanics are missing 1661ms
+ ✓ tests/api_acceptance.test.ts > acceptance 4–11 — API > 5: next is idempotent; prefetch returns a different pack 1329ms
+ ✓ tests/api_acceptance.test.ts > acceptance 4–11 — API > 6: posting the same events twice is idempotent 1471ms
+ ✓ tests/api_acceptance.test.ts > acceptance 4–11 — API > 7: simulated mastery lights planet_01 and moves to planet_02 1642ms
+ ✓ tests/api_acceptance.test.ts > acceptance 4–11 — API > 8: tampered attempt creates rejudge_mismatch and is not first-try 1359ms
+ ✓ tests/api_acceptance.test.ts > acceptance 4–11 — API > 9: publish v0.2 for new packs; issued pack unchanged; rollback restores v0.1 1452ms
+ ✓ tests/api_acceptance.test.ts > acceptance 4–11 — API > 10: domain does not import infra or api 527ms
+ ✓ tests/api_acceptance.test.ts > acceptance 4–11 — API > 11: openapi.yaml is generated and lists contract paths 18ms
+
+ Test Files  5 passed (5)
+      Tests  20 passed (20)
+   Start at  01:13:45
+   Duration  10.15s (tests 94%, import 5%, transform 1%)
+
