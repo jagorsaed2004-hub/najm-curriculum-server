@@ -11,6 +11,8 @@ export interface PackValidateOptions {
   stage?: Stage;
   capabilities?: Capabilities;
   pkg?: LoadedPackage;
+  /** Planner output must carry light.expected_gain (Contract 1.1); hand-built examples may omit it. */
+  requireExpectedGain?: boolean;
 }
 
 const PHASES = new Set(["warmup", "core", "practice", "review", "boss"]);
@@ -184,6 +186,24 @@ export function validatePack(raw: unknown, opts: PackValidateOptions = {}): Pack
   if (!Array.isArray(pack.slots)) {
     issues.push({ path: "slots", message: "slots must be an array" });
     return issues;
+  }
+  const light = raw["light"];
+  if (isObj(light)) {
+    const before = light["planet_before"];
+    const max = light["max_gain"];
+    const expected = light["expected_gain"];
+    if (typeof before !== "number" || before < 0) issues.push({ path: "light.planet_before", message: "planet_before must be a number ≥ 0" });
+    if (typeof max !== "number" || max < 0) issues.push({ path: "light.max_gain", message: "max_gain must be a number ≥ 0" });
+    // Contract 1.1: optional; when present 0 ≤ expected_gain ≤ max_gain.
+    if (expected !== undefined) {
+      if (typeof expected !== "number" || expected < 0) {
+        issues.push({ path: "light.expected_gain", message: "expected_gain must be a number ≥ 0" });
+      } else if (typeof max === "number" && expected > max) {
+        issues.push({ path: "light.expected_gain", message: `expected_gain ${expected} > max_gain ${max}` });
+      }
+    } else if (opts.requireExpectedGain) {
+      issues.push({ path: "light.expected_gain", message: "missing expected_gain (Contract 1.1)" });
+    }
   }
   const isExample = raw["_example"] !== undefined;
   if (!isExample && (pack.slots.length < 20 || pack.slots.length > 30)) {

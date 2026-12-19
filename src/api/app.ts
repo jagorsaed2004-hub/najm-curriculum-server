@@ -34,7 +34,12 @@ export interface AppDeps {
   db: Db;
   storage: ObjectStorage;
   adminToken: string;
+  /** Serve stored objects at GET /files/<key> (local dev storage; in production a CDN serves them). */
+  serveFiles?: boolean;
 }
+
+const FILE_KEY = /^(a|i)\/[0-9a-f]{64}\.(wav|ogg|mp3|png)$/;
+const FILE_TYPES: Record<string, string> = { wav: "audio/wav", ogg: "audio/ogg", mp3: "audio/mpeg", png: "image/png" };
 
 type Authed = { deviceId: string };
 
@@ -85,6 +90,23 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
     const auth = req.headers.authorization ?? "";
     const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
     if (!token || token !== deps.adminToken) throw new ApiError(401, "unauthorized", "admin required");
+  }
+
+  if (deps.serveFiles) {
+    app.get("/files/*", async (req, reply) => {
+      const key = (req.params as { "*": string })["*"] ?? "";
+      // Content-addressed keys only: no traversal, no listing.
+      if (!FILE_KEY.test(key)) throw new ApiError(404, "not_found", "no such file");
+      const data = await deps.storage.get(key);
+      if (!data) throw new ApiError(404, "not_found", "no such file");
+      const ext = key.slice(key.lastIndexOf(".") + 1);
+      const sha = key.slice(2, 66);
+      return reply
+        .header("Content-Type", FILE_TYPES[ext] ?? "application/octet-stream")
+        .header("Cache-Control", "public, max-age=31536000, immutable")
+        .header("ETag", `"${sha}"`)
+        .send(Buffer.from(data));
+    });
   }
 
   app.post("/v1/devices", async (req, reply) => {

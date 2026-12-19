@@ -18,7 +18,8 @@
   },
   "light": {
     "planet_before": 0,
-    "max_gain": 100
+    "max_gain": 100,
+    "expected_gain": 20
   },
   "items": {
     "en.letter.b": {

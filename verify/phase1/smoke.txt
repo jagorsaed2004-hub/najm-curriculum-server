@@ -1,0 +1,34 @@
+$ pnpm seed --dev-media
+published ar_kg_demo -> 339269d8-aad1-458e-b5bf-ea46a663ee2c (+87 placeholder media files)
+published en_case_demo -> bdc27ccf-efd2-4d4b-8991-c1115652aeef (+14 placeholder media files)
+seed complete → .data
+
+$ pnpm dev   (separate terminal)
+Najm curriculum server (contract 1.1) listening on 0.0.0.0:8787
+
+$ pnpm smoke --require-media
+smoke → http://127.0.0.1:8787
+
+PASS  POST /devices                         63ms  device 9462feb8…, contract 1.1
+PASS  auth required                         10ms  401 for a bad token
+PASS  GET /config                            9ms  soft 10 min, min_app_version 1.0.0
+PASS  POST /children                         7ms  child 9d2cd6fb… (kg1)
+PASS  next level pack                       78ms  24 slots, planet planet_01, mechanics memory_cards/listen_pick/drag_match/basket_drop, light +6 expected (max 30)
+PASS  pack validator                         2ms  0 issues (with content)
+PASS  download + verify assets              40ms  30/30 verified (283 KB)
+PASS  progress before play                   8ms  planet_01 light 0
+PASS  POST /events (whole level)           442ms  89 accepted, 0 rejected
+PASS  progress = before + expected_gain      5ms  light 0 → 6 (preview 6), rewards 2
+PASS  re-post events (idempotent)           72ms  no change
+PASS  prefetch next (after_pack_id)         31ms  level 2, 24 slots
+PASS  next is idempotent                    13ms  same pack twice; re-download OK
+PASS  parent report                          4ms  keys: minutes_by_day, skills_mastered, skills_in_progress, struggling, planets
+PASS  426 below min_app_version             10ms  426 app_too_old; restored 1.0.0
+PASS  DELETE child (cleanup)                 6ms  child, events and progress erased
+
+SMOKE PASS
+
+$ pnpm smoke --stage kg2 --require-media
+PASS  DELETE child (cleanup)                 5ms  child, events and progress erased
+
+SMOKE PASS

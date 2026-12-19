@@ -1,60 +1,28 @@
-import fs from "node:fs";
 import path from "node:path";
-import { zipSync } from "fflate";
-import { eq } from "drizzle-orm";
-import { publishPackage, uploadPackage } from "../api/services/packages.js";
-import { DEFAULT_REMOTE_CONFIG } from "../api/config.js";
 import { createDb } from "../infra/db/client.js";
-import { remoteConfig, tracks } from "../infra/db/schema.js";
+import { acquireDataLock } from "../infra/dataLock.js";
+import { LocalFilesystemStorage } from "../infra/storage/local.js";
+import { dataPaths } from "./paths.js";
+import { seedDemos } from "./seedLib.js";
 
-function zipDir(dir: string): Uint8Array {
-  const files: Record<string, Uint8Array> = {};
-  for (const name of fs.readdirSync(dir)) {
-    const p = path.join(dir, name);
-    if (fs.statSync(p).isFile()) files[name] = new Uint8Array(fs.readFileSync(p));
-  }
-  return zipSync(files);
-}
-
+// Usage: pnpm seed [--dev-media]
 async function main() {
-  const root = process.cwd();
-  const dataDir = path.join(root, ".data", "pglite");
-  fs.mkdirSync(dataDir, { recursive: true });
-  fs.mkdirSync(path.join(root, ".data", "assets"), { recursive: true });
-  const { db } = await createDb(dataDir);
-  await db
-    .insert(remoteConfig)
-    .values({ id: 1, json: DEFAULT_REMOTE_CONFIG })
-    .onConflictDoUpdate({ target: remoteConfig.id, set: { json: DEFAULT_REMOTE_CONFIG } });
-
-  for (const id of ["ar_kg_demo", "en_case_demo"]) {
-    const zip = zipDir(path.join(root, "content", id));
-    const up = await uploadPackage(db, zip);
-    if (up.status !== "valid") {
-      console.error(up);
-      process.exit(1);
-    }
-    await publishPackage(db, up.package_id);
-    console.log(`published ${id} -> ${up.package_id}`);
+  const devMedia = process.argv.includes("--dev-media");
+  const paths = dataPaths(process.cwd());
+  const lock = acquireDataLock(paths.root, "pnpm seed");
+  try {
+    const { db, client } = await createDb(paths.pglite);
+    const storage = new LocalFilesystemStorage(paths.objects);
+    await seedDemos({ db, storage, root: process.cwd(), devMedia, log: (l) => console.log(l) });
+    await client.close();
+    const rel = path.relative(process.cwd(), paths.root);
+    console.log(`seed complete → ${rel.startsWith("..") ? paths.root : rel || "."}`);
+  } finally {
+    lock.release();
   }
-
-  for (const [stage, curriculumIds] of Object.entries({
-    kg1: ["ar_kg_demo"],
-    kg2: ["ar_kg_demo"],
-  })) {
-    await db
-      .insert(tracks)
-      .values({ stage, curriculumIds })
-      .onConflictDoUpdate({ target: tracks.stage, set: { curriculumIds } });
-  }
-
-  console.log("seed complete");
-  // keep process for PGlite flush
-  void eq;
-  process.exit(0);
 }
 
 main().catch((e) => {
-  console.error(e);
+  console.error(e instanceof Error ? e.message : e);
   process.exit(1);
 });

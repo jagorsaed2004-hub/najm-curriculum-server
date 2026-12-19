@@ -1,12 +1,477 @@
 openapi: 3.0.3
 info:
   title: Najm Curriculum Server
-  version: 1.0.0
-  description: Wire contract v1.0 between Unity and the Najm curriculum server
+  version: 1.1.0
+  description: Wire contract v1.1 between Unity and the Najm curriculum server
 servers:
   - url: /
 components:
-  schemas: {}
+  schemas:
+    ItemRef:
+      type: object
+      properties:
+        item:
+          type: string
+        face:
+          type: string
+          enum:
+            - glyph
+            - glyph.initial
+            - glyph.medial
+            - glyph.final
+            - upper
+            - lower
+            - text
+            - image
+            - numeral
+            - quantity
+            - audio.name
+            - audio.sound
+        object:
+          type: string
+      required:
+        - item
+        - face
+      description: Contract §4
+    ResolvedTask:
+      type: object
+      properties:
+        task_id:
+          type: string
+          format: uuid
+        exercise_id:
+          type: string
+        skill:
+          type: string
+        level:
+          type: integer
+        schema:
+          type: string
+          enum:
+            - select
+            - pair
+            - classify
+            - order
+            - quantity
+            - trace
+            - complete
+            - create
+        mechanic:
+          type: string
+        alt_mechanics:
+          type: array
+          items:
+            type: string
+        hint:
+          type: string
+          enum:
+            - after_1_error
+            - after_2_errors
+            - on_request
+        timer_s:
+          type: number
+          nullable: true
+        prompt:
+          type: object
+          properties:
+            audio:
+              type: array
+              items:
+                type: string
+            show:
+              type: array
+              items:
+                $ref: "#/components/schemas/ItemRef"
+          required:
+            - audio
+            - show
+        task:
+          type: object
+          additionalProperties:
+            nullable: true
+          description: Schema body, Contract §5 table
+            (select/pair/classify/order/quantity/trace/complete/create)
+      required:
+        - task_id
+        - exercise_id
+        - skill
+        - level
+        - schema
+        - mechanic
+        - alt_mechanics
+        - hint
+        - timer_s
+        - prompt
+        - task
+      description: Contract §5
+    PackAsset:
+      type: object
+      properties:
+        id:
+          type: string
+        kind:
+          type: string
+          enum:
+            - audio
+            - image
+        url:
+          type: string
+          nullable: true
+          description: null = no file yet (dev placeholder, Contract §6)
+        sha256:
+          type: string
+          nullable: true
+        bytes:
+          type: integer
+        text:
+          type: string
+          description: "audio only: the spoken line"
+      required:
+        - id
+        - kind
+        - url
+        - sha256
+        - bytes
+    PackLight:
+      type: object
+      properties:
+        planet_before:
+          type: number
+        max_gain:
+          type: number
+          description: most light this level could award
+        expected_gain:
+          type: integer
+          description: "Contract 1.1: light the child will most likely gain; Unity
+            previews with this, never max_gain"
+      required:
+        - planet_before
+        - max_gain
+    LevelPack:
+      type: object
+      properties:
+        pack_id:
+          type: string
+          format: uuid
+        child_id:
+          type: string
+          format: uuid
+        planet_id:
+          type: string
+        level_index:
+          type: integer
+        created_at:
+          type: string
+        expires_at:
+          type: string
+        content:
+          type: object
+          properties:
+            curriculum_id:
+              type: string
+            version:
+              type: string
+          required:
+            - curriculum_id
+            - version
+        lang:
+          type: string
+          enum:
+            - ar
+            - en
+        dir:
+          type: string
+          enum:
+            - rtl
+            - ltr
+        numeral_system:
+          type: string
+          enum:
+            - ar
+            - latin
+        session_policy:
+          type: object
+          properties:
+            soft_minutes:
+              type: number
+            hard_minutes:
+              type: number
+          required:
+            - soft_minutes
+            - hard_minutes
+        light:
+          $ref: "#/components/schemas/PackLight"
+        items:
+          type: object
+          additionalProperties:
+            type: object
+            additionalProperties:
+              nullable: true
+        assets:
+          type: array
+          items:
+            $ref: "#/components/schemas/PackAsset"
+        slots:
+          type: array
+          items:
+            type: object
+            properties:
+              slot:
+                type: integer
+              phase:
+                type: string
+                enum:
+                  - warmup
+                  - core
+                  - practice
+                  - review
+                  - boss
+              skill:
+                type: string
+              variants:
+                type: object
+                properties:
+                  easier:
+                    $ref: "#/components/schemas/ResolvedTask"
+                  normal:
+                    $ref: "#/components/schemas/ResolvedTask"
+                  harder:
+                    $ref: "#/components/schemas/ResolvedTask"
+                required:
+                  - easier
+                  - normal
+                  - harder
+            required:
+              - slot
+              - phase
+              - skill
+              - variants
+        rewards:
+          type: array
+          items:
+            type: object
+            properties:
+              after_slot:
+                type: integer
+              type:
+                type: string
+              reward_id:
+                type: string
+            required:
+              - after_slot
+              - type
+              - reward_id
+        story_beats:
+          type: array
+          items:
+            type: object
+            properties:
+              after_slot:
+                type: integer
+              beat_id:
+                type: string
+            required:
+              - after_slot
+              - beat_id
+      required:
+        - pack_id
+        - child_id
+        - planet_id
+        - level_index
+        - created_at
+        - expires_at
+        - content
+        - lang
+        - dir
+        - numeral_system
+        - session_policy
+        - light
+        - items
+        - assets
+        - slots
+        - rewards
+        - story_beats
+      description: Contract §6
+    Capabilities:
+      type: object
+      properties:
+        app_version:
+          type: string
+        contract_version:
+          type: string
+        platform:
+          type: string
+        mechanics:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              schema:
+                type: string
+              version:
+                type: integer
+              min_stage:
+                type: string
+                enum:
+                  - prek
+                  - kg1
+                  - kg2
+              motor:
+                type: string
+                enum:
+                  - tap
+                  - drag
+                  - trace
+              max_items:
+                type: integer
+            required:
+              - id
+              - schema
+              - version
+              - min_stage
+              - motor
+              - max_items
+        faces:
+          type: array
+          items:
+            type: string
+            enum:
+              - glyph
+              - glyph.initial
+              - glyph.medial
+              - glyph.final
+              - upper
+              - lower
+              - text
+              - image
+              - numeral
+              - quantity
+              - audio.name
+              - audio.sound
+      required:
+        - app_version
+        - contract_version
+        - platform
+        - mechanics
+        - faces
+      description: Contract §9
+    Progress:
+      type: object
+      properties:
+        planets:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              light:
+                type: number
+              lit:
+                type: boolean
+            required:
+              - id
+              - light
+              - lit
+        skills:
+          type: array
+          items:
+            type: object
+            properties:
+              code:
+                type: string
+              level:
+                type: integer
+              mastered:
+                type: boolean
+            required:
+              - code
+              - level
+              - mastered
+        rewards:
+          type: array
+          items:
+            type: string
+        current_planet:
+          type: string
+          nullable: true
+      required:
+        - planets
+        - skills
+        - rewards
+        - current_planet
+    RemoteConfig:
+      type: object
+      properties:
+        session_policy:
+          type: object
+          properties:
+            soft_minutes:
+              type: number
+            hard_minutes:
+              type: number
+          required:
+            - soft_minutes
+            - hard_minutes
+        level_length:
+          type: object
+          properties:
+            min:
+              type: number
+            max:
+              type: number
+          required:
+            - min
+            - max
+        season:
+          type: object
+          properties:
+            id:
+              type: string
+            active:
+              type: boolean
+          required:
+            - id
+            - active
+        min_app_version:
+          type: string
+        flags:
+          type: object
+          additionalProperties:
+            nullable: true
+      required:
+        - session_policy
+        - level_length
+        - season
+        - min_app_version
+        - flags
+      description: Contract §10 (server-only keys may also appear; ignore them)
+    ParentSettings:
+      type: object
+      properties:
+        daily_limit_minutes:
+          type: number
+        session_soft_minutes:
+          type: number
+        sound:
+          type: boolean
+        consents:
+          type: object
+          properties:
+            detailed_progress:
+              type: boolean
+            improvement_analytics:
+              type: boolean
+          required:
+            - detailed_progress
+            - improvement_analytics
+      required:
+        - daily_limit_minutes
+        - session_soft_minutes
+        - sound
+        - consents
   parameters: {}
 paths:
   /v1/devices:
@@ -212,9 +677,7 @@ paths:
               type: object
               properties:
                 capabilities:
-                  type: object
-                  additionalProperties:
-                    nullable: true
+                  $ref: "#/components/schemas/Capabilities"
                 after_pack_id:
                   type: string
                   nullable: true
@@ -224,6 +687,10 @@ paths:
       responses:
         "200":
           description: LevelPack
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LevelPack"
         "204":
           description: nothing available
   /v1/children/{id}/level-packs/{pack_id}:
@@ -244,6 +711,10 @@ paths:
       responses:
         "200":
           description: LevelPack
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LevelPack"
   /v1/events:
     post:
       requestBody:
@@ -324,11 +795,19 @@ paths:
       responses:
         "200":
           description: Progress
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Progress"
   /v1/config:
     get:
       responses:
         "200":
           description: RemoteConfig
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RemoteConfig"
   /v1/parent/children/{id}/report:
     get:
       parameters:
@@ -346,17 +825,23 @@ paths:
       responses:
         "200":
           description: ParentSettings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ParentSettings"
     put:
       requestBody:
         content:
           application/json:
             schema:
-              type: object
-              additionalProperties:
-                nullable: true
+              $ref: "#/components/schemas/ParentSettings"
       responses:
         "200":
           description: ParentSettings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ParentSettings"
   /v1/admin/packages:
     post:
       responses:
@@ -482,6 +967,10 @@ paths:
       responses:
         "200":
           description: RemoteConfig
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RemoteConfig"
   /v1/admin/flags:
     get:
       responses:

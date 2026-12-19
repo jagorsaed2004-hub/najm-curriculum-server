@@ -84,7 +84,8 @@ export interface LevelPack {
   dir: "rtl" | "ltr";
   numeral_system: "ar" | "latin";
   session_policy: { soft_minutes: number; hard_minutes: number };
-  light: { planet_before: number; max_gain: number };
+  /** Contract 1.1: expected_gain is optional on the wire (older packs/examples lack it); the planner always sets it. */
+  light: { planet_before: number; max_gain: number; expected_gain?: number };
   items: Record<string, unknown>;
   assets: PackAsset[];
   slots: LevelSlot[];
@@ -125,7 +126,7 @@ export interface Judgement {
 /** Phase-1 / reference capabilities (Constitution A.11 + Unity §6). */
 export const PHASE1_CAPABILITIES: Capabilities = {
   app_version: "1.0.0",
-  contract_version: "1.0",
+  contract_version: "1.1",
   platform: "android",
   mechanics: REFERENCE_MECHANICS,
   faces: [

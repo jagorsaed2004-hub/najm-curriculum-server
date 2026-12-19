@@ -117,6 +117,14 @@ export async function uploadAsset(
   const assetId = m[1]!;
   const ext = m[2]!.toLowerCase();
   const kind = ext === "png" ? "image" : "audio";
+  const filesForCheck = row.filesJson as PackageFiles;
+  const known =
+    kind === "image"
+      ? filesForCheck.images.some((i) => i.id === assetId)
+      : filesForCheck.audio.some((a) => a.id === assetId);
+  if (!known) {
+    throw new ApiError(422, "validation_failed", `${assetId} is not a ${kind} ID in this package's manifest`);
+  }
   const crypto = await import("node:crypto");
   const sha = crypto.createHash("sha256").update(data).digest("hex");
   const key = contentAddressedKey(kind, sha, ext);

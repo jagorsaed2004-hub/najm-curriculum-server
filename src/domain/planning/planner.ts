@@ -783,7 +783,7 @@ export function planLevel(
     if (!st.mastered) maxGain += sk.light * 0.8;
   }
   const remaining = Math.max(0, planetTotal(pkg, planetId) - planetBefore);
-  maxGain = Math.min(round1(maxGain), remaining || round1(maxGain));
+  maxGain = Math.min(round1(maxGain), remaining);
 
   // B5: expected light for beats — first-practice always; mastery only if reachable this level.
   const newDay = created.slice(0, 10);
@@ -799,7 +799,9 @@ export function planLevel(
       expectedGain += sk.light * 0.8;
     }
   }
-  expectedGain = Math.min(round1(expectedGain), remaining || round1(expectedGain));
+  // Whole units, rounded down: Unity's preview (planet_before + expected_gain) must never exceed the light
+  // GET /progress reports after sync (it floors), so the planet never visibly dims (Contract 1.1 §6).
+  expectedGain = Math.floor(Math.min(round1(expectedGain), maxGain));
   const expectedLight = planetBefore + expectedGain;
 
   const rewards: LevelPack["rewards"] = [];
@@ -836,7 +838,7 @@ export function planLevel(
     dir: pkg.manifest.lang === "en" ? "ltr" : "rtl",
     numeral_system: pkg.manifest.numeral_system,
     session_policy: config.session_policy,
-    light: { planet_before: planetBefore, max_gain: maxGain },
+    light: { planet_before: planetBefore, max_gain: maxGain, expected_gain: expectedGain },
     items,
     assets: packAssets,
     slots,

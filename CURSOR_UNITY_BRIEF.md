@@ -114,8 +114,9 @@ and the slot completes when the child taps it. A slot is never skipped for failu
 **Session timer** — `soft_minutes`/`hard_minutes` from the pack, overridden by parent settings. Soft reached → end at the next
 slot boundary with the "Najm is sleepy" goodbye. Hard reached → end after the current slot. Respect `daily_limit_minutes`.
 
-**Provisional light** — after each completed slot, preview `light.max_gain / slots.Length` (rounded, capped) on top of
-`planet_before`. Replace with the server's `GET /progress` value after sync.
+**Provisional light** — after each completed slot, preview `light.expected_gain / slots.Length` (rounded, capped) on top of
+`planet_before` (Contract 1.1 §6). Never preview from `max_gain`. No `expected_gain` in the pack → no preview until sync.
+Replace with the server's `GET /progress` value after sync.
 
 **Sync** (Contract §11) — on launch/resume and every 60 s while online: flush `EventQueue` → refresh progress →
 make sure current + next packs are downloaded and **all assets hash-verified** before marking a pack ready.

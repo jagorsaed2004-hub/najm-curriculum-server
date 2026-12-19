@@ -1,4 +1,4 @@
-# Najm Contract — v1.0
+# Najm Contract — v1.1
 
 > The single source of truth between the **server** (Grok Build) and the **Unity game** (Cursor).
 > Both sides build against this file at the same time. Neither side changes it alone.
@@ -43,7 +43,8 @@ The only thing that needs an app update is a **new mechanic** (new C# code).
 
 - `snake_case` keys. UTF-8. Timestamps ISO-8601 UTC (`2026-12-19T10:00:00Z`).
 - IDs: server-generated = UUID v4 strings; content IDs follow the Constitution (`ar.word.batta`, `AR.LETTER.BA.INITIAL`).
-- Every response carries header `X-Najm-Contract: 1.0`. Every request carries `X-Najm-Contract`, `X-App-Version`, `Authorization: Bearer <device_token>`.
+- Every response carries header `X-Najm-Contract: 1.1`. Every request carries `X-Najm-Contract`, `X-App-Version`, `Authorization: Bearer <device_token>`.
+  A 1.0 client and a 1.1 server work together (minor versions are additive, §12).
 - Errors: HTTP status + body `{"error": {"code": "string", "message": "string"}}`.
 - Unknown fields must be **ignored** by both sides (forward compatibility). Missing required fields = reject.
 
@@ -117,7 +118,7 @@ In `complete` / `missing_letter`, the gap is `null` in `sequence`; the word imag
   "dir": "rtl",
   "numeral_system": "ar",
   "session_policy": {"soft_minutes": 10, "hard_minutes": 15},
-  "light": {"planet_before": 40, "max_gain": 20},
+  "light": {"planet_before": 40, "max_gain": 20, "expected_gain": 6},
   "items": { "ar.word.batta": { "...item exactly as in items.json (render fields)..." } },
   "assets": [
     {"id": "aud.ar.letter.ba.sound", "kind": "audio", "url": "https://cdn…/a/3f9c….ogg",
@@ -149,6 +150,10 @@ Rules:
 - `variants.easier` may equal `normal` at level 1 (no easier level); same for `harder` at max level.
 - `rewards` / `story_beats` reference IDs Unity knows (rewards catalog and beats are Unity-side content keyed by ID; unknown ID → skip silently).
 - A pack is playable until `expires_at`. Expired + offline → still playable (never lock a child out); events are still accepted.
+- `light.max_gain` = the most light this level could award (every skill it touches reaching mastery). `light.expected_gain` (v1.1)
+  = the light the child will most likely have gained after completing the level: first-practice awards, plus a mastery award only
+  where mastery would really be reached. Unity's provisional light preview uses `expected_gain`, never `max_gain`, so the
+  planet's light doesn't drop when the server's real value arrives. Pack without `expected_gain` (older server) → no preview; wait for sync.
 
 ---
 
@@ -218,7 +223,7 @@ Sent with every pack request so the server only uses mechanics the installed gam
 ```json
 {
   "app_version": "1.3.0",
-  "contract_version": "1.0",
+  "contract_version": "1.1",
   "platform": "android",
   "mechanics": [
     {"id": "listen_pick",   "schema": "select",   "version": 1, "min_stage": "prek", "motor": "tap",  "max_items": 6},
@@ -326,6 +331,8 @@ Server honors `consents` (e.g. without `detailed_progress`, attempts are aggrega
 - Contract `MAJOR.MINOR`. Minor = additive only (new optional fields, new event types, new endpoints). Major = breaking → new `/v2`.
 - Mechanic `version` lets the server avoid features an older mechanic build can't do.
 - Server rejects clients below `min_app_version` with `426 app_too_old`.
+
+Changelog: **1.1** (2026-12-19) — added optional `light.expected_gain` to the level pack (§6).
 
 ---
 

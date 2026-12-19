@@ -156,7 +156,7 @@ Prefetch: when `after_pack_id` is given, plan as if that pack's skills progresse
 
 - A manifest ID without an uploaded file still goes into the pack's `assets` with `"url": null, "sha256": null, "bytes": 0` and its `text`
   (Contract §6). Unity treats it as missing (dev subtitle / placeholder card).
-- `pnpm seed` uploads no media; the demos must still produce valid packs.
+- `pnpm seed` uploads no media; the demos must still produce valid packs. `pnpm seed --dev-media` adds deterministic placeholder files (test 26).
 
 ---
 
@@ -193,7 +193,22 @@ Prefetch: when `after_pack_id` is given, plan as if that pack's skills progresse
 23. GROUP1.SOUND mastered (and also with BA.INITIAL in progress), kg2, reference caps: ≤2 new skills in every level (N1).
 24. Same scenarios, 50 seeds: no consecutive repeat of an answer item within the same exercise; per-answer usage within the N2 bound.
 
-**Status: Phase 1 accepted on 2026-12-19 at commit `5d6e030` (39/39).**
+Integration block (local development):
+
+25. `pnpm dev` starts the API on `HOST`/`PORT` (defaults `0.0.0.0` / `8787`) with PGlite data under `.data/`, serves stored objects at
+    `/files/*` and puts real URLs in pack `assets` (`PUBLIC_BASE_URL`). `pnpm seed` uses the same data dir and fails with a clear message
+    while the server holds it.
+26. `pnpm seed --dev-media` uploads placeholder media for every manifest ID (short `.wav` tone, small solid-color `.png`), so packs
+    carry real URL + sha256 + bytes.
+27. `pnpm smoke` runs the full loop over real HTTP against `pnpm dev`: device → child → `next` → download + sha256-verify every
+    asset → post slot events for the whole pack → `progress` → prefetch `next` → 426 check → delete child. Exit 0 only if every step matches the Contract.
+28. Contract 1.1: pack `light.expected_gain` (integer, ≤ `max_gain`, the number story beats use); response header `X-Najm-Contract: 1.1`;
+    1.0 clients keep working.
+29. *(Deferred to before the first deploy)* Docker Compose (api + postgres + minio) with Postgres + S3 adapters behind the same
+    interfaces; `DB_DRIVER=pglite|postgres`, `STORAGE_DRIVER=local|s3`. The test suite passes on both.
+
+**Status (2026-12-19):** Phase 1 complete for local development — tests 1–28 pass (49/49 vitest) and `pnpm smoke` passes against
+`pnpm dev` (see `verify/phase1/smoke.txt`). Test 29 is deferred; until then the dev stack is PGlite + local files.
 
 ---
 

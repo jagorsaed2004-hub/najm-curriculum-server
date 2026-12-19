@@ -1,6 +1,6 @@
 import { REFERENCE_MECHANICS } from "../domain/contracts/referenceMechanics.js";
 
-export const CONTRACT_VERSION = "1.0";
+export const CONTRACT_VERSION = "1.1";
 
 export const DEFAULT_REMOTE_CONFIG = {
   session_policy: { soft_minutes: 10, hard_minutes: 15 },
