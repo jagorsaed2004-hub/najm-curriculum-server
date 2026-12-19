@@ -57,7 +57,7 @@
       "exercise_id": "ex.ar.group1.sound.select.01",
       "schema": "select",
       "mechanic": "listen_pick",
-      "target": "ar.letter.ba",
+      "target": "ar.letter.ta",
       "rejected": []
     },
     {
@@ -117,7 +117,7 @@
       "exercise_id": "ex.ar.group1.sound.select.01",
       "schema": "select",
       "mechanic": "basket_drop",
-      "target": "ar.letter.nun",
+      "target": "ar.letter.ta",
       "rejected": []
     },
     {
@@ -177,7 +177,7 @@
       "exercise_id": "ex.ar.group1.sound.select.01",
       "schema": "select",
       "mechanic": "listen_pick",
-      "target": "ar.letter.ba",
+      "target": "ar.letter.ta",
       "rejected": []
     },
     {
@@ -197,7 +197,7 @@
       "exercise_id": "ex.ar.group1.sound.select.01",
       "schema": "select",
       "mechanic": "basket_drop",
-      "target": "ar.letter.ta",
+      "target": "ar.letter.ba",
       "rejected": []
     },
     {
@@ -217,7 +217,7 @@
       "exercise_id": "ex.ar.group1.sound.select.01",
       "schema": "select",
       "mechanic": "listen_pick",
-      "target": "ar.letter.ta",
+      "target": "ar.letter.nun",
       "rejected": []
     },
     {

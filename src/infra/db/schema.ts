@@ -112,6 +112,7 @@ export const skillProgress = pgTable(
     level: integer("level").notNull().default(1),
     attemptsWindowJson: jsonb("attempts_window_json").notNull().$type<boolean[]>().default([]),
     practiceDays: jsonb("practice_days").notNull().$type<string[]>().default([]),
+    firstTryStreak: integer("first_try_streak").notNull().default(0),
     masteredAt: timestamp("mastered_at", { withTimezone: true }),
     firstPractisedAt: timestamp("first_practised_at", { withTimezone: true }),
   },

@@ -43,6 +43,7 @@ async function loadSnapshot(db: Db, childId: string): Promise<ProgressSnapshot> 
       practiceDays: (s.practiceDays as string[]) ?? [],
       mastered: !!s.masteredAt,
       firstPractisedAt: s.firstPractisedAt?.toISOString() ?? null,
+      firstTryStreak: s.firstTryStreak ?? 0,
     };
   }
   const lights = await db.select().from(planetLight).where(eq(planetLight.childId, childId));
@@ -62,6 +63,7 @@ async function saveSnapshot(db: Db, childId: string, snap: ProgressSnapshot) {
         level: row.level,
         attemptsWindowJson: row.attemptsWindow,
         practiceDays: row.practiceDays,
+        firstTryStreak: row.firstTryStreak ?? 0,
         masteredAt: row.mastered ? new Date() : null,
         firstPractisedAt: row.firstPractisedAt ? new Date(row.firstPractisedAt) : null,
       })
@@ -71,6 +73,7 @@ async function saveSnapshot(db: Db, childId: string, snap: ProgressSnapshot) {
           level: row.level,
           attemptsWindowJson: row.attemptsWindow,
           practiceDays: row.practiceDays,
+          firstTryStreak: row.firstTryStreak ?? 0,
           masteredAt: row.mastered ? new Date() : null,
           firstPractisedAt: row.firstPractisedAt ? new Date(row.firstPractisedAt) : null,
         },

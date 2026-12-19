@@ -111,7 +111,7 @@ Server config keys under `planner.*` (defaults below). These rules win on confli
    - ~20% `practice`: same skills, **different exercise** than the last core slot of that skill when one exists (B1)
    - ~15% `review`: previously mastered skills (least recently practised first)
    - last slot `boss`: hardest playable exercise of a skill practised in **this level's core**; `harder` = normal + 1 (not max level) (B4)
-   - `planner.max_new_skills_per_level` = 1 (default). Every phase counts toward the cap. Introduce sequentially in blocks of ≥ `planner.min_new_skill_block` (4) slots before the next new skill; after that, mix. Only when repetition rules cannot be met with allowed skills may the planner introduce the next entry skill — log `new_skill_cap_overridden` (R2).
+   - `planner.max_new_skills_per_level` = 1 (default). Every phase counts toward the cap. Introduce sequentially in blocks of ≥ `planner.min_new_skill_block` (4) slots before the next new skill; after that, mix. Only when repetition rules cannot be met with allowed skills may the planner introduce the next entry skill — log `new_skill_cap_overridden` (R2). Hard ceiling: `planner.max_new_skills_hard` = 2 — never a 3rd new skill; if R1 still fails, relax repetition instead (N1).
 4. Rotate across **all** playable exercises of the skill (weighted least-used this level) in core, practice, and boss (B1). Pick mechanic via **capabilities** (Contract §9). Build 3 variants: `easier` = level − 1, `normal` = child level, `harder` = level + 1 — different seeds; different targets where possible.
 5. **Repetition (R1):** `planner.max_slots_same_target` = 8 — no `(exercise_id, target)` in more than 8 slots of one level, and never in more than 3 consecutive slots when any alternative exists.
 6. **Variety (R3):** `planner.max_same_mechanic_run` = 3, `planner.max_mechanic_share` = 0.5, `planner.min_schemas` = 2, `planner.min_mechanics` = 3. Hard when the candidate pool allows; otherwise build the pack anyway and log `variety_unreachable` + reason (`no_installed_mechanic`, …). Never block a child. Reference mechanics (validator + default caps): `listen_pick`, `basket_drop`, `memory_cards`, `drag_match`, `feed_creature`.
@@ -128,7 +128,7 @@ Prefetch: when `after_pack_id` is given, plan as if that pack's skills progresse
   - attempts window = last 10 slot results (first_try = success);
   - practice day = calendar day (Africa/Cairo for now; make it a config value) of the event;
   - mastered when window accuracy ≥ skill `mastery.accuracy` **and** distinct days ≥ `mastery.distinct_days`;
-  - base level: up one when the last 3 slots of that skill were first-try; down one when the last slot had ≥ 2 errors.
+  - base level (F1): persistent `first_try_streak` — +1 level after 3 consecutive first-try slots (streak resets on every level change); ≥2 errors → −1 level and streak reset; clamp stored level to `[1, skill max exercise level]`. Prefetch uses the same `applySlotCompleted` path.
 - Light: on first practice of a skill +20% of `skill.light`; on mastery the remaining 80%. Cap a planet at its total.
 - `level_completed` → pack status `completed`.
 - Live review (Constitution B.4) as a nightly job or on-demand endpoint → `qa_flags`.

@@ -10,6 +10,8 @@ import { skillState, type ChildProgress, type PlannerChild } from "./progress.js
 export interface PlannerRules {
   max_slots_same_target: number;
   max_new_skills_per_level: number;
+  /** Hard ceiling on new skills in one level (N1). Override never exceeds this. */
+  max_new_skills_hard: number;
   max_same_mechanic_run: number;
   max_mechanic_share: number;
   min_schemas: number;
@@ -36,6 +38,7 @@ export interface PlanResult {
 export const DEFAULT_PLANNER_RULES: PlannerRules = {
   max_slots_same_target: 8,
   max_new_skills_per_level: 1,
+  max_new_skills_hard: 2,
   max_same_mechanic_run: 3,
   max_mechanic_share: 0.5,
   min_schemas: 2,
@@ -119,6 +122,15 @@ function uuidFromSeed(seed: number, salt: string): string {
 
 function targetKey(exerciseId: string, targetId: string): string {
   return `${exerciseId}::${targetId}`;
+}
+
+/** Primary select/complete answer item id, if the task has one (N2). */
+function primaryAnswerId(task: ResolvedTask): string | null {
+  const body = task.task as unknown as Record<string, unknown>;
+  const a = body["answer"];
+  if (Array.isArray(a) && typeof a[0] === "string") return a[0];
+  if (typeof a === "string") return a;
+  return null;
 }
 
 /** Cold-start slots 1–2 are labelled warmup but teach the first new skill. */
@@ -240,6 +252,9 @@ export function planLevel(
   const usedTargets = new Set<string>();
   let consecutiveKey: string | null = null;
   let consecutiveCount = 0;
+  /** Per-exercise answer item usage this level (N2). */
+  const answerUse = new Map<string, Map<string, number>>();
+  const lastAnswerByExercise = new Map<string, string>();
 
   const markIntroduced = (code: string) => {
     if (!isBrandNew(progress, code)) return;
@@ -249,7 +264,8 @@ export function planLevel(
     blockRemaining = rules.min_new_skill_block;
   };
 
-  const allowedNewCount = () => (capOverride ? 99 : rules.max_new_skills_per_level);
+  // Soft cap by default; R2 override may raise only up to max_new_skills_hard (N1).
+  const allowedNewCount = () => (capOverride ? rules.max_new_skills_hard : rules.max_new_skills_per_level);
 
   const canIntroduce = (code: string): boolean => {
     if (!isBrandNew(progress, code)) return true;
@@ -302,9 +318,21 @@ export function planLevel(
       }
     }
     if (out.length === 0 && unfinished.length > 0) {
-      // Need another skill to keep filling — override cap (R2).
-      forceCapOverride("no_allowed_skill_for_slot");
-      out.push(...unfinished.filter((s) => canIntroduce(s.code) || introducedNew.includes(s.code) || !isBrandNew(progress, s.code)));
+      // Need another skill — raise soft cap only up to hard (N1).
+      if (introducedNew.length < rules.max_new_skills_hard) {
+        forceCapOverride("no_allowed_skill_for_slot");
+      }
+      out.push(
+        ...unfinished.filter(
+          (s) => canIntroduce(s.code) || introducedNew.includes(s.code) || !isBrandNew(progress, s.code),
+        ),
+      );
+      if (out.length === 0) {
+        // Stay within hard cap: prefer already-introduced / in-progress only.
+        out.push(
+          ...unfinished.filter((s) => !isBrandNew(progress, s.code) || introducedNew.includes(s.code)),
+        );
+      }
       if (out.length === 0) out.push(unfinished[slotIdx % unfinished.length]!);
     }
     // Prefer block skill while block is active.
@@ -454,6 +482,11 @@ export function planLevel(
               ["harder", harderL, hashSeed([seed, i, "harder", ex.id])],
             ];
 
+            const exAnswers = answerUse.get(ex.id) ?? new Map<string, number>();
+            const banAnswers = new Set<string>();
+            const lastAns = lastAnswerByExercise.get(ex.id);
+            if (lastAns) banAnswers.add(lastAns);
+
             for (const [name, lvl, vseed] of levels) {
               const builtTask = buildTask({
                 pkg,
@@ -464,6 +497,8 @@ export function planLevel(
                 mechanic: mechCap.id,
                 altMechanics: alt,
                 avoidKeys: usedTargets,
+                answerUsage: exAnswers,
+                ...(banAnswers.size > 0 ? { banAnswers } : {}),
               });
               if (!builtTask.ok) {
                 ok = false;
@@ -505,6 +540,8 @@ export function planLevel(
               }
             }
 
+            const answerId = primaryAnswerId(variants.normal);
+
             // Commit references only after R1 checks pass (avoid leaking rejected candidates into pack items).
             for (const v of Object.values(variants)) {
               const add = (r?: { item?: string; object?: string } | null) => {
@@ -534,6 +571,12 @@ export function planLevel(
             usedTargets.add(targetId);
             targetUse.set(tk, prior + 1);
             exerciseUse.set(ex.id, (exerciseUse.get(ex.id) ?? 0) + 1);
+            if (answerId) {
+              const m = answerUse.get(ex.id) ?? new Map<string, number>();
+              m.set(answerId, (m.get(answerId) ?? 0) + 1);
+              answerUse.set(ex.id, m);
+              lastAnswerByExercise.set(ex.id, answerId);
+            }
             if (consecutiveKey === tk) consecutiveCount++;
             else {
               consecutiveKey = tk;
@@ -574,11 +617,15 @@ export function planLevel(
 
     attemptFill(skillOrder);
 
-    // R2 override: if R1 left us stuck, introduce the next planet_map entry skill and start its ≥4 block.
+    // R2 override: if R1 left us stuck, introduce the next planet_map entry skill (≤ hard cap).
     if (!built && phase !== "review") {
       const nextFresh = fresh.find((s) => !introducedNew.includes(s.code));
       const blockExhausted = !blockSkill || !skillHasTargetCapacity(pkg.skills.get(blockSkill)!);
-      if (nextFresh && (blockRemaining <= 0 || blockExhausted)) {
+      if (
+        nextFresh &&
+        (blockRemaining <= 0 || blockExhausted) &&
+        introducedNew.length < rules.max_new_skills_hard
+      ) {
         forceCapOverride("repetition_cap");
         blockRemaining = 0;
         blockSkill = null;
@@ -587,14 +634,27 @@ export function planLevel(
       }
     }
 
-    // Last resort: never block a child — relax R1 if the planet pool is exhausted.
+    // Last resort: never block a child — relax R1; never a 3rd new skill (N1).
     if (!built && phase !== "review") {
-      forceCapOverride("unfilled_slot");
+      if (introducedNew.length < rules.max_new_skills_hard) {
+        forceCapOverride("unfilled_slot");
+      }
       blockRemaining = 0;
       blockSkill = null;
       relaxRepetition = true;
-      const withCapacity = unfinished.filter((s) => skillHasTargetCapacity(s));
-      attemptFill(withCapacity.length > 0 ? withCapacity : unfinished.length > 0 ? unfinished : planetSkills);
+      const withinHard = unfinished.filter(
+        (s) => !isBrandNew(progress, s.code) || introducedNew.includes(s.code) || introducedNew.length < rules.max_new_skills_hard,
+      );
+      const withCapacity = withinHard.filter((s) => skillHasTargetCapacity(s));
+      attemptFill(
+        withCapacity.length > 0
+          ? withCapacity
+          : withinHard.length > 0
+            ? withinHard
+            : unfinished.length > 0
+              ? unfinished.filter((s) => !isBrandNew(progress, s.code) || introducedNew.includes(s.code))
+              : planetSkills,
+      );
       relaxRepetition = false;
     }
 

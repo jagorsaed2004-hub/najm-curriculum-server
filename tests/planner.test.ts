@@ -17,6 +17,7 @@ const config = {
   planner: {
     max_slots_same_target: 8,
     max_new_skills_per_level: 1,
+    max_new_skills_hard: 2,
     max_same_mechanic_run: 3,
     max_mechanic_share: 0.5,
     min_schemas: 2,
@@ -24,6 +25,52 @@ const config = {
     min_new_skill_block: 4,
   },
 };
+
+function primaryAnswer(slot: { variants: { normal: { task: unknown } } }): string | null {
+  const body = slot.variants.normal.task as Record<string, unknown>;
+  const a = body["answer"];
+  if (Array.isArray(a) && typeof a[0] === "string") return a[0];
+  if (typeof a === "string") return a;
+  return null;
+}
+
+function afterGroup1Progress() {
+  return {
+    skills: {
+      "AR.LETTER.GROUP1.SOUND": {
+        level: 3,
+        mastered: true,
+        attempts: 12,
+        firstPractised: true,
+        attemptsWindow: Array.from({ length: 10 }, () => true),
+        practiceDays: ["2026-12-17", "2026-12-18", "2026-12-19"],
+        lastPractisedAt: "2026-12-19",
+      },
+    },
+    planetLight: { planet_01: 30 },
+    levelIndex: { planet_01: 1 },
+  };
+}
+
+function afterGroup1AndBaProgress() {
+  const base = afterGroup1Progress();
+  return {
+    ...base,
+    skills: {
+      ...base.skills,
+      "AR.LETTER.BA.INITIAL": {
+        level: 1,
+        mastered: false,
+        attempts: 4,
+        firstPractised: true,
+        attemptsWindow: [true, true, true, true],
+        practiceDays: ["2026-12-19"],
+        lastPractisedAt: "2026-12-19",
+      },
+    },
+    planetLight: { planet_01: 36 },
+  };
+}
 
 const CHILD = { id: "00000000-0000-4000-8000-00000000c41d" as const };
 
@@ -369,5 +416,85 @@ describe("constitution warnings", () => {
     expect(r.warnings.some((w) => w.includes("GROUP1.SOUND"))).toBe(false);
     expect(r.warnings.some((w) => w.startsWith("W_SKILL_ONE_PLAYABLE_SCHEMA") && w.includes("INITIAL"))).toBe(true);
     expect(r.errors.some((e) => e.startsWith("E_PLANET_ENTRY_VARIETY"))).toBe(false);
+  });
+});
+
+describe("acceptance 23 — max_new_skills_hard ≤ 2", () => {
+  it("after GROUP1 mastered: ≤2 new skills (repro seed 12345 + BA in progress)", () => {
+    const pkg = loadDemo("ar_kg_demo");
+    const scenarios = [afterGroup1Progress(), afterGroup1AndBaProgress()];
+    for (const progress of scenarios) {
+      for (const seed of [12345, 1, 7, 42, 99]) {
+        const planned = planLevel(
+          { id: CHILD.id, stage: "kg2" },
+          progress,
+          pkg,
+          REFERENCE_CAPABILITIES,
+          config,
+          seed,
+        );
+        expect(planned, `seed ${seed}`).toBeTruthy();
+        const newSkills = planned!.trace.summary.new_skills;
+        expect(newSkills.length, `seed ${seed} new=${newSkills}`).toBeLessThanOrEqual(2);
+        // Brand-new skills appearing in the pack (not already practised).
+        const brandNew = new Set(
+          planned!.pack.slots
+            .map((s) => s.skill)
+            .filter((code) => {
+              const st = progress.skills[code as keyof typeof progress.skills];
+              return !st || (!st.firstPractised && !st.mastered && st.attempts === 0);
+            }),
+        );
+        expect(brandNew.size, `seed ${seed} brandNew=${[...brandNew]}`).toBeLessThanOrEqual(2);
+      }
+    }
+  });
+});
+
+describe("acceptance 24 — N2 answer rotation", () => {
+  it("50 seeds: no consecutive same-exercise answer; usage ≤ ceil(slots/pool)+1", () => {
+    const pkg = loadDemo("ar_kg_demo");
+    const scenarios = [afterGroup1Progress(), afterGroup1AndBaProgress()];
+    for (const progress of scenarios) {
+      for (let seed = 1; seed <= 50; seed++) {
+        const planned = planLevel(
+          { id: CHILD.id, stage: "kg2" },
+          progress,
+          pkg,
+          REFERENCE_CAPABILITIES,
+          config,
+          seed,
+        );
+        expect(planned, `seed ${seed}`).toBeTruthy();
+        const { pack } = planned!;
+
+        // Consecutive: same exercise + same answer → fail when pool ≥ 2.
+        const byEx = new Map<string, Array<{ slot: number; answer: string }>>();
+        for (const slot of pack.slots) {
+          const ans = primaryAnswer(slot);
+          if (!ans) continue;
+          const exId = slot.variants.normal.exercise_id;
+          const list = byEx.get(exId) ?? [];
+          list.push({ slot: slot.slot, answer: ans });
+          byEx.set(exId, list);
+        }
+        for (const [exId, list] of byEx) {
+          const pool = new Set(list.map((x) => x.answer));
+          for (let i = 1; i < list.length; i++) {
+            if (list[i]!.answer === list[i - 1]!.answer && pool.size >= 2) {
+              expect.fail(
+                `seed ${seed}: consecutive answer ${list[i]!.answer} on ${exId} slots ${list[i - 1]!.slot}-${list[i]!.slot}`,
+              );
+            }
+          }
+          const bound = Math.ceil(list.length / pool.size) + 1;
+          const counts = new Map<string, number>();
+          for (const x of list) counts.set(x.answer, (counts.get(x.answer) ?? 0) + 1);
+          for (const [ans, n] of counts) {
+            expect(n, `seed ${seed} ${exId} ${ans} uses=${n} bound=${bound}`).toBeLessThanOrEqual(bound);
+          }
+        }
+      }
+    }
   });
 });

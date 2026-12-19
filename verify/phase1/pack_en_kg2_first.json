@@ -162,20 +162,20 @@
       "text": "D"
     },
     {
-      "id": "aud.en.letter.f.name",
-      "kind": "audio",
-      "url": null,
-      "sha256": null,
-      "bytes": 0,
-      "text": "F"
-    },
-    {
       "id": "aud.en.letter.a.name",
       "kind": "audio",
       "url": null,
       "sha256": null,
       "bytes": 0,
       "text": "A"
+    },
+    {
+      "id": "aud.en.letter.f.name",
+      "kind": "audio",
+      "url": null,
+      "sha256": null,
+      "bytes": 0,
+      "text": "F"
     },
     {
       "id": "aud.fb.correct_1",
@@ -1539,15 +1539,15 @@
           "prompt": {
             "audio": [
               "aud.prompt.en.find_small_letter",
-              "aud.en.letter.c.name"
+              "aud.en.letter.a.name"
             ],
             "show": [
               {
-                "item": "en.letter.c",
+                "item": "en.letter.a",
                 "face": "upper"
               },
               {
-                "item": "en.letter.c",
+                "item": "en.letter.a",
                 "face": "upper"
               }
             ]
@@ -1555,16 +1555,16 @@
           "task": {
             "options": [
               {
-                "item": "en.letter.a",
+                "item": "en.letter.b",
                 "face": "lower"
               },
               {
-                "item": "en.letter.c",
+                "item": "en.letter.a",
                 "face": "lower"
               }
             ],
             "answer": [
-              "en.letter.c"
+              "en.letter.a"
             ]
           }
         },
@@ -1583,15 +1583,15 @@
           "prompt": {
             "audio": [
               "aud.prompt.en.find_small_letter",
-              "aud.en.letter.e.name"
+              "aud.en.letter.f.name"
             ],
             "show": [
               {
-                "item": "en.letter.e",
+                "item": "en.letter.f",
                 "face": "upper"
               },
               {
-                "item": "en.letter.e",
+                "item": "en.letter.f",
                 "face": "upper"
               }
             ]
@@ -1599,7 +1599,7 @@
           "task": {
             "options": [
               {
-                "item": "en.letter.e",
+                "item": "en.letter.f",
                 "face": "lower"
               },
               {
@@ -1608,7 +1608,7 @@
               }
             ],
             "answer": [
-              "en.letter.e"
+              "en.letter.f"
             ]
           }
         },
@@ -1627,15 +1627,15 @@
           "prompt": {
             "audio": [
               "aud.prompt.en.find_small_letter",
-              "aud.en.letter.e.name"
+              "aud.en.letter.f.name"
             ],
             "show": [
               {
-                "item": "en.letter.e",
+                "item": "en.letter.f",
                 "face": "upper"
               },
               {
-                "item": "en.letter.e",
+                "item": "en.letter.f",
                 "face": "upper"
               }
             ]
@@ -1643,7 +1643,7 @@
           "task": {
             "options": [
               {
-                "item": "en.letter.e",
+                "item": "en.letter.f",
                 "face": "lower"
               },
               {
@@ -1651,12 +1651,12 @@
                 "face": "lower"
               },
               {
-                "item": "en.letter.f",
+                "item": "en.letter.e",
                 "face": "lower"
               }
             ],
             "answer": [
-              "en.letter.e"
+              "en.letter.f"
             ]
           }
         }
@@ -1826,15 +1826,15 @@
           "prompt": {
             "audio": [
               "aud.prompt.en.find_small_letter",
-              "aud.en.letter.d.name"
+              "aud.en.letter.a.name"
             ],
             "show": [
               {
-                "item": "en.letter.d",
+                "item": "en.letter.a",
                 "face": "upper"
               },
               {
-                "item": "en.letter.d",
+                "item": "en.letter.a",
                 "face": "upper"
               }
             ]
@@ -1846,12 +1846,12 @@
                 "face": "lower"
               },
               {
-                "item": "en.letter.d",
+                "item": "en.letter.a",
                 "face": "lower"
               }
             ],
             "answer": [
-              "en.letter.d"
+              "en.letter.a"
             ]
           }
         },
@@ -1870,15 +1870,15 @@
           "prompt": {
             "audio": [
               "aud.prompt.en.find_small_letter",
-              "aud.en.letter.b.name"
+              "aud.en.letter.a.name"
             ],
             "show": [
               {
-                "item": "en.letter.b",
+                "item": "en.letter.a",
                 "face": "upper"
               },
               {
-                "item": "en.letter.b",
+                "item": "en.letter.a",
                 "face": "upper"
               }
             ]
@@ -1886,7 +1886,7 @@
           "task": {
             "options": [
               {
-                "item": "en.letter.b",
+                "item": "en.letter.a",
                 "face": "lower"
               },
               {
@@ -1895,7 +1895,7 @@
               }
             ],
             "answer": [
-              "en.letter.b"
+              "en.letter.a"
             ]
           }
         },
@@ -1914,15 +1914,15 @@
           "prompt": {
             "audio": [
               "aud.prompt.en.find_small_letter",
-              "aud.en.letter.c.name"
+              "aud.en.letter.a.name"
             ],
             "show": [
               {
-                "item": "en.letter.c",
+                "item": "en.letter.a",
                 "face": "upper"
               },
               {
-                "item": "en.letter.c",
+                "item": "en.letter.a",
                 "face": "upper"
               }
             ]
@@ -1934,16 +1934,16 @@
                 "face": "lower"
               },
               {
-                "item": "en.letter.b",
+                "item": "en.letter.c",
                 "face": "lower"
               },
               {
-                "item": "en.letter.c",
+                "item": "en.letter.a",
                 "face": "lower"
               }
             ],
             "answer": [
-              "en.letter.c"
+              "en.letter.a"
             ]
           }
         }
@@ -2113,15 +2113,15 @@
           "prompt": {
             "audio": [
               "aud.prompt.en.find_small_letter",
-              "aud.en.letter.b.name"
+              "aud.en.letter.c.name"
             ],
             "show": [
               {
-                "item": "en.letter.b",
+                "item": "en.letter.c",
                 "face": "upper"
               },
               {
-                "item": "en.letter.b",
+                "item": "en.letter.c",
                 "face": "upper"
               }
             ]
@@ -2129,7 +2129,7 @@
           "task": {
             "options": [
               {
-                "item": "en.letter.b",
+                "item": "en.letter.c",
                 "face": "lower"
               },
               {
@@ -2138,7 +2138,7 @@
               }
             ],
             "answer": [
-              "en.letter.b"
+              "en.letter.c"
             ]
           }
         },
@@ -2400,15 +2400,15 @@
           "prompt": {
             "audio": [
               "aud.prompt.en.find_small_letter",
-              "aud.en.letter.d.name"
+              "aud.en.letter.c.name"
             ],
             "show": [
               {
-                "item": "en.letter.d",
+                "item": "en.letter.c",
                 "face": "upper"
               },
               {
-                "item": "en.letter.d",
+                "item": "en.letter.c",
                 "face": "upper"
               }
             ]
@@ -2420,12 +2420,12 @@
                 "face": "lower"
               },
               {
-                "item": "en.letter.d",
+                "item": "en.letter.c",
                 "face": "lower"
               }
             ],
             "answer": [
-              "en.letter.d"
+              "en.letter.c"
             ]
           }
         },
@@ -2775,15 +2775,15 @@
           "prompt": {
             "audio": [
               "aud.prompt.en.find_small_letter",
-              "aud.en.letter.b.name"
+              "aud.en.letter.c.name"
             ],
             "show": [
               {
-                "item": "en.letter.b",
+                "item": "en.letter.c",
                 "face": "upper"
               },
               {
-                "item": "en.letter.b",
+                "item": "en.letter.c",
                 "face": "upper"
               }
             ]
@@ -2799,12 +2799,12 @@
                 "face": "lower"
               },
               {
-                "item": "en.letter.b",
+                "item": "en.letter.c",
                 "face": "lower"
               }
             ],
             "answer": [
-              "en.letter.b"
+              "en.letter.c"
             ]
           }
         }
@@ -2974,6 +2974,50 @@
           "prompt": {
             "audio": [
               "aud.prompt.en.find_small_letter",
+              "aud.en.letter.c.name"
+            ],
+            "show": [
+              {
+                "item": "en.letter.c",
+                "face": "upper"
+              },
+              {
+                "item": "en.letter.c",
+                "face": "upper"
+              }
+            ]
+          },
+          "task": {
+            "options": [
+              {
+                "item": "en.letter.c",
+                "face": "lower"
+              },
+              {
+                "item": "en.letter.e",
+                "face": "lower"
+              }
+            ],
+            "answer": [
+              "en.letter.c"
+            ]
+          }
+        },
+        "normal": {
+          "task_id": "225a2a38-255a-4245-8275-070004c93001",
+          "exercise_id": "ex.en.case.select.01",
+          "skill": "EN.LETTER.CASE.A_F",
+          "level": 1,
+          "schema": "select",
+          "mechanic": "basket_drop",
+          "alt_mechanics": [
+            "listen_pick"
+          ],
+          "hint": "after_1_error",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.en.find_small_letter",
               "aud.en.letter.d.name"
             ],
             "show": [
@@ -3000,50 +3044,6 @@
             ],
             "answer": [
               "en.letter.d"
-            ]
-          }
-        },
-        "normal": {
-          "task_id": "225a2a38-255a-4245-8275-070004c93001",
-          "exercise_id": "ex.en.case.select.01",
-          "skill": "EN.LETTER.CASE.A_F",
-          "level": 1,
-          "schema": "select",
-          "mechanic": "basket_drop",
-          "alt_mechanics": [
-            "listen_pick"
-          ],
-          "hint": "after_1_error",
-          "timer_s": null,
-          "prompt": {
-            "audio": [
-              "aud.prompt.en.find_small_letter",
-              "aud.en.letter.f.name"
-            ],
-            "show": [
-              {
-                "item": "en.letter.f",
-                "face": "upper"
-              },
-              {
-                "item": "en.letter.f",
-                "face": "upper"
-              }
-            ]
-          },
-          "task": {
-            "options": [
-              {
-                "item": "en.letter.f",
-                "face": "lower"
-              },
-              {
-                "item": "en.letter.d",
-                "face": "lower"
-              }
-            ],
-            "answer": [
-              "en.letter.f"
             ]
           }
         },
@@ -3261,15 +3261,15 @@
           "prompt": {
             "audio": [
               "aud.prompt.en.find_small_letter",
-              "aud.en.letter.a.name"
+              "aud.en.letter.b.name"
             ],
             "show": [
               {
-                "item": "en.letter.a",
+                "item": "en.letter.b",
                 "face": "upper"
               },
               {
-                "item": "en.letter.a",
+                "item": "en.letter.b",
                 "face": "upper"
               }
             ]
@@ -3277,16 +3277,16 @@
           "task": {
             "options": [
               {
-                "item": "en.letter.a",
+                "item": "en.letter.b",
                 "face": "lower"
               },
               {
-                "item": "en.letter.b",
+                "item": "en.letter.a",
                 "face": "lower"
               }
             ],
             "answer": [
-              "en.letter.a"
+              "en.letter.b"
             ]
           }
         },
@@ -3592,15 +3592,15 @@
           "prompt": {
             "audio": [
               "aud.prompt.en.find_small_letter",
-              "aud.en.letter.d.name"
+              "aud.en.letter.c.name"
             ],
             "show": [
               {
-                "item": "en.letter.d",
+                "item": "en.letter.c",
                 "face": "upper"
               },
               {
-                "item": "en.letter.d",
+                "item": "en.letter.c",
                 "face": "upper"
               }
             ]
@@ -3608,16 +3608,16 @@
           "task": {
             "options": [
               {
-                "item": "en.letter.d",
+                "item": "en.letter.c",
                 "face": "lower"
               },
               {
-                "item": "en.letter.c",
+                "item": "en.letter.d",
                 "face": "lower"
               }
             ],
             "answer": [
-              "en.letter.d"
+              "en.letter.c"
             ]
           }
         },
@@ -3636,15 +3636,15 @@
           "prompt": {
             "audio": [
               "aud.prompt.en.find_small_letter",
-              "aud.en.letter.b.name"
+              "aud.en.letter.c.name"
             ],
             "show": [
               {
-                "item": "en.letter.b",
+                "item": "en.letter.c",
                 "face": "upper"
               },
               {
-                "item": "en.letter.b",
+                "item": "en.letter.c",
                 "face": "upper"
               }
             ]
@@ -3652,7 +3652,7 @@
           "task": {
             "options": [
               {
-                "item": "en.letter.c",
+                "item": "en.letter.b",
                 "face": "lower"
               },
               {
@@ -3660,12 +3660,12 @@
                 "face": "lower"
               },
               {
-                "item": "en.letter.b",
+                "item": "en.letter.c",
                 "face": "lower"
               }
             ],
             "answer": [
-              "en.letter.b"
+              "en.letter.c"
             ]
           }
         }

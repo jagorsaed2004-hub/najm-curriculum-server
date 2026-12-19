@@ -15,6 +15,7 @@ import {
   bandOf,
   collectIds,
   fail,
+  pickAnswer,
   pickTarget,
   ref,
   type GenContext,
@@ -95,7 +96,7 @@ function listenIdentify(ctx: GenContext): GenResult {
   const promptFace = String(params(ctx)["prompt_face"] ?? "audio.name") as Face;
   const optionFace = String(params(ctx)["option_face"] ?? "glyph") as Face;
   const candidates = ids.map((id) => itemOf(ctx, id)).filter((i): i is Item => !!i && !isAmbiguous(i));
-  const target = pickTarget(candidates, ctx.rand, ctx.avoidKeys);
+  const target = pickAnswer(candidates, ctx);
   if (!target) return fail(`${ctx.exercise.id}: no listen_identify target`);
   const need = (ctx.level.options ?? 2) - 1;
   const legal = sameTypePool(ctx, target, new Set([target.id]));
@@ -124,7 +125,8 @@ function letterAtPosition(ctx: GenContext): GenResult {
     const letter = pickTarget(letters, ctx.rand, ctx.avoidKeys);
     if (!letter) return fail(`${ctx.exercise.id}: no letter target`);
     const correct = pool.filter((w) => lettersAtPosition(w, position).has(letter.id));
-    const answerWord = pickTarget(correct, ctx.rand, ctx.avoidKeys, (w) => `${letter.id}:${w.id}`);
+    // N2: rotate answer words (least-used / no consecutive); soft-avoid letter:word keys for R1.
+    const answerWord = pickAnswer(correct, ctx, (w) => w.id, ctx.avoidKeys);
     if (!answerWord) return fail(`${ctx.exercise.id}: no word with ${letter.id} at ${position}`);
     const need = (ctx.level.options ?? 2) - 1;
     const legal = letterPoolDistractors(ctx, pool, letter.id, position).filter((w) => w.id !== answerWord.id);
@@ -198,7 +200,7 @@ function sameItemFaces(ctx: GenContext): GenResult {
   if (items.length === 0) return fail(`${ctx.exercise.id}: no same_item_faces items`);
 
   if (ctx.exercise.schema === "select") {
-    const target = pickTarget(items, ctx.rand, ctx.avoidKeys);
+    const target = pickAnswer(items, ctx);
     if (!target) return fail(`${ctx.exercise.id}: no target`);
     const need = (ctx.level.options ?? 2) - 1;
     const legal = items.filter((i) => i.id !== target.id);
@@ -262,7 +264,7 @@ function numeralQuantity(ctx: GenContext): GenResult {
   const obj = pickTarget(objects, ctx.rand, ctx.avoidKeys) ?? objects[0]!;
 
   if (ctx.exercise.schema === "select") {
-    const target = pickTarget(nums, ctx.rand, ctx.avoidKeys);
+    const target = pickAnswer(nums, ctx);
     if (!target) return fail(`${ctx.exercise.id}: no number`);
     const need = (ctx.level.options ?? 2) - 1;
     const legal = nums.filter((n) => n.id !== target.id);
@@ -350,7 +352,7 @@ function categoryMembership(ctx: GenContext): GenResult {
   if (ctx.exercise.schema === "select") {
     const cat = cats[Math.floor(ctx.rand() * Math.max(cats.length, 1))] ?? "";
     const members = tagged(cat);
-    const target = pickTarget(members, ctx.rand, ctx.avoidKeys);
+    const target = pickAnswer(members, ctx);
     if (!target) return fail(`${ctx.exercise.id}: no category member`);
     const need = (ctx.level.options ?? 2) - 1;
     const legal = pool.filter((i) => i.id !== target.id && !(i.tags ?? []).includes(cat) && i.attrs["category"] !== cat);
@@ -414,7 +416,7 @@ function oddOneOut(ctx: GenContext): GenResult {
   const outCat = pool.filter((i) => !((i.tags ?? []).includes(cat) || i.attrs["category"] === cat));
   if (inCat.length < 3 || outCat.length < 1) return fail(`${ctx.exercise.id}: odd_one_out pool short`);
   const three = pickN(inCat, 3, ctx.rand);
-  const odd = pickTarget(outCat, ctx.rand, ctx.avoidKeys)!;
+  const odd = pickAnswer(outCat, ctx)!;
   const options = shuffle([...three, odd], ctx.rand).map((it) => ref(it.id, "image"));
   return {
     ok: true,
@@ -491,6 +493,7 @@ function patternGen(ctx: GenContext): GenResult {
 function missingLetter(ctx: GenContext): GenResult {
   const pool = wordPool(ctx);
   const position = (params(ctx)["position"] as LetterPosition) ?? "initial";
+  // Answer is the missing letter; rotate the carrier word via least-used answer letter after pick.
   const word = pickTarget(pool, ctx.rand, ctx.avoidKeys);
   if (!word) return fail(`${ctx.exercise.id}: no missing_letter word`);
   const lets = wordLetters(word);

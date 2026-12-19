@@ -110,27 +110,6 @@
         "tts_risky"
       ]
     },
-    "ar.letter.dal": {
-      "id": "ar.letter.dal",
-      "type": "letter",
-      "lang": "ar",
-      "stage_min": "kg1",
-      "audio": {
-        "name": "aud.ar.letter.dal.name"
-      },
-      "gender": "m",
-      "attrs": {
-        "glyph": "د",
-        "forms": {
-          "isolated": "د",
-          "initial": "د",
-          "medial": "ـد",
-          "final": "ـد"
-        },
-        "connects_left": false
-      },
-      "similar": []
-    },
     "ar.letter.alif": {
       "id": "ar.letter.alif",
       "type": "letter",
@@ -149,6 +128,26 @@
           "final": "ـا"
         },
         "connects_left": false
+      }
+    },
+    "ar.letter.kaf": {
+      "id": "ar.letter.kaf",
+      "type": "letter",
+      "lang": "ar",
+      "stage_min": "kg1",
+      "audio": {
+        "name": "aud.ar.letter.kaf.name"
+      },
+      "gender": "m",
+      "attrs": {
+        "glyph": "ك",
+        "forms": {
+          "isolated": "ك",
+          "initial": "كـ",
+          "medial": "ـكـ",
+          "final": "ـك"
+        },
+        "connects_left": true
       }
     },
     "ar.letter.tha": {
@@ -175,26 +174,6 @@
         "ar.letter.ta",
         "ar.letter.nun"
       ]
-    },
-    "ar.letter.kaf": {
-      "id": "ar.letter.kaf",
-      "type": "letter",
-      "lang": "ar",
-      "stage_min": "kg1",
-      "audio": {
-        "name": "aud.ar.letter.kaf.name"
-      },
-      "gender": "m",
-      "attrs": {
-        "glyph": "ك",
-        "forms": {
-          "isolated": "ك",
-          "initial": "كـ",
-          "medial": "ـكـ",
-          "final": "ـك"
-        },
-        "connects_left": true
-      }
     },
     "ar.letter.qaf": {
       "id": "ar.letter.qaf",
@@ -311,50 +290,26 @@
         "connects_left": false
       }
     },
-    "ar.letter.ain": {
-      "id": "ar.letter.ain",
+    "ar.letter.dal": {
+      "id": "ar.letter.dal",
       "type": "letter",
       "lang": "ar",
       "stage_min": "kg1",
       "audio": {
-        "name": "aud.ar.letter.ain.name"
+        "name": "aud.ar.letter.dal.name"
       },
       "gender": "m",
       "attrs": {
-        "glyph": "ع",
+        "glyph": "د",
         "forms": {
-          "isolated": "ع",
-          "initial": "عـ",
-          "medial": "ـعـ",
-          "final": "ـع"
+          "isolated": "د",
+          "initial": "د",
+          "medial": "ـد",
+          "final": "ـد"
         },
-        "connects_left": true
+        "connects_left": false
       },
       "similar": []
-    },
-    "ar.letter.kha": {
-      "id": "ar.letter.kha",
-      "type": "letter",
-      "lang": "ar",
-      "stage_min": "kg1",
-      "audio": {
-        "name": "aud.ar.letter.kha.name"
-      },
-      "gender": "m",
-      "attrs": {
-        "glyph": "خ",
-        "forms": {
-          "isolated": "خ",
-          "initial": "خـ",
-          "medial": "ـخـ",
-          "final": "ـخ"
-        },
-        "connects_left": true
-      },
-      "similar": [
-        "ar.letter.jim",
-        "ar.letter.hha"
-      ]
     },
     "ar.letter.shin": {
       "id": "ar.letter.shin",
@@ -421,27 +376,6 @@
         },
         "connects_left": true
       }
-    },
-    "ar.letter.ra": {
-      "id": "ar.letter.ra",
-      "type": "letter",
-      "lang": "ar",
-      "stage_min": "kg1",
-      "audio": {
-        "name": "aud.ar.letter.ra.name"
-      },
-      "gender": "m",
-      "attrs": {
-        "glyph": "ر",
-        "forms": {
-          "isolated": "ر",
-          "initial": "ر",
-          "medial": "ـر",
-          "final": "ـر"
-        },
-        "connects_left": false
-      },
-      "similar": []
     }
   },
   "assets": [
@@ -510,14 +444,6 @@
       "text": "نون"
     },
     {
-      "id": "aud.ar.letter.dal.name",
-      "kind": "audio",
-      "url": null,
-      "sha256": null,
-      "bytes": 0,
-      "text": "دال"
-    },
-    {
       "id": "aud.ar.letter.alif.name",
       "kind": "audio",
       "url": null,
@@ -526,20 +452,20 @@
       "text": "ألِف"
     },
     {
-      "id": "aud.ar.letter.tha.name",
-      "kind": "audio",
-      "url": null,
-      "sha256": null,
-      "bytes": 0,
-      "text": "ثاء"
-    },
-    {
       "id": "aud.ar.letter.kaf.name",
       "kind": "audio",
       "url": null,
       "sha256": null,
       "bytes": 0,
       "text": "كاف"
+    },
+    {
+      "id": "aud.ar.letter.tha.name",
+      "kind": "audio",
+      "url": null,
+      "sha256": null,
+      "bytes": 0,
+      "text": "ثاء"
     },
     {
       "id": "aud.ar.letter.qaf.name",
@@ -582,20 +508,12 @@
       "text": "تاء مربوطة"
     },
     {
-      "id": "aud.ar.letter.ain.name",
+      "id": "aud.ar.letter.dal.name",
       "kind": "audio",
       "url": null,
       "sha256": null,
       "bytes": 0,
-      "text": "عين"
-    },
-    {
-      "id": "aud.ar.letter.kha.name",
-      "kind": "audio",
-      "url": null,
-      "sha256": null,
-      "bytes": 0,
-      "text": "خاء"
+      "text": "دال"
     },
     {
       "id": "aud.ar.letter.shin.name",
@@ -620,14 +538,6 @@
       "sha256": null,
       "bytes": 0,
       "text": "ميم"
-    },
-    {
-      "id": "aud.ar.letter.ra.name",
-      "kind": "audio",
-      "url": null,
-      "sha256": null,
-      "bytes": 0,
-      "text": "راء"
     },
     {
       "id": "aud.fb.correct_1",
@@ -688,7 +598,7 @@
           "task_id": "89fa3b79-86fa-487f-88cf-0f000db9b007",
           "exercise_id": "ex.ar.group1.sound.pair.01",
           "skill": "AR.LETTER.GROUP1.SOUND",
-          "level": 2,
+          "level": 1,
           "schema": "pair",
           "mechanic": "memory_cards",
           "alt_mechanics": [
@@ -723,16 +633,6 @@
                   "item": "ar.letter.ta",
                   "face": "audio.sound"
                 }
-              },
-              {
-                "a": {
-                  "item": "ar.letter.nun",
-                  "face": "glyph"
-                },
-                "b": {
-                  "item": "ar.letter.nun",
-                  "face": "audio.sound"
-                }
               }
             ],
             "extra_b": []
@@ -742,13 +642,13 @@
           "task_id": "4e064086-4d06-44c0-8530-03007e751f00",
           "exercise_id": "ex.ar.group1.sound.pair.01",
           "skill": "AR.LETTER.GROUP1.SOUND",
-          "level": 3,
+          "level": 2,
           "schema": "pair",
           "mechanic": "memory_cards",
           "alt_mechanics": [
             "drag_match"
           ],
-          "hint": "after_2_errors",
+          "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
             "audio": [
@@ -857,7 +757,7 @@
           "task_id": "e78daef3-e88d-4e98-8ea8-0f001e753000",
           "exercise_id": "ex.ar.group1.sound.select.01",
           "skill": "AR.LETTER.GROUP1.SOUND",
-          "level": 2,
+          "level": 1,
           "schema": "select",
           "mechanic": "listen_pick",
           "alt_mechanics": [
@@ -879,10 +779,6 @@
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.dal",
-                "face": "glyph"
-              },
-              {
                 "item": "ar.letter.alif",
                 "face": "glyph"
               }
@@ -896,13 +792,13 @@
           "task_id": "642594e2-6325-4622-8612-070007ad3000",
           "exercise_id": "ex.ar.group1.sound.select.01",
           "skill": "AR.LETTER.GROUP1.SOUND",
-          "level": 3,
+          "level": 2,
           "schema": "select",
           "mechanic": "listen_pick",
           "alt_mechanics": [
             "basket_drop"
           ],
-          "hint": "after_2_errors",
+          "hint": "after_1_error",
           "timer_s": null,
           "prompt": {
             "audio": [
@@ -914,19 +810,15 @@
           "task": {
             "options": [
               {
+                "item": "ar.letter.kaf",
+                "face": "glyph"
+              },
+              {
                 "item": "ar.letter.ba",
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.ta",
-                "face": "glyph"
-              },
-              {
                 "item": "ar.letter.nun",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.tha",
                 "face": "glyph"
               }
             ],
@@ -1509,7 +1401,7 @@
           "prompt": {
             "audio": [
               "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ba.sound"
+              "aud.ar.letter.ta.sound"
             ],
             "show": []
           },
@@ -1520,7 +1412,7 @@
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.ba",
+                "item": "ar.letter.ta",
                 "face": "glyph"
               },
               {
@@ -1533,7 +1425,7 @@
               }
             ],
             "answer": [
-              "ar.letter.ba"
+              "ar.letter.ta"
             ]
           }
         },
@@ -1552,7 +1444,7 @@
           "prompt": {
             "audio": [
               "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ba.sound"
+              "aud.ar.letter.ta.sound"
             ],
             "show": []
           },
@@ -1563,7 +1455,7 @@
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.ta",
+                "item": "ar.letter.ba",
                 "face": "glyph"
               },
               {
@@ -1571,12 +1463,12 @@
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.ba",
+                "item": "ar.letter.ta",
                 "face": "glyph"
               }
             ],
             "answer": [
-              "ar.letter.ba"
+              "ar.letter.ta"
             ]
           }
         }
@@ -1853,14 +1745,14 @@
           "prompt": {
             "audio": [
               "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ta.sound"
+              "aud.ar.letter.ba.sound"
             ],
             "show": []
           },
           "task": {
             "options": [
               {
-                "item": "ar.letter.ba",
+                "item": "ar.letter.ta",
                 "face": "glyph"
               },
               {
@@ -1872,12 +1764,12 @@
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.ta",
+                "item": "ar.letter.ba",
                 "face": "glyph"
               }
             ],
             "answer": [
-              "ar.letter.ta"
+              "ar.letter.ba"
             ]
           }
         }
@@ -2072,18 +1964,18 @@
           "prompt": {
             "audio": [
               "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.nun.sound"
+              "aud.ar.letter.ta.sound"
             ],
             "show": []
           },
           "task": {
             "options": [
               {
-                "item": "ar.letter.tha",
+                "item": "ar.letter.jim",
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.nun",
+                "item": "ar.letter.ta",
                 "face": "glyph"
               },
               {
@@ -2092,7 +1984,7 @@
               }
             ],
             "answer": [
-              "ar.letter.nun"
+              "ar.letter.ta"
             ]
           }
         },
@@ -2154,14 +2046,14 @@
           "prompt": {
             "audio": [
               "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ta.sound"
+              "aud.ar.letter.ba.sound"
             ],
             "show": []
           },
           "task": {
             "options": [
               {
-                "item": "ar.letter.ta",
+                "item": "ar.letter.ba",
                 "face": "glyph"
               },
               {
@@ -2169,7 +2061,7 @@
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.ba",
+                "item": "ar.letter.ta",
                 "face": "glyph"
               },
               {
@@ -2178,7 +2070,7 @@
               }
             ],
             "answer": [
-              "ar.letter.ta"
+              "ar.letter.ba"
             ]
           }
         }
@@ -2373,27 +2265,27 @@
           "prompt": {
             "audio": [
               "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.nun.sound"
+              "aud.ar.letter.ta.sound"
             ],
             "show": []
           },
           "task": {
             "options": [
               {
-                "item": "ar.letter.ain",
+                "item": "ar.letter.fa",
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.kha",
+                "item": "ar.letter.dal",
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.nun",
+                "item": "ar.letter.ta",
                 "face": "glyph"
               }
             ],
             "answer": [
-              "ar.letter.nun"
+              "ar.letter.ta"
             ]
           }
         },
@@ -2412,18 +2304,18 @@
           "prompt": {
             "audio": [
               "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.nun.sound"
+              "aud.ar.letter.ta.sound"
             ],
             "show": []
           },
           "task": {
             "options": [
               {
-                "item": "ar.letter.nun",
+                "item": "ar.letter.ta",
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.ta",
+                "item": "ar.letter.nun",
                 "face": "glyph"
               },
               {
@@ -2436,7 +2328,7 @@
               }
             ],
             "answer": [
-              "ar.letter.nun"
+              "ar.letter.ta"
             ]
           }
         },
@@ -2455,14 +2347,14 @@
           "prompt": {
             "audio": [
               "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ba.sound"
+              "aud.ar.letter.ta.sound"
             ],
             "show": []
           },
           "task": {
             "options": [
               {
-                "item": "ar.letter.ta",
+                "item": "ar.letter.ba",
                 "face": "glyph"
               },
               {
@@ -2470,7 +2362,7 @@
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.ba",
+                "item": "ar.letter.ta",
                 "face": "glyph"
               },
               {
@@ -2479,7 +2371,7 @@
               }
             ],
             "answer": [
-              "ar.letter.ba"
+              "ar.letter.ta"
             ]
           }
         }
@@ -2756,18 +2648,18 @@
           "prompt": {
             "audio": [
               "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ta.sound"
+              "aud.ar.letter.ba.sound"
             ],
             "show": []
           },
           "task": {
             "options": [
               {
-                "item": "ar.letter.ta",
+                "item": "ar.letter.ba",
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.ba",
+                "item": "ar.letter.ta",
                 "face": "glyph"
               },
               {
@@ -2780,7 +2672,7 @@
               }
             ],
             "answer": [
-              "ar.letter.ta"
+              "ar.letter.ba"
             ]
           }
         }
@@ -3315,7 +3207,7 @@
           "prompt": {
             "audio": [
               "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ba.sound"
+              "aud.ar.letter.ta.sound"
             ],
             "show": []
           },
@@ -3330,16 +3222,16 @@
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.ba",
+                "item": "ar.letter.ta",
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.ta",
+                "item": "ar.letter.ba",
                 "face": "glyph"
               }
             ],
             "answer": [
-              "ar.letter.ba"
+              "ar.letter.ta"
             ]
           }
         },
@@ -3358,18 +3250,18 @@
           "prompt": {
             "audio": [
               "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ba.sound"
+              "aud.ar.letter.ta.sound"
             ],
             "show": []
           },
           "task": {
             "options": [
               {
-                "item": "ar.letter.ta",
+                "item": "ar.letter.ba",
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.ba",
+                "item": "ar.letter.ta",
                 "face": "glyph"
               },
               {
@@ -3382,7 +3274,7 @@
               }
             ],
             "answer": [
-              "ar.letter.ba"
+              "ar.letter.ta"
             ]
           }
         }
@@ -3616,18 +3508,18 @@
           "prompt": {
             "audio": [
               "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ta.sound"
+              "aud.ar.letter.ba.sound"
             ],
             "show": []
           },
           "task": {
             "options": [
               {
-                "item": "ar.letter.ba",
+                "item": "ar.letter.ta",
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.ta",
+                "item": "ar.letter.ba",
                 "face": "glyph"
               },
               {
@@ -3640,7 +3532,7 @@
               }
             ],
             "answer": [
-              "ar.letter.ta"
+              "ar.letter.ba"
             ]
           }
         },
@@ -3878,7 +3770,7 @@
           "prompt": {
             "audio": [
               "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ba.sound"
+              "aud.ar.letter.ta.sound"
             ],
             "show": []
           },
@@ -3889,7 +3781,7 @@
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.ba",
+                "item": "ar.letter.ta",
                 "face": "glyph"
               },
               {
@@ -3898,12 +3790,55 @@
               }
             ],
             "answer": [
-              "ar.letter.ba"
+              "ar.letter.ta"
             ]
           }
         },
         "normal": {
           "task_id": "45e5e7b1-42e5-443e-848e-07000549b000",
+          "exercise_id": "ex.ar.group1.sound.select.01",
+          "skill": "AR.LETTER.GROUP1.SOUND",
+          "level": 3,
+          "schema": "select",
+          "mechanic": "listen_pick",
+          "alt_mechanics": [
+            "basket_drop"
+          ],
+          "hint": "after_2_errors",
+          "timer_s": null,
+          "prompt": {
+            "audio": [
+              "aud.prompt.ar.which_letter_sound",
+              "aud.ar.letter.nun.sound"
+            ],
+            "show": []
+          },
+          "task": {
+            "options": [
+              {
+                "item": "ar.letter.nun",
+                "face": "glyph"
+              },
+              {
+                "item": "ar.letter.ya",
+                "face": "glyph"
+              },
+              {
+                "item": "ar.letter.ta",
+                "face": "glyph"
+              },
+              {
+                "item": "ar.letter.ba",
+                "face": "glyph"
+              }
+            ],
+            "answer": [
+              "ar.letter.nun"
+            ]
+          }
+        },
+        "harder": {
+          "task_id": "e22f6bb4-e52f-4e42-8df2-07001bd93b00",
           "exercise_id": "ex.ar.group1.sound.select.01",
           "skill": "AR.LETTER.GROUP1.SOUND",
           "level": 3,
@@ -3924,50 +3859,7 @@
           "task": {
             "options": [
               {
-                "item": "ar.letter.ta",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.tha",
-                "face": "glyph"
-              },
-              {
-                "item": "ar.letter.nun",
-                "face": "glyph"
-              },
-              {
                 "item": "ar.letter.ba",
-                "face": "glyph"
-              }
-            ],
-            "answer": [
-              "ar.letter.ta"
-            ]
-          }
-        },
-        "harder": {
-          "task_id": "e22f6bb4-e52f-4e42-8df2-07001bd93b00",
-          "exercise_id": "ex.ar.group1.sound.select.01",
-          "skill": "AR.LETTER.GROUP1.SOUND",
-          "level": 3,
-          "schema": "select",
-          "mechanic": "listen_pick",
-          "alt_mechanics": [
-            "basket_drop"
-          ],
-          "hint": "after_2_errors",
-          "timer_s": null,
-          "prompt": {
-            "audio": [
-              "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.ba.sound"
-            ],
-            "show": []
-          },
-          "task": {
-            "options": [
-              {
-                "item": "ar.letter.ta",
                 "face": "glyph"
               },
               {
@@ -3979,12 +3871,12 @@
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.ba",
+                "item": "ar.letter.ta",
                 "face": "glyph"
               }
             ],
             "answer": [
-              "ar.letter.ba"
+              "ar.letter.ta"
             ]
           }
         }
@@ -4179,27 +4071,27 @@
           "prompt": {
             "audio": [
               "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.nun.sound"
+              "aud.ar.letter.ta.sound"
             ],
             "show": []
           },
           "task": {
             "options": [
               {
-                "item": "ar.letter.ra",
+                "item": "ar.letter.sin",
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.kha",
+                "item": "ar.letter.dal",
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.nun",
+                "item": "ar.letter.ta",
                 "face": "glyph"
               }
             ],
             "answer": [
-              "ar.letter.nun"
+              "ar.letter.ta"
             ]
           }
         },
@@ -4261,18 +4153,18 @@
           "prompt": {
             "audio": [
               "aud.prompt.ar.which_letter_sound",
-              "aud.ar.letter.nun.sound"
+              "aud.ar.letter.ta.sound"
             ],
             "show": []
           },
           "task": {
             "options": [
               {
-                "item": "ar.letter.ba",
+                "item": "ar.letter.ta",
                 "face": "glyph"
               },
               {
-                "item": "ar.letter.ta",
+                "item": "ar.letter.ba",
                 "face": "glyph"
               },
               {
@@ -4285,7 +4177,7 @@
               }
             ],
             "answer": [
-              "ar.letter.nun"
+              "ar.letter.ta"
             ]
           }
         }

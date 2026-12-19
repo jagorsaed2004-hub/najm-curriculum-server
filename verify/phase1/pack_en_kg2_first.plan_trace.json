@@ -97,7 +97,7 @@
       "exercise_id": "ex.en.case.select.01",
       "schema": "select",
       "mechanic": "listen_pick",
-      "target": "en.letter.e",
+      "target": "en.letter.f",
       "rejected": []
     },
     {
@@ -117,7 +117,7 @@
       "exercise_id": "ex.en.case.select.01",
       "schema": "select",
       "mechanic": "basket_drop",
-      "target": "en.letter.b",
+      "target": "en.letter.a",
       "rejected": []
     },
     {
@@ -197,7 +197,7 @@
       "exercise_id": "ex.en.case.select.01",
       "schema": "select",
       "mechanic": "basket_drop",
-      "target": "en.letter.f",
+      "target": "en.letter.d",
       "rejected": []
     },
     {
@@ -237,7 +237,7 @@
       "exercise_id": "ex.en.case.select.01",
       "schema": "select",
       "mechanic": "basket_drop",
-      "target": "en.letter.d",
+      "target": "en.letter.c",
       "rejected": []
     }
   ],

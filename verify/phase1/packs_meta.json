@@ -1,5 +1,23 @@
 {
-  "generated_at": "2026-12-19T02:29:34.102Z",
+  "generated_at": "2026-12-19T02:47:31.634Z",
   "content_version": "0.2.0",
-  "capabilities": "REFERENCE/PHASE1 (5 mechanics)"
+  "capabilities": "REFERENCE (5 mechanics) / PHASE1 for en",
+  "seeds": {
+    "pack_kg2_first": 1,
+    "pack_kg2_prefetch": 2,
+    "pack_kg2_level3": 3,
+    "pack_kg1_first": 1,
+    "pack_en_kg2_first": 1,
+    "pack_kg2_after_group1": 12345
+  },
+  "after_group1_new_skills": [
+    "AR.LETTER.BA.INITIAL",
+    "AR.LETTER.TA.INITIAL"
+  ],
+  "after_group1_logs": [
+    {
+      "code": "new_skill_cap_overridden",
+      "reason": "repetition_cap"
+    }
+  ]
 }

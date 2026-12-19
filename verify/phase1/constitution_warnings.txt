@@ -1,6 +1,6 @@
-ar_kg_demo:
+ar_kg_demo: 7 skills, 47 items, 17 exercises, 67 audio, 20 images
+PASS
+WARNINGS:
 W_SKILL_ONE_PLAYABLE_SCHEMA: AR.LETTER.BA.INITIAL reaches 1 playable schema(s) under reference mechanics (select)
 W_SKILL_ONE_PLAYABLE_SCHEMA: AR.LETTER.TA.INITIAL reaches 1 playable schema(s) under reference mechanics (select)
 W_SKILL_ONE_PLAYABLE_SCHEMA: AR.LETTER.NUN.INITIAL reaches 1 playable schema(s) under reference mechanics (select)
-
-en_case_demo:

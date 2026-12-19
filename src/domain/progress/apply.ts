@@ -11,6 +11,8 @@ export interface ProgressSnapshot {
       practiceDays: string[];
       mastered: boolean;
       firstPractisedAt: string | null;
+      /** Consecutive first-try slots since last level change (F1). */
+      firstTryStreak: number;
     }
   >;
   planetLight: Record<string, number>;
@@ -42,8 +44,19 @@ function skillRow(snap: ProgressSnapshot, code: string) {
       practiceDays: [],
       mastered: false,
       firstPractisedAt: null,
+      firstTryStreak: 0,
     }
   );
+}
+
+/** Highest exercise level defined for a skill in the package. */
+export function skillMaxExerciseLevel(pkg: LoadedPackage, skillCode: string): number {
+  const exs = pkg.exercisesBySkill.get(skillCode) ?? [];
+  let max = 1;
+  for (const ex of exs) {
+    for (const lv of ex.levels) max = Math.max(max, lv.level);
+  }
+  return max;
 }
 
 export function findTaskInPack(pack: LevelPack, taskId: string): ResolvedTask | null {
@@ -89,10 +102,25 @@ export function applySlotCompleted(
   const window = [...row.attemptsWindow, firstTry].slice(-10);
   row.attemptsWindow = window;
 
-  // Adaptive base level
-  const last3 = window.slice(-3);
-  if (last3.length === 3 && last3.every(Boolean)) row.level = Math.min(row.level + 1, 99);
-  if (errors >= 2) row.level = Math.max(1, row.level - 1);
+  // F1 adaptive base level: streak resets on every level change.
+  // +1 after 3 consecutive first-try slots; ≥2 errors → −1 and reset streak.
+  const maxL = skillMaxExerciseLevel(pkg, skillCode);
+  let streak = row.firstTryStreak ?? 0;
+  let level = row.level;
+  if (errors >= 2) {
+    level = Math.max(1, level - 1);
+    streak = 0;
+  } else if (firstTry) {
+    streak += 1;
+    if (streak >= 3) {
+      level = Math.min(maxL, level + 1);
+      streak = 0;
+    }
+  } else {
+    streak = 0;
+  }
+  row.level = Math.max(1, Math.min(maxL, level));
+  row.firstTryStreak = streak;
 
   const accuracy = window.length ? window.filter(Boolean).length / window.length : 0;
   const nowMastered =
@@ -138,6 +166,7 @@ export function toPlannerProgress(snap: ProgressSnapshot) {
       lastPractisedAt?: string;
       attemptsWindow?: boolean[];
       practiceDays?: string[];
+      firstTryStreak?: number;
     }
   > = {};
   for (const [code, row] of Object.entries(snap.skills)) {
@@ -149,6 +178,7 @@ export function toPlannerProgress(snap: ProgressSnapshot) {
       firstPractised: !!row.firstPractisedAt,
       attemptsWindow: row.attemptsWindow,
       practiceDays: row.practiceDays,
+      firstTryStreak: row.firstTryStreak,
       ...(last ? { lastPractisedAt: last } : {}),
     };
   }

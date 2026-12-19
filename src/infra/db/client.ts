@@ -80,6 +80,7 @@ CREATE TABLE IF NOT EXISTS skill_progress (
   level integer NOT NULL DEFAULT 1,
   attempts_window_json jsonb NOT NULL DEFAULT '[]'::jsonb,
   practice_days jsonb NOT NULL DEFAULT '[]'::jsonb,
+  first_try_streak integer NOT NULL DEFAULT 0,
   mastered_at timestamptz,
   first_practised_at timestamptz,
   PRIMARY KEY (child_id, skill)
@@ -113,8 +114,9 @@ CREATE TABLE IF NOT EXISTS qa_flags (
 export async function createDb(dataDir?: string): Promise<{ db: Db; client: PGlite }> {
   const client = dataDir ? new PGlite(dataDir) : new PGlite();
   await client.exec(DDL);
-  // Idempotent migration for plan traces (server-side only; never in pack JSON).
+  // Idempotent migrations.
   await client.exec(`ALTER TABLE level_packs ADD COLUMN IF NOT EXISTS plan_trace_json jsonb;`);
+  await client.exec(`ALTER TABLE skill_progress ADD COLUMN IF NOT EXISTS first_try_streak integer NOT NULL DEFAULT 0;`);
   const db = drizzle(client, { schema });
   return { db, client };
 }

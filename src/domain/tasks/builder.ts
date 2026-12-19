@@ -13,6 +13,8 @@ export interface BuildInput {
   mechanic?: string;
   altMechanics?: string[];
   avoidKeys?: Set<string>;
+  answerUsage?: Map<string, number>;
+  banAnswers?: Set<string>;
 }
 
 export interface BuildOk {
@@ -95,8 +97,11 @@ export function buildTask(input: BuildInput): BuildResult {
     stage: skill.stage,
     seed: input.seed,
     rand,
+    ...(input.avoidKeys ? { avoidKeys: input.avoidKeys } : {}),
+    ...(input.answerUsage ? { answerUsage: input.answerUsage } : {}),
+    ...(input.banAnswers ? { banAnswers: input.banAnswers } : {}),
   };
-  const gen: GenResult = generate(input.avoidKeys ? { ...genCtx, avoidKeys: input.avoidKeys } : genCtx);
+  const gen: GenResult = generate(genCtx);
   if (!gen.ok) return gen;
   const prompt = resolvePrompt(input.exercise, gen.target, gen.countItem, gen.show);
   const referenced = new Set(gen.referenced);

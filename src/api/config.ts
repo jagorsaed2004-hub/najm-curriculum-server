@@ -15,6 +15,7 @@ export const DEFAULT_REMOTE_CONFIG = {
   planner: {
     max_slots_same_target: 8,
     max_new_skills_per_level: 1,
+    max_new_skills_hard: 2,
     max_same_mechanic_run: 3,
     max_mechanic_share: 0.5,
     min_schemas: 2,

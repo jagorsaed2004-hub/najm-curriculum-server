@@ -40,6 +40,10 @@ export interface GenContext {
   rand: () => number;
   /** Prefer targets whose key is not in this set (planner variety). */
   avoidKeys?: Set<string>;
+  /** Per-answer usage counts in this level (N2 — least-used preference). */
+  answerUsage?: Map<string, number>;
+  /** Ban these answer item IDs for this slot (consecutive repeat). */
+  banAnswers?: Set<string>;
 }
 
 export function fail(message: string): GenResult {
@@ -89,13 +93,42 @@ export function pickTarget<T extends { id: string }>(
   rand: () => number,
   avoid?: Set<string>,
   keyOf: (c: T) => string = (c) => c.id,
+  usage?: Map<string, number>,
 ): T | undefined {
   if (candidates.length === 0) return undefined;
+  let pool = candidates;
   if (avoid && avoid.size > 0) {
     const fresh = candidates.filter((c) => !avoid.has(keyOf(c)));
-    if (fresh.length > 0) return fresh[Math.floor(rand() * fresh.length)];
+    if (fresh.length > 0) pool = fresh;
   }
-  return candidates[Math.floor(rand() * candidates.length)];
+  if (usage && pool.length > 0) {
+    // Prefer least-used keys; ties broken by seed (rand among the least).
+    let minU = Infinity;
+    for (const c of pool) minU = Math.min(minU, usage.get(keyOf(c)) ?? 0);
+    const least = pool.filter((c) => (usage.get(keyOf(c)) ?? 0) === minU);
+    return least[Math.floor(rand() * least.length)];
+  }
+  return pool[Math.floor(rand() * pool.length)];
+}
+
+/**
+ * N2 answer pick: hard-ban consecutive answer when pool ≥ 2; prefer least-used.
+ * Soft avoidKeys still apply when provided.
+ */
+export function pickAnswer<T extends { id: string }>(
+  candidates: T[],
+  ctx: Pick<GenContext, "rand" | "answerUsage" | "banAnswers" | "avoidKeys">,
+  keyOf: (c: T) => string = (c) => c.id,
+  softAvoid?: Set<string>,
+): T | undefined {
+  if (candidates.length === 0) return undefined;
+  let pool = candidates;
+  if (ctx.banAnswers && ctx.banAnswers.size > 0 && candidates.length >= 2) {
+    const fresh = candidates.filter((c) => !ctx.banAnswers!.has(keyOf(c)));
+    if (fresh.length > 0) pool = fresh;
+  }
+  const avoid = softAvoid ?? ctx.avoidKeys;
+  return pickTarget(pool, ctx.rand, avoid, keyOf, ctx.answerUsage);
 }
 
 export function collectIds(refs: Array<ItemRef | null | undefined>): string[] {
