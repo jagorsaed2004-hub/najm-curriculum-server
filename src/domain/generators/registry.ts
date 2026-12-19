@@ -10,7 +10,7 @@ import {
 } from "../contracts/content.js";
 import type { ItemRef } from "../contracts/wire.js";
 import { pickN, shuffle } from "../rng.js";
-import { drawDistractors, drawStrict, filterBand } from "./distractors.js";
+import { drawDistractors, drawStrict } from "./distractors.js";
 import {
   bandOf,
   collectIds,
@@ -100,11 +100,8 @@ function listenIdentify(ctx: GenContext): GenResult {
   const need = (ctx.level.options ?? 2) - 1;
   const legal = sameTypePool(ctx, target, new Set([target.id]));
   const band = bandOf(ctx);
-  let drawn = drawDistractors(legal, target, need, band, ctx.rand, undefined, band !== "near");
-  if (!drawn || drawn.length < need) {
-    drawn = drawStrict(legal, need, ctx.rand);
-  }
-  if (!drawn || drawn.length < need) return fail(`${ctx.exercise.id}: not enough listen_identify distractors`);
+  const drawn = drawDistractors(legal, target, need, band, ctx.rand);
+  if (!drawn) return fail(`${ctx.exercise.id}: not enough listen_identify distractors`);
   const options = shuffle([target, ...drawn], ctx.rand).map((it) => ref(it.id, optionFace));
   return {
     ok: true,
@@ -132,16 +129,8 @@ function letterAtPosition(ctx: GenContext): GenResult {
     const need = (ctx.level.options ?? 2) - 1;
     const legal = letterPoolDistractors(ctx, pool, letter.id, position).filter((w) => w.id !== answerWord.id);
     const band = bandOf(ctx);
-    let drawn: Item[] | null;
-    if (band === "near") {
-      const near = legal.filter(nearLetterWord(letter, position));
-      drawn = drawStrict(near, need, ctx.rand);
-      if (!drawn) drawn = drawStrict(legal, need, ctx.rand);
-    } else {
-      drawn = drawDistractors(legal, answerWord, need, band, ctx.rand, undefined, true);
-      if (!drawn || drawn.length < need) drawn = drawStrict(legal, need, ctx.rand);
-    }
-    if (!drawn || drawn.length < need) return fail(`${ctx.exercise.id}: not enough letter distractors`);
+    const drawn = drawDistractors(legal, answerWord, need, band, ctx.rand, nearLetterWord(letter, position));
+    if (!drawn) return fail(`${ctx.exercise.id}: not enough letter distractors`);
     const optionFace: Face = "image";
     const options = shuffle([answerWord, ...drawn], ctx.rand).map((w) => ref(w.id, optionFace));
     return {
@@ -171,7 +160,7 @@ function letterAtPosition(ctx: GenContext): GenResult {
   const extra_b: ItemRef[] = [];
   if (extraN > 0) {
     const paired = new Set(chosenLetters.map((l) => l.id));
-    let legal = pool.filter((w) => {
+    const legal = pool.filter((w) => {
       if (usedWords.has(w.id)) return false;
       for (const lid of paired) {
         if (lettersAtPosition(w, position).has(lid)) return false;
@@ -180,11 +169,10 @@ function letterAtPosition(ctx: GenContext): GenResult {
       return true;
     });
     const band = bandOf(ctx);
-    if (band === "near") {
-      const near = legal.filter((w) => chosenLetters.some((L) => nearLetterWord(L, position)(w)));
-      if (near.length >= extraN) legal = near;
-    }
-    const drawn = drawStrict(legal, extraN, ctx.rand);
+    const anchor = chosenLetters[0]!;
+    const drawn = drawDistractors(legal, anchor, extraN, band, ctx.rand, (w) =>
+      chosenLetters.some((L) => nearLetterWord(L, position)(w)),
+    );
     if (!drawn) return fail(`${ctx.exercise.id}: not enough extra_b`);
     for (const w of drawn) extra_b.push(ref(w.id, "image"));
   }
@@ -215,9 +203,8 @@ function sameItemFaces(ctx: GenContext): GenResult {
     const need = (ctx.level.options ?? 2) - 1;
     const legal = items.filter((i) => i.id !== target.id);
     const band = bandOf(ctx);
-    let drawn = drawDistractors(legal, target, need, band, ctx.rand, undefined, band !== "near");
-    if (!drawn || drawn.length < need) drawn = drawStrict(legal, need, ctx.rand);
-    if (!drawn || drawn.length < need) return fail(`${ctx.exercise.id}: not enough face distractors`);
+    const drawn = drawDistractors(legal, target, need, band, ctx.rand);
+    if (!drawn) return fail(`${ctx.exercise.id}: not enough face distractors`);
     const options = shuffle([target, ...drawn], ctx.rand).map((it) => ref(it.id, faceB));
     return {
       ok: true,
@@ -237,13 +224,10 @@ function sameItemFaces(ctx: GenContext): GenResult {
   if (extraN > 0) {
     const rest = items.filter((it) => !chosen.some((c) => c.id === it.id));
     const band = bandOf(ctx);
-    let pool = rest;
-    if (band === "near") {
-      const nearIds = new Set(chosen.flatMap((c) => c.similar ?? []));
-      const near = rest.filter((it) => nearIds.has(it.id) || chosen.some((c) => (it.similar ?? []).includes(c.id)));
-      if (near.length >= extraN) pool = near;
-    }
-    const drawn = drawStrict(pool.length >= extraN ? pool : rest, extraN, ctx.rand);
+    const anchor = chosen[0]!;
+    const drawn = drawDistractors(rest, anchor, extraN, band, ctx.rand, (it) =>
+      chosen.some((c) => (c.similar ?? []).includes(it.id) || (it.similar ?? []).includes(c.id)),
+    );
     if (!drawn) return fail(`${ctx.exercise.id}: not enough extra_b faces`);
     for (const it of drawn) extra_b.push(ref(it.id, faceB));
   }
@@ -523,16 +507,8 @@ function missingLetter(ctx: GenContext): GenResult {
     (i) => i.type === "letter" && i.id !== answerId && !isAmbiguous(i) && stageAtMost(i.stage_min, ctx.skill.stage),
   );
   const band = bandOf(ctx);
-  let drawn: Item[] | null;
-  if (band === "near") {
-    const similar = new Set(answer.similar ?? []);
-    const near = legal.filter((l) => similar.has(l.id));
-    drawn = near.length >= need ? drawStrict(near, need, ctx.rand) : drawStrict(legal, need, ctx.rand);
-  } else {
-    drawn = drawDistractors(legal, answer, need, band, ctx.rand, undefined, true);
-    if (!drawn || drawn.length < need) drawn = drawStrict(legal, need, ctx.rand);
-  }
-  if (!drawn || drawn.length < need) return fail(`${ctx.exercise.id}: missing_letter distractors short`);
+  const drawn = drawDistractors(legal, answer, need, band, ctx.rand);
+  if (!drawn) return fail(`${ctx.exercise.id}: missing_letter distractors short`);
   const options = shuffle([answer, ...drawn], ctx.rand).map((it) => ref(it.id, "glyph"));
   return {
     ok: true,
@@ -596,4 +572,4 @@ export function generate(ctx: GenContext): GenResult {
   return fn(ctx);
 }
 
-export { filterBand, numberValue };
+export { numberValue };

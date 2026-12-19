@@ -20,6 +20,8 @@ import {
   letterGlyph,
   stageIndex,
 } from "../contracts/content.js";
+import { indexPackage } from "./loader.js";
+import { buildTask } from "../tasks/builder.js";
 
 export interface ValidationResult {
   ok: boolean;
@@ -283,6 +285,28 @@ export function validatePackage(files: PackageFiles): ValidationResult {
   }
   for (const f of ["correct_1", "correct_2", "correct_3", "try_again_1", "try_again_2", "hint"]) {
     if (!A.has(`aud.fb.${f}`)) E(`missing shared line aud.fb.${f}`);
+  }
+
+  // v1.1: report any exercise level the package cannot fill, after safety filters.
+  if (errs.length === 0) {
+    try {
+      const pkg = indexPackage(files);
+      for (const ex of exs) {
+        if (!S.has(ex.skill)) continue;
+        for (const lv of ex.levels ?? []) {
+          const built = buildTask({
+            pkg,
+            exercise: ex,
+            level: lv.level,
+            seed: 1,
+            taskId: "validate",
+          });
+          if (!built.ok) E(`${ex.id} L${lv.level}: cannot fill task`);
+        }
+      }
+    } catch {
+      E("cannot fill task");
+    }
   }
 
   const summary = `${man.curriculum_id}: ${skills.length} skills, ${items.length} items, ${exs.length} exercises, ${aud.length} audio, ${img.length} images`;

@@ -2,6 +2,12 @@ import type { DistractorBand, Item } from "../contracts/content.js";
 import { pickN, shuffle } from "../rng.js";
 import { sameGroup } from "./types.js";
 
+const WIDEN: Record<DistractorBand, DistractorBand[]> = {
+  near: ["near", "mid", "far"],
+  mid: ["mid", "far"],
+  far: ["far"],
+};
+
 export function filterBand(
   pool: Item[],
   target: Item,
@@ -18,9 +24,9 @@ export function filterBand(
 }
 
 /**
- * Draw `need` distractors. Prefer the requested band; if the band is short,
- * fill from the remaining legal pool (far). Never include `exclude` ids.
- * For `near`, do not widen — caller decides whether a short near pool is fatal.
+ * Constitution v1.1: fill from the requested band, then widen one step at a time
+ * (near → mid → far). `legal` must already enforce the safety rules; widening
+ * never adds items outside that pool. Returns null if still short.
  */
 export function drawDistractors(
   legal: Item[],
@@ -29,34 +35,25 @@ export function drawDistractors(
   band: DistractorBand,
   rand: () => number,
   nearPred?: (cand: Item) => boolean,
-  widen = true,
 ): Item[] | null {
-  const preferred = filterBand(legal, target, band, nearPred);
+  if (need <= 0) return [];
   const chosen: Item[] = [];
   const used = new Set<string>();
-  const take = (src: Item[]) => {
-    for (const it of shuffle(src, rand)) {
+  for (const step of WIDEN[band]) {
+    if (chosen.length >= need) break;
+    const bucket = filterBand(legal, target, step, nearPred);
+    for (const it of shuffle(bucket, rand)) {
       if (chosen.length >= need) break;
       if (used.has(it.id)) continue;
       used.add(it.id);
       chosen.push(it);
     }
-  };
-  take(preferred);
-  if (chosen.length < need && widen && band !== "far") {
-    take(legal);
   }
-  if (chosen.length < need && widen && band === "near") {
-    take(legal);
-  }
-  return chosen.length >= need ? chosen.slice(0, need) : chosen.length >= need ? chosen : preferred.length >= need ? pickN(preferred, need, rand) : null;
+  return chosen.length >= need ? chosen : null;
 }
 
-export function drawStrict(
-  legal: Item[],
-  need: number,
-  rand: () => number,
-): Item[] | null {
+export function drawStrict(legal: Item[], need: number, rand: () => number): Item[] | null {
+  if (need <= 0) return [];
   if (legal.length < need) return null;
   return pickN(legal, need, rand);
 }

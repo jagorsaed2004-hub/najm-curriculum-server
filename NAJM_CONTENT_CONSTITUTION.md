@@ -1,4 +1,4 @@
-# Najm Content Constitution — v1.0
+# Najm Content Constitution — v1.1
 
 > The fixed rulebook for turning **any curriculum** into a Najm content package.
 > Give this file + a curriculum to an AI. It produces the package. A second AI reviews it.
@@ -194,6 +194,31 @@ A generator turns items into resolved tasks. You pick one per exercise and give 
   by you: the engine always draws them from the whole package (same `type`, item's `stage_min` ≤ skill stage,
   not `ambiguous`) using the level's `distractors` rule.
 - `letter_at_position` with `initial` → `letters[0]`; `final` → last letter; `medial` → any index except first and last. Words flagged `ambiguous` are never used.
+
+**What `$target` is and what the answer is, per generator** (v1.1 clarification):
+
+| Generator | `$target` (used by prompt placeholders) | Options / B side | Answer |
+|---|---|---|---|
+| `listen_identify` | the target item | items of the same type, shown as `option_face` | target item ID |
+| `letter_at_position` (select) | the **letter** (prompt plays its sound/name) | **word** images | ID(s) of the word(s) with that letter at that position |
+| `letter_at_position` (pair) | – | a = letter (`glyph.<position>`), b = word image | the listed pairs |
+| `same_item_faces` (select) | the target item (shown/played as `face_a`) | items shown as `face_b` | target item ID |
+| `same_item_faces` (pair) | – | a = item `face_a`, b = same item `face_b` | the listed pairs |
+| `numeral_quantity` | the number (select) | `numeral` ↔ `quantity` | number item ID / listed pairs |
+| `count_to` | `$count` = the number to make | – | count == number value |
+| `missing_letter` | the **word** (prompt plays its name; image goes in `prompt.show`) | **letters** | the missing letter's ID |
+| `odd_one_out` | – | 4 items | the one outside the category |
+| `category_membership` | – | items + 2–3 bins | each item's own bin |
+| `sequence` | – | shuffled items | the correct order |
+| `pattern` | – | sequence with a gap + options | the unit item that continues the pattern |
+| `trace_glyph` | the item being traced | – | trace score ≥ threshold |
+
+**When the distractor pool is too small** (v1.1 clarification):
+1. Fill from the requested similarity first, then widen one step at a time: `near` → `mid` → `far`.
+2. **Never relax** the safety rules to fill a task: "never satisfies the relation", ambiguous exclusion, stage filter, and the
+   "no target letter anywhere before kg2 level 3" rule always hold.
+3. Still not enough → the generator returns a typed error for that level (the planner picks another exercise or level).
+   The validator reports any exercise level that can't be filled with the package's own items, so this is caught at upload time.
 - A distractor must never satisfy the correctness relation (e.g. a "starts with ب" distractor must not start with ب).
 - For `prek` and `kg1`, distractor words must not contain the target letter **anywhere**. From `kg2` level 3, they may contain it elsewhere.
 
