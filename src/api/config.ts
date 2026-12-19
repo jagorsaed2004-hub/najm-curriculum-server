@@ -7,6 +7,14 @@ export const DEFAULT_REMOTE_CONFIG = {
   min_app_version: "1.0.0",
   flags: {},
   practice_timezone: "Africa/Cairo",
+  planner: {
+    max_slots_same_target: 8,
+    max_new_skills_per_level: 1,
+    max_same_mechanic_run: 3,
+    max_mechanic_share: 0.5,
+    min_schemas: 2,
+    min_new_skill_block: 4,
+  },
 };
 
 export const DEFAULT_PARENT_SETTINGS = {

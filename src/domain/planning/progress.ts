@@ -6,6 +6,9 @@ export interface SkillProgress {
   attempts: number;
   lastPractisedAt?: string;
   firstPractised: boolean;
+  /** Optional richer history for expected-light / mastery projection. */
+  attemptsWindow?: boolean[];
+  practiceDays?: string[];
 }
 
 export interface ChildProgress {

@@ -100,23 +100,23 @@ Deterministic: same `(exercise, level, seed)` → identical task. Output = Contr
 A generator that can't fill a task returns a typed error; the planner then picks another exercise.
 
 ### 4.3 Level planner (domain)
-`planLevel(child, progress, curriculum, capabilities, config, seed) → LevelPack` (Contract §6).
+`planLevel(child, progress, curriculum, capabilities, config, seed) → { pack: LevelPack, trace }` (Contract §6).
+Server config keys under `planner.*` (defaults below). These rules win on conflict with older bullet points.
 
-1. **Current planet** = first planet (in `planet_map` order) not yet lit (light < 100) whose skills are available.
-2. **Candidate skills** on that planet whose prereqs are mastered, ordered: in-progress first, then new.
+1. **Current planet** = first planet (in `planet_map` order) not yet lit (light < 100) whose skills are available. **Never** pull skills from another planet for variety (R4).
+2. **Candidate skills** on that planet whose prereqs are mastered, in **planet_map order**. New skills are introduced in that order (B3).
 3. Fill `level_length` slots (config, default 24, range 20–30):
-   - slot 1–2 `warmup`: mastered/in-progress skills at their level − 1
+   - slot 1–2 `warmup`: mastered/in-progress skills at level − 1. A child with **no history** does **not** warm up from fresh skills; slots 1–2 are the first new skill (phase still `warmup`) (B2).
    - ~60% `core`: current skills
-   - ~20% `practice`: same skills, different exercises/schemas
-   - ~15% `review`: previously mastered skills (spaced repetition: least recently practised first)
-   - last slot `boss`: hardest current exercise at the child's level
-   - at most 1 brand-new skill introduced per level
-4. For each slot: pick exercise (rotate schemas), pick mechanic via **capabilities** (Contract §9), build 3 variants:
-   `easier` = level − 1 (min 1), `normal` = child's level for that skill, `harder` = level + 1 (max) — different seeds,
-   and **different target items across slots where possible** (don't ask "starts with ب" with بطة five times).
-5. `items` = only referenced items; `assets` = Contract §6 rule (prompt audio + all item audio/images + `aud.fb.*`), with URLs + sha256 + bytes + `text`.
-6. `rewards`: a `surprise_box` roughly every 8 slots; `story_beats`: when the projected light crosses 25/50/75/100 (`planet_XX.light_25` …).
-7. `light.planet_before` = current light; `max_gain` = sum of light this level could award.
+   - ~20% `practice`: same skills, **different exercise** than the last core slot of that skill when one exists (B1)
+   - ~15% `review`: previously mastered skills (least recently practised first)
+   - last slot `boss`: hardest playable exercise of a skill practised in **this level's core**; `harder` = normal + 1 (not max level) (B4)
+   - `planner.max_new_skills_per_level` = 1 (default). Every phase counts toward the cap. Introduce sequentially in blocks of ≥ `planner.min_new_skill_block` (4) slots before the next new skill; after that, mix. Only when repetition rules cannot be met with allowed skills may the planner introduce the next entry skill — log `new_skill_cap_overridden` (R2).
+4. Rotate across **all** playable exercises of the skill (weighted least-used this level) in core, practice, and boss (B1). Pick mechanic via **capabilities** (Contract §9). Build 3 variants: `easier` = level − 1, `normal` = child level, `harder` = level + 1 — different seeds; different targets where possible.
+5. **Repetition (R1):** `planner.max_slots_same_target` = 8 — no `(exercise_id, target)` in more than 8 slots of one level, and never in more than 3 consecutive slots when any alternative exists.
+6. **Variety (R3):** `planner.max_same_mechanic_run` = 3, `planner.max_mechanic_share` = 0.5, `planner.min_schemas` = 2. Hard when the candidate pool allows; otherwise build the pack anyway and log `variety_unreachable` + reason (`no_installed_mechanic`, …). Never block a child.
+7. `items` / `assets` / `rewards` as before. **`max_gain`** stays the Contract potential sum. **`story_beats`** use **expected** light: first-practice awards always; a mastery award only if mastery would be reached assuming this level is completed first-try at normal on a new calendar day. No beat unless `planet_before + expected` crosses the threshold (B5).
+8. **`plan_trace`** (server-only, `level_packs.plan_trace_json`, never in pack JSON): per-slot phase/skill/exercise/schema/mechanic/target + rejected candidates with reasons; level summary with histograms, new skills, beats + expected light, and planner logs.
 
 Idempotency: `POST /children/{id}/level-packs/next` with the same `after_pack_id` returns the same stored pack.
 Prefetch: when `after_pack_id` is given, plan as if that pack's skills progressed as expected (simple: treat its slots as completed at normal).
@@ -178,6 +178,12 @@ Prefetch: when `after_pack_id` is given, plan as if that pack's skills progresse
 9. Publish v0.2 of a curriculum → new packs use it; an already-issued pack is unchanged; rollback restores v0.1.
 10. Lint/test: nothing in `src/domain/` imports from `src/infra/` or `src/api/`.
 11. `openapi.yaml` is generated, committed, and matches Contract §10 paths and bodies.
+12. Cold start — new child, `ar_kg_demo`, kg1 and kg2, Phase-1 caps, 50 seeds: first new skill = first entry skill in planet_map order; new skills in R2 blocks; R1 holds; boss skill appears in this level's core; boss harder = normal+1; `plan_trace` has `variety_unreachable` with `no_installed_mechanic` for trace/complete.
+13. Rotation — Phase-1 caps plus `catch_stars` (select) and `trace_path` (trace): every level has ≥2 mechanics, no run > 3, no mechanic > 50%.
+14. `en_case_demo`, kg1 and kg2, Phase-1 caps: every level contains both select and pair tasks.
+15. Story beats: no beat at threshold T unless `planet_before + expected light ≥ T`. New-child `ar_kg_demo` pack has no `light_25` beat.
+16. Caps = `listen_pick` only → valid pack, `variety_unreachable` logged, no crash, no 204.
+17. All planner output + the 3 example packs still pass the pack validator.
 
 ---
 

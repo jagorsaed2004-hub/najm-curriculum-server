@@ -55,10 +55,14 @@ export async function uploadPackage(db: Db, zip: Uint8Array) {
     curriculumId: files.manifest.curriculum_id,
     version: files.manifest.version,
     status,
-    reportJson: { ok: report.ok, summary: report.summary, errors: report.errors },
+    reportJson: { ok: report.ok, summary: report.summary, errors: report.errors, warnings: report.warnings },
     filesJson: files,
   });
-  return { package_id: id, status, report: { ok: report.ok, summary: report.summary, errors: report.errors } };
+  return {
+    package_id: id,
+    status,
+    report: { ok: report.ok, summary: report.summary, errors: report.errors, warnings: report.warnings },
+  };
 }
 
 export async function publishPackage(db: Db, packageId: string) {

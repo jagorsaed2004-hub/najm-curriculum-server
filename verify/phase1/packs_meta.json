@@ -1,21 +1,60 @@
 {
-  "child_id": "7802c16f-7836-4847-9e73-67dd3b3605f3",
-  "first": {
-    "pack_id": "d2b6b861-cfb6-4d0b-8d5b-1d000bc95000",
-    "planet_id": "planet_01",
-    "slots": 24,
-    "after_pack_id": null
-  },
-  "prefetch": {
-    "pack_id": "b0b3b93a-afb3-4aeb-8adb-1f000e9d3000",
-    "planet_id": "planet_01",
-    "slots": 24,
-    "after_pack_id": "d2b6b861-cfb6-4d0b-8d5b-1d000bc95000"
-  },
-  "capabilities_mechanics": [
-    "listen_pick",
-    "memory_cards",
-    "drag_match",
-    "feed_creature"
-  ]
+  "generated_at": "2026-12-19T02:12:11.010Z",
+  "capabilities": "PHASE1_CAPABILITIES",
+  "packs": {
+    "pack_kg2_first": {
+      "pack_id": "48436d31-4543-4464-84b4-0d000549d001",
+      "slots": 24,
+      "story_beats": [],
+      "light": {
+        "planet_before": 0,
+        "max_gain": 30
+      },
+      "new_skills": [
+        "AR.LETTER.BA.SOUND",
+        "AR.LETTER.TA.SOUND",
+        "AR.LETTER.NUN.SOUND"
+      ],
+      "expected_light": 6
+    },
+    "pack_kg2_prefetch": {
+      "pack_id": "04dc21bf-5dc2-46dc-8ffd-010002edf900",
+      "slots": 24,
+      "story_beats": [],
+      "light": {
+        "planet_before": 6,
+        "max_gain": 24
+      },
+      "new_skills": [],
+      "expected_light": 6
+    },
+    "pack_kg1_first": {
+      "pack_id": "48436d31-4543-4464-84b4-0d000549d001",
+      "slots": 24,
+      "story_beats": [],
+      "light": {
+        "planet_before": 0,
+        "max_gain": 30
+      },
+      "new_skills": [
+        "AR.LETTER.BA.SOUND",
+        "AR.LETTER.TA.SOUND",
+        "AR.LETTER.NUN.SOUND"
+      ],
+      "expected_light": 6
+    },
+    "pack_en_kg2_first": {
+      "pack_id": "48436d31-4543-4464-84b4-0d000549d001",
+      "slots": 24,
+      "story_beats": [],
+      "light": {
+        "planet_before": 0,
+        "max_gain": 100
+      },
+      "new_skills": [
+        "EN.LETTER.CASE.A_F"
+      ],
+      "expected_light": 20
+    }
+  }
 }

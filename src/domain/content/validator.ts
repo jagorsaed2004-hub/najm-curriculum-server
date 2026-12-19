@@ -27,6 +27,25 @@ export interface ValidationResult {
   ok: boolean;
   summary: string;
   errors: string[];
+  warnings: string[];
+}
+
+/** Phase-1 installed mechanics used for variety / playable-schema warnings. */
+const PHASE1_WARNING_MECHANICS: Array<{ id: string; schema: string; min_stage: Stage }> = [
+  { id: "listen_pick", schema: "select", min_stage: "prek" },
+  { id: "memory_cards", schema: "pair", min_stage: "kg1" },
+  { id: "drag_match", schema: "pair", min_stage: "kg1" },
+  { id: "feed_creature", schema: "quantity", min_stage: "prek" },
+];
+
+function phase1PlayableSchemas(skillStage: Stage, schemas: Set<string>): Set<string> {
+  const out = new Set<string>();
+  for (const m of PHASE1_WARNING_MECHANICS) {
+    if (!schemas.has(m.schema)) continue;
+    if (stageIndex(m.min_stage) > stageIndex(skillStage)) continue;
+    out.add(m.schema);
+  }
+  return out;
 }
 
 function countIds(ids: string[]): Map<string, number> {
@@ -41,8 +60,12 @@ function pyRepr(s: string): string {
 
 export function validatePackage(files: PackageFiles): ValidationResult {
   const errs: string[] = [];
+  const warns: string[] = [];
   const E = (m: string) => {
     errs.push(m);
+  };
+  const W = (m: string) => {
+    warns.push(m);
   };
 
   const man = files.manifest;
@@ -309,12 +332,36 @@ export function validatePackage(files: PackageFiles): ValidationResult {
     }
   }
 
+  // Warnings (do not fail validation): playable-schema variety under Phase-1 caps.
+  for (const [code, sk] of S) {
+    const schemas = bySkill.get(code) ?? new Set<string>();
+    const playable = phase1PlayableSchemas(sk.stage, schemas);
+    if (playable.size < 2) {
+      W(`W_SKILL_ONE_PLAYABLE_SCHEMA: ${code} reaches ${playable.size} playable schema(s) under Phase-1 caps (${[...playable].join(",") || "none"})`);
+    }
+  }
+  for (const pl of pm) {
+    const entry = pl.skills
+      .map((c) => S.get(c))
+      .filter((sk): sk is Skill => !!sk && (sk.prereqs ?? []).length === 0);
+    const combined = new Set<string>();
+    for (const sk of entry) {
+      for (const s of phase1PlayableSchemas(sk.stage, bySkill.get(sk.code) ?? new Set())) combined.add(s);
+    }
+    if (entry.length > 0 && combined.size < 2) {
+      W(`W_PLANET_ENTRY_VARIETY: ${pl.id} entry skills reach ${combined.size} playable schema(s) under Phase-1 caps`);
+    }
+  }
+
   const summary = `${man.curriculum_id}: ${skills.length} skills, ${items.length} items, ${exs.length} exercises, ${aud.length} audio, ${img.length} images`;
-  return { ok: errs.length === 0, summary, errors: errs };
+  return { ok: errs.length === 0, summary, errors: errs, warnings: warns };
 }
 
 export function formatValidation(result: ValidationResult): string {
-  return result.ok ? `${result.summary}\nPASS` : `${result.summary}\n${result.errors.join("\n")}`;
+  const warnBlock = result.warnings.length ? `\nWARNINGS:\n${result.warnings.join("\n")}` : "";
+  return result.ok
+    ? `${result.summary}\nPASS${warnBlock}`
+    : `${result.summary}\n${result.errors.join("\n")}${warnBlock}`;
 }
 
 /** Keep Skill/Stage imported for type-only consumers. */

@@ -1,0 +1,422 @@
+{
+  "slots": [
+    {
+      "slot": 1,
+      "phase": "warmup",
+      "skill": "AR.LETTER.BA.SOUND",
+      "exercise_id": "ex.ar.ba.sound.select.01",
+      "schema": "select",
+      "mechanic": "listen_pick",
+      "target": "ar.letter.ba",
+      "rejected": []
+    },
+    {
+      "slot": 2,
+      "phase": "warmup",
+      "skill": "AR.LETTER.BA.SOUND",
+      "exercise_id": "ex.ar.ba.sound.select.01",
+      "schema": "select",
+      "mechanic": "listen_pick",
+      "target": "ar.letter.ba",
+      "rejected": []
+    },
+    {
+      "slot": 3,
+      "phase": "core",
+      "skill": "AR.LETTER.BA.SOUND",
+      "exercise_id": "ex.ar.ba.sound.select.01",
+      "schema": "select",
+      "mechanic": "listen_pick",
+      "target": "ar.letter.ba",
+      "rejected": []
+    },
+    {
+      "slot": 4,
+      "phase": "core",
+      "skill": "AR.LETTER.TA.SOUND",
+      "exercise_id": "ex.ar.ta.sound.select.01",
+      "schema": "select",
+      "mechanic": "listen_pick",
+      "target": "ar.letter.ta",
+      "rejected": [
+        {
+          "skill": "AR.LETTER.BA.SOUND",
+          "exercise_id": "ex.ar.ba.sound.select.01",
+          "reason": "repetition_cap"
+        }
+      ]
+    },
+    {
+      "slot": 5,
+      "phase": "core",
+      "skill": "AR.LETTER.BA.SOUND",
+      "exercise_id": "ex.ar.ba.sound.select.01",
+      "schema": "select",
+      "mechanic": "listen_pick",
+      "target": "ar.letter.ba",
+      "rejected": []
+    },
+    {
+      "slot": 6,
+      "phase": "core",
+      "skill": "AR.LETTER.BA.SOUND",
+      "exercise_id": "ex.ar.ba.sound.select.01",
+      "schema": "select",
+      "mechanic": "listen_pick",
+      "target": "ar.letter.ba",
+      "rejected": []
+    },
+    {
+      "slot": 7,
+      "phase": "core",
+      "skill": "AR.LETTER.BA.SOUND",
+      "exercise_id": "ex.ar.ba.sound.select.01",
+      "schema": "select",
+      "mechanic": "listen_pick",
+      "target": "ar.letter.ba",
+      "rejected": []
+    },
+    {
+      "slot": 8,
+      "phase": "core",
+      "skill": "AR.LETTER.TA.SOUND",
+      "exercise_id": "ex.ar.ta.sound.select.01",
+      "schema": "select",
+      "mechanic": "listen_pick",
+      "target": "ar.letter.ta",
+      "rejected": [
+        {
+          "skill": "AR.LETTER.BA.SOUND",
+          "exercise_id": "ex.ar.ba.sound.select.01",
+          "reason": "repetition_cap"
+        }
+      ]
+    },
+    {
+      "slot": 9,
+      "phase": "core",
+      "skill": "AR.LETTER.BA.SOUND",
+      "exercise_id": "ex.ar.ba.sound.select.01",
+      "schema": "select",
+      "mechanic": "listen_pick",
+      "target": "ar.letter.ba",
+      "rejected": []
+    },
+    {
+      "slot": 10,
+      "phase": "core",
+      "skill": "AR.LETTER.BA.SOUND",
+      "exercise_id": "ex.ar.ba.sound.select.01",
+      "schema": "select",
+      "mechanic": "listen_pick",
+      "target": "ar.letter.ba",
+      "rejected": []
+    },
+    {
+      "slot": 11,
+      "phase": "core",
+      "skill": "AR.LETTER.TA.SOUND",
+      "exercise_id": "ex.ar.ta.sound.select.01",
+      "schema": "select",
+      "mechanic": "listen_pick",
+      "target": "ar.letter.ta",
+      "rejected": [
+        {
+          "skill": "AR.LETTER.BA.SOUND",
+          "exercise_id": "ex.ar.ba.sound.select.01",
+          "reason": "repetition_cap"
+        }
+      ]
+    },
+    {
+      "slot": 12,
+      "phase": "core",
+      "skill": "AR.LETTER.TA.SOUND",
+      "exercise_id": "ex.ar.ta.sound.select.01",
+      "schema": "select",
+      "mechanic": "listen_pick",
+      "target": "ar.letter.ta",
+      "rejected": [
+        {
+          "skill": "AR.LETTER.BA.SOUND",
+          "exercise_id": "ex.ar.ba.sound.select.01",
+          "reason": "repetition_cap"
+        }
+      ]
+    },
+    {
+      "slot": 13,
+      "phase": "core",
+      "skill": "AR.LETTER.TA.SOUND",
+      "exercise_id": "ex.ar.ta.sound.select.01",
+      "schema": "select",
+      "mechanic": "listen_pick",
+      "target": "ar.letter.ta",
+      "rejected": [
+        {
+          "skill": "AR.LETTER.BA.SOUND",
+          "exercise_id": "ex.ar.ba.sound.select.01",
+          "reason": "repetition_cap"
+        }
+      ]
+    },
+    {
+      "slot": 14,
+      "phase": "practice",
+      "skill": "AR.LETTER.NUN.SOUND",
+      "exercise_id": "ex.ar.nun.sound.select.01",
+      "schema": "select",
+      "mechanic": "listen_pick",
+      "target": "ar.letter.nun",
+      "rejected": [
+        {
+          "skill": "AR.LETTER.BA.SOUND",
+          "exercise_id": "ex.ar.ba.sound.select.01",
+          "reason": "repetition_cap"
+        },
+        {
+          "skill": "AR.LETTER.TA.SOUND",
+          "exercise_id": "ex.ar.ta.sound.select.01",
+          "reason": "repetition_cap"
+        }
+      ]
+    },
+    {
+      "slot": 15,
+      "phase": "core",
+      "skill": "AR.LETTER.TA.SOUND",
+      "exercise_id": "ex.ar.ta.sound.select.01",
+      "schema": "select",
+      "mechanic": "listen_pick",
+      "target": "ar.letter.ta",
+      "rejected": [
+        {
+          "skill": "AR.LETTER.BA.SOUND",
+          "exercise_id": "ex.ar.ba.sound.select.01",
+          "reason": "repetition_cap"
+        }
+      ]
+    },
+    {
+      "slot": 16,
+      "phase": "core",
+      "skill": "AR.LETTER.TA.SOUND",
+      "exercise_id": "ex.ar.ta.sound.select.01",
+      "schema": "select",
+      "mechanic": "listen_pick",
+      "target": "ar.letter.ta",
+      "rejected": [
+        {
+          "skill": "AR.LETTER.BA.SOUND",
+          "exercise_id": "ex.ar.ba.sound.select.01",
+          "reason": "repetition_cap"
+        }
+      ]
+    },
+    {
+      "slot": 17,
+      "phase": "practice",
+      "skill": "AR.LETTER.TA.SOUND",
+      "exercise_id": "ex.ar.ta.sound.select.01",
+      "schema": "select",
+      "mechanic": "listen_pick",
+      "target": "ar.letter.ta",
+      "rejected": [
+        {
+          "skill": "AR.LETTER.BA.SOUND",
+          "exercise_id": "ex.ar.ba.sound.select.01",
+          "reason": "repetition_cap"
+        }
+      ]
+    },
+    {
+      "slot": 18,
+      "phase": "core",
+      "skill": "AR.LETTER.NUN.SOUND",
+      "exercise_id": "ex.ar.nun.sound.select.01",
+      "schema": "select",
+      "mechanic": "listen_pick",
+      "target": "ar.letter.nun",
+      "rejected": [
+        {
+          "skill": "AR.LETTER.BA.SOUND",
+          "exercise_id": "ex.ar.ba.sound.select.01",
+          "reason": "repetition_cap"
+        },
+        {
+          "skill": "AR.LETTER.TA.SOUND",
+          "exercise_id": "ex.ar.ta.sound.select.01",
+          "reason": "repetition_cap"
+        }
+      ]
+    },
+    {
+      "slot": 19,
+      "phase": "core",
+      "skill": "AR.LETTER.NUN.SOUND",
+      "exercise_id": "ex.ar.nun.sound.select.01",
+      "schema": "select",
+      "mechanic": "listen_pick",
+      "target": "ar.letter.nun",
+      "rejected": [
+        {
+          "skill": "AR.LETTER.BA.SOUND",
+          "exercise_id": "ex.ar.ba.sound.select.01",
+          "reason": "repetition_cap"
+        },
+        {
+          "skill": "AR.LETTER.TA.SOUND",
+          "exercise_id": "ex.ar.ta.sound.select.01",
+          "reason": "repetition_cap"
+        }
+      ]
+    },
+    {
+      "slot": 20,
+      "phase": "practice",
+      "skill": "AR.LETTER.NUN.SOUND",
+      "exercise_id": "ex.ar.nun.sound.select.01",
+      "schema": "select",
+      "mechanic": "listen_pick",
+      "target": "ar.letter.nun",
+      "rejected": [
+        {
+          "skill": "AR.LETTER.BA.SOUND",
+          "exercise_id": "ex.ar.ba.sound.select.01",
+          "reason": "repetition_cap"
+        },
+        {
+          "skill": "AR.LETTER.TA.SOUND",
+          "exercise_id": "ex.ar.ta.sound.select.01",
+          "reason": "repetition_cap"
+        }
+      ]
+    },
+    {
+      "slot": 21,
+      "phase": "core",
+      "skill": "AR.LETTER.NUN.SOUND",
+      "exercise_id": "ex.ar.nun.sound.select.01",
+      "schema": "select",
+      "mechanic": "listen_pick",
+      "target": "ar.letter.nun",
+      "rejected": [
+        {
+          "skill": "AR.LETTER.BA.SOUND",
+          "exercise_id": "ex.ar.ba.sound.select.01",
+          "reason": "repetition_cap"
+        },
+        {
+          "skill": "AR.LETTER.TA.SOUND",
+          "exercise_id": "ex.ar.ta.sound.select.01",
+          "reason": "repetition_cap"
+        }
+      ]
+    },
+    {
+      "slot": 22,
+      "phase": "core",
+      "skill": "AR.LETTER.NUN.SOUND",
+      "exercise_id": "ex.ar.nun.sound.select.01",
+      "schema": "select",
+      "mechanic": "listen_pick",
+      "target": "ar.letter.nun",
+      "rejected": [
+        {
+          "skill": "AR.LETTER.BA.SOUND",
+          "exercise_id": "ex.ar.ba.sound.select.01",
+          "reason": "repetition_cap"
+        },
+        {
+          "skill": "AR.LETTER.TA.SOUND",
+          "exercise_id": "ex.ar.ta.sound.select.01",
+          "reason": "repetition_cap"
+        }
+      ]
+    },
+    {
+      "slot": 23,
+      "phase": "practice",
+      "skill": "AR.LETTER.NUN.SOUND",
+      "exercise_id": "ex.ar.nun.sound.select.01",
+      "schema": "select",
+      "mechanic": "listen_pick",
+      "target": "ar.letter.nun",
+      "rejected": [
+        {
+          "skill": "AR.LETTER.BA.SOUND",
+          "exercise_id": "ex.ar.ba.sound.select.01",
+          "reason": "repetition_cap"
+        },
+        {
+          "skill": "AR.LETTER.TA.SOUND",
+          "exercise_id": "ex.ar.ta.sound.select.01",
+          "reason": "repetition_cap"
+        }
+      ]
+    },
+    {
+      "slot": 24,
+      "phase": "boss",
+      "skill": "AR.LETTER.NUN.SOUND",
+      "exercise_id": "ex.ar.nun.sound.select.01",
+      "schema": "select",
+      "mechanic": "listen_pick",
+      "target": "ar.letter.nun",
+      "rejected": [
+        {
+          "skill": "AR.LETTER.TA.SOUND",
+          "exercise_id": "ex.ar.ta.sound.select.01",
+          "reason": "repetition_cap"
+        },
+        {
+          "skill": "AR.LETTER.BA.SOUND",
+          "exercise_id": "ex.ar.ba.sound.select.01",
+          "reason": "repetition_cap"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "schema_histogram": {
+      "select": 24
+    },
+    "mechanic_histogram": {
+      "listen_pick": 24
+    },
+    "new_skills": [],
+    "beats": [],
+    "expected_light": 6,
+    "planet_before": 6,
+    "max_gain": 24,
+    "logs": [
+      {
+        "code": "variety_unreachable",
+        "reason": "no_installed_mechanic",
+        "detail": {
+          "min_schemas": 2,
+          "schemas": [
+            "select"
+          ]
+        }
+      },
+      {
+        "code": "variety_unreachable",
+        "reason": "no_installed_mechanic",
+        "detail": {
+          "mechanic": "listen_pick",
+          "share": 1,
+          "max_mechanic_share": 0.5
+        }
+      },
+      {
+        "code": "variety_unreachable",
+        "reason": "no_installed_mechanic",
+        "detail": {
+          "max_run": 24,
+          "max_same_mechanic_run": 3
+        }
+      }
+    ]
+  }
+}

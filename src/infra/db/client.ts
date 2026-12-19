@@ -59,6 +59,7 @@ CREATE TABLE IF NOT EXISTS level_packs (
   level_index integer NOT NULL,
   after_pack_id text,
   json jsonb NOT NULL,
+  plan_trace_json jsonb,
   created_at timestamptz NOT NULL DEFAULT now(),
   status text NOT NULL DEFAULT 'issued'
 );
@@ -112,6 +113,8 @@ CREATE TABLE IF NOT EXISTS qa_flags (
 export async function createDb(dataDir?: string): Promise<{ db: Db; client: PGlite }> {
   const client = dataDir ? new PGlite(dataDir) : new PGlite();
   await client.exec(DDL);
+  // Idempotent migration for plan traces (server-side only; never in pack JSON).
+  await client.exec(`ALTER TABLE level_packs ADD COLUMN IF NOT EXISTS plan_trace_json jsonb;`);
   const db = drizzle(client, { schema });
   return { db, client };
 }

@@ -140,7 +140,7 @@ export async function nextLevelPack(
     [...`${childId}:${afterPackId ?? "root"}:${issued.length}`].reduce((h, c) => ((h << 5) - h + c.charCodeAt(0)) | 0, 0),
   );
   const assets = await assetLookupForPackage(db, storage, live.packageId);
-  const pack = planLevel(
+  const planned = planLevel(
     { id: childId, stage: child.stage as "prek" | "kg1" | "kg2" },
     plannerProgress,
     live.pkg,
@@ -149,11 +149,13 @@ export async function nextLevelPack(
       level_length: length,
       session_policy: config.session_policy,
       now: new Date(),
+      planner: config.planner,
     },
     seed,
     assets,
   );
-  if (!pack) return null;
+  if (!planned) return null;
+  const { pack, trace } = planned;
   const issues = validatePack(pack, {
     stage: child.stage as "prek" | "kg1" | "kg2",
     capabilities,
@@ -168,6 +170,7 @@ export async function nextLevelPack(
     levelIndex: pack.level_index,
     afterPackId: afterKey,
     json: pack,
+    planTraceJson: trace,
     status: "issued",
   });
   return pack;

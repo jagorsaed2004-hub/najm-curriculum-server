@@ -83,6 +83,7 @@ export const levelPacks = pgTable("level_packs", {
   levelIndex: integer("level_index").notNull(),
   afterPackId: text("after_pack_id"),
   json: jsonb("json").notNull(),
+  planTraceJson: jsonb("plan_trace_json"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   status: text("status").notNull().default("issued"),
 }, (t) => [

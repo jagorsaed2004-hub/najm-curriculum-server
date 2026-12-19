@@ -1,0 +1,263 @@
+{
+  "slots": [
+    {
+      "slot": 1,
+      "phase": "warmup",
+      "skill": "EN.LETTER.CASE.A_F",
+      "exercise_id": "ex.en.case.pair.01",
+      "schema": "pair",
+      "mechanic": "memory_cards",
+      "target": "en.letter.a",
+      "rejected": []
+    },
+    {
+      "slot": 2,
+      "phase": "warmup",
+      "skill": "EN.LETTER.CASE.A_F",
+      "exercise_id": "ex.en.case.select.01",
+      "schema": "select",
+      "mechanic": "listen_pick",
+      "target": "en.letter.e",
+      "rejected": []
+    },
+    {
+      "slot": 3,
+      "phase": "core",
+      "skill": "EN.LETTER.CASE.A_F",
+      "exercise_id": "ex.en.case.pair.01",
+      "schema": "pair",
+      "mechanic": "drag_match",
+      "target": "en.letter.f",
+      "rejected": []
+    },
+    {
+      "slot": 4,
+      "phase": "core",
+      "skill": "EN.LETTER.CASE.A_F",
+      "exercise_id": "ex.en.case.select.01",
+      "schema": "select",
+      "mechanic": "listen_pick",
+      "target": "en.letter.d",
+      "rejected": []
+    },
+    {
+      "slot": 5,
+      "phase": "core",
+      "skill": "EN.LETTER.CASE.A_F",
+      "exercise_id": "ex.en.case.pair.01",
+      "schema": "pair",
+      "mechanic": "memory_cards",
+      "target": "en.letter.a",
+      "rejected": []
+    },
+    {
+      "slot": 6,
+      "phase": "core",
+      "skill": "EN.LETTER.CASE.A_F",
+      "exercise_id": "ex.en.case.select.01",
+      "schema": "select",
+      "mechanic": "listen_pick",
+      "target": "en.letter.b",
+      "rejected": []
+    },
+    {
+      "slot": 7,
+      "phase": "core",
+      "skill": "EN.LETTER.CASE.A_F",
+      "exercise_id": "ex.en.case.pair.01",
+      "schema": "pair",
+      "mechanic": "drag_match",
+      "target": "en.letter.d",
+      "rejected": []
+    },
+    {
+      "slot": 8,
+      "phase": "core",
+      "skill": "EN.LETTER.CASE.A_F",
+      "exercise_id": "ex.en.case.select.01",
+      "schema": "select",
+      "mechanic": "listen_pick",
+      "target": "en.letter.c",
+      "rejected": []
+    },
+    {
+      "slot": 9,
+      "phase": "core",
+      "skill": "EN.LETTER.CASE.A_F",
+      "exercise_id": "ex.en.case.pair.01",
+      "schema": "pair",
+      "mechanic": "memory_cards",
+      "target": "en.letter.a",
+      "rejected": []
+    },
+    {
+      "slot": 10,
+      "phase": "core",
+      "skill": "EN.LETTER.CASE.A_F",
+      "exercise_id": "ex.en.case.select.01",
+      "schema": "select",
+      "mechanic": "listen_pick",
+      "target": "en.letter.e",
+      "rejected": []
+    },
+    {
+      "slot": 11,
+      "phase": "core",
+      "skill": "EN.LETTER.CASE.A_F",
+      "exercise_id": "ex.en.case.pair.01",
+      "schema": "pair",
+      "mechanic": "drag_match",
+      "target": "en.letter.a",
+      "rejected": []
+    },
+    {
+      "slot": 12,
+      "phase": "core",
+      "skill": "EN.LETTER.CASE.A_F",
+      "exercise_id": "ex.en.case.select.01",
+      "schema": "select",
+      "mechanic": "listen_pick",
+      "target": "en.letter.b",
+      "rejected": []
+    },
+    {
+      "slot": 13,
+      "phase": "core",
+      "skill": "EN.LETTER.CASE.A_F",
+      "exercise_id": "ex.en.case.pair.01",
+      "schema": "pair",
+      "mechanic": "memory_cards",
+      "target": "en.letter.d",
+      "rejected": []
+    },
+    {
+      "slot": 14,
+      "phase": "practice",
+      "skill": "EN.LETTER.CASE.A_F",
+      "exercise_id": "ex.en.case.select.01",
+      "schema": "select",
+      "mechanic": "listen_pick",
+      "target": "en.letter.f",
+      "rejected": []
+    },
+    {
+      "slot": 15,
+      "phase": "core",
+      "skill": "EN.LETTER.CASE.A_F",
+      "exercise_id": "ex.en.case.pair.01",
+      "schema": "pair",
+      "mechanic": "drag_match",
+      "target": "en.letter.a",
+      "rejected": []
+    },
+    {
+      "slot": 16,
+      "phase": "core",
+      "skill": "EN.LETTER.CASE.A_F",
+      "exercise_id": "ex.en.case.select.01",
+      "schema": "select",
+      "mechanic": "listen_pick",
+      "target": "en.letter.a",
+      "rejected": []
+    },
+    {
+      "slot": 17,
+      "phase": "practice",
+      "skill": "EN.LETTER.CASE.A_F",
+      "exercise_id": "ex.en.case.pair.01",
+      "schema": "pair",
+      "mechanic": "memory_cards",
+      "target": "en.letter.f",
+      "rejected": []
+    },
+    {
+      "slot": 18,
+      "phase": "core",
+      "skill": "EN.LETTER.CASE.A_F",
+      "exercise_id": "ex.en.case.select.01",
+      "schema": "select",
+      "mechanic": "listen_pick",
+      "target": "en.letter.e",
+      "rejected": []
+    },
+    {
+      "slot": 19,
+      "phase": "core",
+      "skill": "EN.LETTER.CASE.A_F",
+      "exercise_id": "ex.en.case.pair.01",
+      "schema": "pair",
+      "mechanic": "drag_match",
+      "target": "en.letter.b",
+      "rejected": []
+    },
+    {
+      "slot": 20,
+      "phase": "practice",
+      "skill": "EN.LETTER.CASE.A_F",
+      "exercise_id": "ex.en.case.select.01",
+      "schema": "select",
+      "mechanic": "listen_pick",
+      "target": "en.letter.f",
+      "rejected": []
+    },
+    {
+      "slot": 21,
+      "phase": "core",
+      "skill": "EN.LETTER.CASE.A_F",
+      "exercise_id": "ex.en.case.pair.01",
+      "schema": "pair",
+      "mechanic": "memory_cards",
+      "target": "en.letter.c",
+      "rejected": []
+    },
+    {
+      "slot": 22,
+      "phase": "core",
+      "skill": "EN.LETTER.CASE.A_F",
+      "exercise_id": "ex.en.case.select.01",
+      "schema": "select",
+      "mechanic": "listen_pick",
+      "target": "en.letter.b",
+      "rejected": []
+    },
+    {
+      "slot": 23,
+      "phase": "practice",
+      "skill": "EN.LETTER.CASE.A_F",
+      "exercise_id": "ex.en.case.pair.01",
+      "schema": "pair",
+      "mechanic": "drag_match",
+      "target": "en.letter.f",
+      "rejected": []
+    },
+    {
+      "slot": 24,
+      "phase": "boss",
+      "skill": "EN.LETTER.CASE.A_F",
+      "exercise_id": "ex.en.case.select.01",
+      "schema": "select",
+      "mechanic": "listen_pick",
+      "target": "en.letter.d",
+      "rejected": []
+    }
+  ],
+  "summary": {
+    "schema_histogram": {
+      "pair": 12,
+      "select": 12
+    },
+    "mechanic_histogram": {
+      "memory_cards": 6,
+      "listen_pick": 12,
+      "drag_match": 6
+    },
+    "new_skills": [
+      "EN.LETTER.CASE.A_F"
+    ],
+    "beats": [],
+    "expected_light": 20,
+    "planet_before": 0,
+    "max_gain": 100,
+    "logs": []
+  }
+}

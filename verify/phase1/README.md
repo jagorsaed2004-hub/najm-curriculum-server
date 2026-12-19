@@ -1,14 +1,15 @@
-# Phase 1 verification artifacts
+# Phase 1 verification artifacts (planner fix)
 
-Captured for review of the Najm curriculum server Phase 1 slice.
+Regenerated after planner review fixes (B1–B5, R1–R4, plan_trace, tests 12–17).
 
 | File | Contents |
 |---|---|
-| `pnpm-test.txt` | Full `pnpm test` / vitest verbose output (20/20 pass) |
-| `openapi.yaml` | Generated OpenAPI for Contract §10 |
-| `pack_kg2_first.json` | Planner pack for a new kg2 child (first `next`) |
-| `pack_kg2_prefetch.json` | Prefetched next pack (`after_pack_id` = first) |
-| `packs_meta.json` | Pack ids, slot counts, capabilities used |
-| `test7_skill_progress.json` | `skill_progress` rows at end of acceptance test 7 |
-| `test7_planet_light.json` | `planet_light` rows at end of test 7 |
-| `test7_summary.txt` | Combined test-7 dump |
+| `pack_kg2_first.json` | New kg2 child, ar_kg_demo |
+| `pack_kg2_first.plan_trace.json` / `.slots.md` | Trace + slot table |
+| `pack_kg2_prefetch.json` (+ trace/slots) | Prefetch after first pack |
+| `pack_kg1_first.json` (+ trace/slots) | New kg1 child |
+| `pack_en_kg2_first.json` (+ trace/slots) | New kg2 child, en_case_demo |
+| `packs_meta.json` | Pack ids, light, new skills, expected light |
+| `constitution_warnings.txt` | W_SKILL_ONE_PLAYABLE_SCHEMA / W_PLANET_ENTRY_VARIETY |
+| `pnpm-test.txt` | Full vitest output |
+| `openapi.yaml` | Generated OpenAPI |

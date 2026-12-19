@@ -128,7 +128,18 @@ export function planetTotal(pkg: LoadedPackage, planetId: string): number {
 }
 
 export function toPlannerProgress(snap: ProgressSnapshot) {
-  const skills: Record<string, { level: number; mastered: boolean; attempts: number; firstPractised: boolean; lastPractisedAt?: string }> = {};
+  const skills: Record<
+    string,
+    {
+      level: number;
+      mastered: boolean;
+      attempts: number;
+      firstPractised: boolean;
+      lastPractisedAt?: string;
+      attemptsWindow?: boolean[];
+      practiceDays?: string[];
+    }
+  > = {};
   for (const [code, row] of Object.entries(snap.skills)) {
     const last = row.practiceDays.at(-1);
     skills[code] = {
@@ -136,6 +147,8 @@ export function toPlannerProgress(snap: ProgressSnapshot) {
       mastered: row.mastered,
       attempts: row.attemptsWindow.length,
       firstPractised: !!row.firstPractisedAt,
+      attemptsWindow: row.attemptsWindow,
+      practiceDays: row.practiceDays,
       ...(last ? { lastPractisedAt: last } : {}),
     };
   }

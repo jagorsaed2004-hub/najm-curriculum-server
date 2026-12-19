@@ -1,32 +1,43 @@
-$ pnpm test
-(captured via: pnpm exec vitest run --reporter=verbose)
+
+> najm-curriculum-server@0.1.0 test /agent/repos/tmp-18748ddf48410d2e
+> vitest run --reporter=verbose
 
 
  RUN  v5.1.2 /agent/repos/tmp-18748ddf48410d2e
 
- ✓ tests/generators.test.ts > acceptance 2 — generators > letter_at_position(ba, initial) obeys distractor rules across 200 seeds 68ms
+ ✓ tests/planner.test.ts > acceptance 3 — packs and examples > example level packs pass the pack validator 7ms
+ ✓ tests/planner.test.ts > acceptance 3 — packs and examples > planner packs for both demo tracks pass the pack validator 40ms
+ ✓ tests/planner.test.ts > acceptance 12 — cold start Phase-1 caps > ar_kg_demo kg1: entry order, R1/R2, boss, expected variety_unreachable (50 seeds) 145ms
+ ✓ tests/planner.test.ts > acceptance 12 — cold start Phase-1 caps > ar_kg_demo kg2: entry order, R1/R2, boss, expected variety_unreachable (50 seeds) 114ms
+ ✓ tests/planner.test.ts > acceptance 13 — rotation with extra mechanics > ar_kg_demo kg1: ≥2 mechanics, run≤3, share≤50% 6ms
+ ✓ tests/planner.test.ts > acceptance 13 — rotation with extra mechanics > ar_kg_demo kg2: ≥2 mechanics, run≤3, share≤50% 5ms
+ ✓ tests/planner.test.ts > acceptance 14 — en_case_demo select + pair > en_case_demo kg1: every level has select and pair 7ms
+ ✓ tests/planner.test.ts > acceptance 14 — en_case_demo select + pair > en_case_demo kg2: every level has select and pair 6ms
+ ✓ tests/planner.test.ts > acceptance 15 — story beats use expected light > new-child ar_kg_demo pack has no light_25 beat 5ms
+ ✓ tests/planner.test.ts > acceptance 16 — listen_pick only > valid pack, variety_unreachable logged, no crash 2ms
+ ✓ tests/planner.test.ts > acceptance 17 — planner + examples still validate > all planner output and 3 example packs pass pack validator 10ms
+ ✓ tests/planner.test.ts > constitution warnings > ar_kg_demo reports W_SKILL_ONE_PLAYABLE_SCHEMA and W_PLANET_ENTRY_VARIETY 7ms
+ ✓ tests/generators.test.ts > acceptance 2 — generators > letter_at_position(ba, initial) obeys distractor rules across 200 seeds 74ms
  ✓ tests/generators.test.ts > acceptance 2 — generators > same_item_faces(upper, lower) pairs each item with itself 8ms
  ✓ tests/generators.test.ts > acceptance 2 — generators > is deterministic for the same exercise, level and seed 1ms
- ✓ tests/planner.test.ts > acceptance 3 — packs and examples > example level packs pass the pack validator 11ms
- ✓ tests/planner.test.ts > acceptance 3 — packs and examples > planner packs for both demo tracks pass the pack validator 30ms
- ✓ tests/cannot_fill.test.ts > cannot_fill without relaxing safety rules > returns cannot_fill when near distractors cannot be filled without breaking letter safety 5ms
- ✓ tests/validate.test.ts > acceptance 1 — content validator > passes both demo curricula via CLI 1307ms
- ✓ tests/validate.test.ts > acceptance 1 — content validator > reports a word starting with ال 7ms
- ✓ tests/validate.test.ts > acceptance 1 — content validator > reports a missing audio id 3ms
- ✓ tests/validate.test.ts > acceptance 1 — content validator > reports pairs greater than distinct letters 5ms
- ✓ tests/validate.test.ts > acceptance 1 — content validator > reports planet light below 100 2ms
- ✓ tests/validate.test.ts > acceptance 1 — content validator > marks an invalid zip package as invalid with a report 11ms
- ✓ tests/api_acceptance.test.ts > acceptance 4–11 — API > 4: no pair tasks when pair mechanics are missing 1661ms
- ✓ tests/api_acceptance.test.ts > acceptance 4–11 — API > 5: next is idempotent; prefetch returns a different pack 1329ms
- ✓ tests/api_acceptance.test.ts > acceptance 4–11 — API > 6: posting the same events twice is idempotent 1471ms
- ✓ tests/api_acceptance.test.ts > acceptance 4–11 — API > 7: simulated mastery lights planet_01 and moves to planet_02 1642ms
- ✓ tests/api_acceptance.test.ts > acceptance 4–11 — API > 8: tampered attempt creates rejudge_mismatch and is not first-try 1359ms
- ✓ tests/api_acceptance.test.ts > acceptance 4–11 — API > 9: publish v0.2 for new packs; issued pack unchanged; rollback restores v0.1 1452ms
- ✓ tests/api_acceptance.test.ts > acceptance 4–11 — API > 10: domain does not import infra or api 527ms
+ ✓ tests/cannot_fill.test.ts > cannot_fill without relaxing safety rules > returns cannot_fill when near distractors cannot be filled without breaking letter safety 4ms
+ ✓ tests/validate.test.ts > acceptance 1 — content validator > passes both demo curricula via CLI 1351ms
+ ✓ tests/validate.test.ts > acceptance 1 — content validator > reports a word starting with ال 10ms
+ ✓ tests/validate.test.ts > acceptance 1 — content validator > reports a missing audio id 6ms
+ ✓ tests/validate.test.ts > acceptance 1 — content validator > reports pairs greater than distinct letters 7ms
+ ✓ tests/validate.test.ts > acceptance 1 — content validator > reports planet light below 100 8ms
+ ✓ tests/validate.test.ts > acceptance 1 — content validator > marks an invalid zip package as invalid with a report 20ms
+ ✓ tests/api_acceptance.test.ts > acceptance 4–11 — API > 4: no pair tasks when pair mechanics are missing 1700ms
+ ✓ tests/api_acceptance.test.ts > acceptance 4–11 — API > 5: next is idempotent; prefetch returns a different pack 1252ms
+ ✓ tests/api_acceptance.test.ts > acceptance 4–11 — API > 6: posting the same events twice is idempotent 1268ms
+ ✓ tests/api_acceptance.test.ts > acceptance 4–11 — API > 7: simulated mastery lights planet_01 and moves to planet_02 1687ms
+ ✓ tests/api_acceptance.test.ts > acceptance 4–11 — API > 8: tampered attempt creates rejudge_mismatch and is not first-try 1293ms
+ ✓ tests/api_acceptance.test.ts > acceptance 4–11 — API > 9: publish v0.2 for new packs; issued pack unchanged; rollback restores v0.1 1259ms
+ ✓ tests/api_acceptance.test.ts > acceptance 4–11 — API > 10: domain does not import infra or api 514ms
  ✓ tests/api_acceptance.test.ts > acceptance 4–11 — API > 11: openapi.yaml is generated and lists contract paths 18ms
 
  Test Files  5 passed (5)
-      Tests  20 passed (20)
-   Start at  01:13:45
-   Duration  10.15s (tests 94%, import 5%, transform 1%)
+      Tests  30 passed (30)
+   Start at  02:12:24
+   Duration  9.66s (tests 94%, import 5%, transform 1%)
 
